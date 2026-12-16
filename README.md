@@ -44,6 +44,10 @@ XI Novels — тема WordPress для сайта новелл и перево�
 >
 > **Скачать:** [последний релиз](https://github.com/rurumiru/wordpress-novel-themes/releases/latest) — тема, XIN Setup и демо.
 
+### В main · 3.0.4-beta.3
+
+На главной рядом с подборкой редакции появился рейтинг. Навигация на больших экранах занимает одну строку. В демо 3.0.2 у всех 15 книг есть иллюстрированные обложки.
+
 ### Последний релиз: 3.0.4-beta.1 — профили участников
 
 У каждого участника появилась публичная страница: баннер, аватар, роль, год регистрации, описание, ссылки и опубликованные работы. В работы входят собственные тайтлы и проекты, где человек числится в команде. Статистика считается по всему списку, обложки листаются по двенадцать.
@@ -174,18 +178,18 @@ WordPress рассчитан на то, что работа идёт в `/wp-adm
 
 Нужны WordPress 6.4+ и PHP 8.0+. Для текста, обложек и EPUB нужны `mbstring`, поддержка изображений и `ZipArchive`.
 
-1. Установите тему из `xin-v2-3.0.4-beta.1.zip` и активируйте **XI Community Library**.
+1. Установите тему из `xin-v2-3.0.4-beta.3.zip` и активируйте **XI Community Library**.
 2. Установите плагин из `xin-setup-3.0.0.zip` и активируйте **XIN Setup**.
 3. Откройте консоль WordPress: настройка запустится сама. Отчёт — в **Инструменты → Настройка темы**.
-4. Импортируйте свои тайтлы или поставьте `xi-demo-content-3.0.1.zip`, чтобы посмотреть тему на демо.
+4. Импортируйте свои тайтлы или поставьте `xi-demo-content-3.0.2.zip`, чтобы посмотреть тему на демо.
 
 > **Сервер.** Apache нужен доступный на запись `.htaccess`. На Nginx — обычный для WordPress `try_files $uri $uri/ /index.php?$args;`: конфигурацию Nginx плагин поменять не может.
 
 | Файл | Что это |
 |---|---|
-| `xin-v2-3.0.4-beta.1.zip` | Тема. В списке тем называется **XI Community Library**. |
+| `xin-v2-3.0.4-beta.3.zip` | Тема. В списке тем называется **XI Community Library**. |
 | `xin-setup-3.0.0.zip` | XIN Setup 3 — автоматическая настройка сайта. |
-| `xi-demo-content-3.0.1.zip` | Демо: 15 тайтлов, 65 глав, три иллюстрированные обложки. Необязательно. |
+| `xi-demo-content-3.0.2.zip` | Демо: 15 тайтлов, 65 глав, 15 иллюстрированных обложек. Необязательно. |
 
 Остальные плагины лежат в папке `plugins/` репозитория.
 
@@ -232,6 +236,10 @@ XI Novels is a WordPress theme for novel and translation sites: a home page, cat
 > **Beta.** The `_xin_*` data model, the template hierarchy and the hooks are stable; markup of shared components may change between betas. Back up the database and `uploads` before installing it on a live site.
 >
 > **Download:** [the latest release](https://github.com/rurumiru/wordpress-novel-themes/releases/latest) — the theme, XIN Setup and the demo.
+
+### On main · 3.0.4-beta.3
+
+Reader rankings now sit alongside the featured stories. Desktop navigation fits on one line. Demo 3.0.2 includes illustrated covers for all 15 books.
 
 ### Latest release: 3.0.4-beta.1 — member profiles
 
@@ -363,18 +371,18 @@ WordPress expects the work to be done in `/wp-admin`. On a reading site that is 
 
 Requires WordPress 6.4+ and PHP 8.0+. Text, cover and EPUB features need `mbstring`, image support and `ZipArchive`.
 
-1. Install the theme from `xin-v2-3.0.4-beta.1.zip` and activate **XI Community Library**.
+1. Install the theme from `xin-v2-3.0.4-beta.3.zip` and activate **XI Community Library**.
 2. Install the plugin from `xin-setup-3.0.0.zip` and activate **XIN Setup**.
 3. Open the WordPress dashboard and setup runs by itself. The report is under **Tools → Настройка темы** — the plugin's own screens are in Russian for now.
-4. Import your titles, or install `xi-demo-content-3.0.1.zip` to try the theme with demo content.
+4. Import your titles, or install `xi-demo-content-3.0.2.zip` to try the theme with demo content.
 
 > **Server.** Apache needs a writable `.htaccess`. Nginx needs the usual WordPress fallback, `try_files $uri $uri/ /index.php?$args;`; the plugin cannot change the Nginx configuration.
 
 | File | What it is |
 |---|---|
-| `xin-v2-3.0.4-beta.1.zip` | The theme. It appears in the theme list as **XI Community Library**. |
+| `xin-v2-3.0.4-beta.3.zip` | The theme. It appears in the theme list as **XI Community Library**. |
 | `xin-setup-3.0.0.zip` | XIN Setup 3, automatic site setup. |
-| `xi-demo-content-3.0.1.zip` | Demo content: 15 titles, 65 chapters, three illustrated covers. Optional. |
+| `xi-demo-content-3.0.2.zip` | Demo content: 15 titles, 65 chapters, 15 illustrated covers. Optional. |
 
 The other plugins are in the repository's `plugins/` folder.
 
@@ -421,6 +429,10 @@ XI Novels é um tema WordPress para sites de novels e traduções: página inici
 > **Versão beta.** O modelo de dados `_xin_*`, a hierarquia de templates e os hooks são estáveis; a marcação dos componentes compartilhados pode mudar entre as betas. Faça backup do banco de dados e da pasta `uploads` antes de instalar num site em produção.
 >
 > **Baixar:** [a versão mais recente](https://github.com/rurumiru/wordpress-novel-themes/releases/latest) — o tema, o XIN Setup e a demonstração.
+
+### Na branch main · 3.0.4-beta.3
+
+O ranking dos leitores aparece ao lado dos destaques na página inicial. Em telas grandes, a navegação ocupa uma linha. A demonstração 3.0.2 inclui capas ilustradas para os 15 livros.
 
 ### Versão mais recente: 3.0.4-beta.1 — perfis de membros
 
@@ -552,18 +564,18 @@ O WordPress parte do princípio de que o trabalho é feito no `/wp-admin`. Num s
 
 Requer WordPress 6.4+ e PHP 8.0+. Os recursos de texto, capas e EPUB precisam de `mbstring`, suporte a imagens e `ZipArchive`.
 
-1. Instale o tema a partir de `xin-v2-3.0.4-beta.1.zip` e ative **XI Community Library**.
+1. Instale o tema a partir de `xin-v2-3.0.4-beta.3.zip` e ative **XI Community Library**.
 2. Instale o plugin a partir de `xin-setup-3.0.0.zip` e ative **XIN Setup**.
 3. Abra o painel do WordPress, e a configuração roda sozinha. O relatório fica em **Ferramentas → Настройка темы** — por enquanto, as telas do próprio plugin estão em russo.
-4. Importe seus títulos ou instale `xi-demo-content-3.0.1.zip` para experimentar o tema com conteúdo de demonstração.
+4. Importe seus títulos ou instale `xi-demo-content-3.0.2.zip` para experimentar o tema com conteúdo de demonstração.
 
 > **Servidor.** No Apache, o `.htaccess` precisa ter permissão de escrita. No Nginx, use o fallback habitual do WordPress, `try_files $uri $uri/ /index.php?$args;`; o plugin não consegue alterar a configuração do Nginx.
 
 | Arquivo | O que é |
 |---|---|
-| `xin-v2-3.0.4-beta.1.zip` | O tema. Aparece na lista de temas como **XI Community Library**. |
+| `xin-v2-3.0.4-beta.3.zip` | O tema. Aparece na lista de temas como **XI Community Library**. |
 | `xin-setup-3.0.0.zip` | XIN Setup 3, configuração automática do site. |
-| `xi-demo-content-3.0.1.zip` | Conteúdo de demonstração: 15 títulos, 65 capítulos, três capas ilustradas. Opcional. |
+| `xi-demo-content-3.0.2.zip` | Conteúdo de demonstração: 15 títulos, 65 capítulos, 15 capas ilustradas. Opcional. |
 
 Os demais plugins estão na pasta `plugins/` do repositório.
 

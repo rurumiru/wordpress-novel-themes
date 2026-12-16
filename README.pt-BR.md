@@ -15,6 +15,10 @@ XI Novels é um tema WordPress para sites de novels e traduções: página inici
 >
 > **Baixar:** [a versão mais recente](https://github.com/rurumiru/wordpress-novel-themes/releases/latest) — o tema, o XIN Setup e a demonstração.
 
+## Na branch main · 3.0.4-beta.3
+
+O ranking dos leitores aparece ao lado dos destaques na página inicial. Em telas grandes, a navegação ocupa uma linha. A demonstração 3.0.2 inclui capas ilustradas para os 15 livros.
+
 ## Versão mais recente: 3.0.4-beta.1 — perfis de membros
 
 Cada membro agora tem uma página pública: banner, avatar, função, ano de cadastro, bio, links e obras publicadas. As obras incluem os títulos do próprio membro e os projetos em que ele faz parte da equipe. As estatísticas consideram a lista inteira; as capas são paginadas de doze em doze.
@@ -145,18 +149,18 @@ O WordPress parte do princípio de que o trabalho é feito no `/wp-admin`. Num s
 
 Requer WordPress 6.4+ e PHP 8.0+. Os recursos de texto, capas e EPUB precisam de `mbstring`, suporte a imagens e `ZipArchive`.
 
-1. Instale o tema a partir de `xin-v2-3.0.4-beta.1.zip` e ative **XI Community Library**.
+1. Instale o tema a partir de `xin-v2-3.0.4-beta.3.zip` e ative **XI Community Library**.
 2. Instale o plugin a partir de `xin-setup-3.0.0.zip` e ative **XIN Setup**.
 3. Abra o painel do WordPress, e a configuração roda sozinha. O relatório fica em **Ferramentas → Настройка темы** — por enquanto, as telas do próprio plugin estão em russo.
-4. Importe seus títulos ou instale `xi-demo-content-3.0.1.zip` para experimentar o tema com conteúdo de demonstração.
+4. Importe seus títulos ou instale `xi-demo-content-3.0.2.zip` para experimentar o tema com conteúdo de demonstração.
 
 > **Servidor.** No Apache, o `.htaccess` precisa ter permissão de escrita. No Nginx, use o fallback habitual do WordPress, `try_files $uri $uri/ /index.php?$args;`; o plugin não consegue alterar a configuração do Nginx.
 
 | Arquivo | O que é |
 |---|---|
-| `xin-v2-3.0.4-beta.1.zip` | O tema. Aparece na lista de temas como **XI Community Library**. |
+| `xin-v2-3.0.4-beta.3.zip` | O tema. Aparece na lista de temas como **XI Community Library**. |
 | `xin-setup-3.0.0.zip` | XIN Setup 3, configuração automática do site. |
-| `xi-demo-content-3.0.1.zip` | Conteúdo de demonstração: 15 títulos, 65 capítulos, três capas ilustradas. Opcional. |
+| `xi-demo-content-3.0.2.zip` | Conteúdo de demonstração: 15 títulos, 65 capítulos, 15 capas ilustradas. Opcional. |
 
 Os demais plugins estão na pasta `plugins/` do repositório.
 

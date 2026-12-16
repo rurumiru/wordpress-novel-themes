@@ -3,8 +3,7 @@
  * Demo content for the XIN-Com theme.
  *
  * Every line here is original filler written for this package: no third-party
- * text, no third-party images. Covers are drawn at import time, so nothing but
- * this file travels with the repository.
+ * text, no third-party images. Illustrated covers are bundled locally.
  */
 
 return array(
@@ -18,6 +17,7 @@ return array(
 		array(
 			'title'    => 'Печать девятого неба',
 			'slug'     => 'pechat-devyatogo-neba',
+			'cover'    => 'pechat-devyatogo-neba.jpg',
 			'genres'   => array( 'Фэнтези', 'Сянься' ),
 			'tags'     => array( 'культивация', 'сильный герой' ),
 			'status'   => 'ongoing',
@@ -62,6 +62,7 @@ return array(
 		array(
 			'title'    => 'Госпожа северного двора',
 			'slug'     => 'gospozha-severnogo-dvora',
+			'cover'    => 'gospozha-severnogo-dvora.jpg',
 			'genres'   => array( 'Романтика', 'Драма' ),
 			'tags'     => array( 'дворцовые интриги', 'медленный роман' ),
 			'status'   => 'ongoing',
@@ -106,6 +107,7 @@ return array(
 		array(
 			'title'    => 'Академия павшего солнца',
 			'slug'     => 'akademiya-pavshego-solntsa',
+			'cover'    => 'akademiya-pavshego-solntsa.jpg',
 			'genres'   => array( 'Академия', 'Фэнтези' ),
 			'tags'     => array( 'магическая академия', 'система' ),
 			'status'   => 'ongoing',
@@ -198,6 +200,7 @@ return array(
 		array(
 			'title'    => 'Сто дней после конца',
 			'slug'     => 'sto-dney-posle-kontsa',
+			'cover'    => 'sto-dney-posle-kontsa.jpg',
 			'genres'   => array( 'Драма', 'Приключения' ),
 			'tags'     => array( 'выживание', 'путешествие' ),
 			'status'   => 'completed',
@@ -242,6 +245,7 @@ return array(
 		array(
 			'title'    => 'Меч, который считает',
 			'slug'     => 'mech-kotoryy-schitaet',
+			'cover'    => 'mech-kotoryy-schitaet.jpg',
 			'genres'   => array( 'Боевые искусства', 'Фэнтези' ),
 			'tags'     => array( 'система', 'сильный герой' ),
 			'status'   => 'ongoing',
@@ -286,6 +290,7 @@ return array(
 		array(
 			'title'    => 'Я — второстепенный злодей',
 			'slug'     => 'ya-vtorostepennyy-zlodey',
+			'cover'    => 'ya-vtorostepennyy-zlodey.jpg',
 			'genres'   => array( 'Исекай', 'Фэнтези' ),
 			'tags'     => array( 'перерождение', 'антигерой' ),
 			'status'   => 'ongoing',
@@ -330,6 +335,7 @@ return array(
 		array(
 			'title'    => 'Ночной архив',
 			'slug'     => 'nochnoy-arkhiv',
+			'cover'    => 'nochnoy-arkhiv.jpg',
 			'genres'   => array( 'Мистика', 'Детектив' ),
 			'tags'     => array( 'расследование' ),
 			'status'   => 'hiatus',
@@ -374,6 +380,7 @@ return array(
 		array(
 			'title'    => 'Полночная кондитерская',
 			'slug'     => 'polnochnaya-konditerskaya',
+			'cover'    => 'polnochnaya-konditerskaya.jpg',
 			'genres'   => array( 'Романтика', 'Мистика' ),
 			'tags'     => array( 'медленный роман' ),
 			'status'   => 'ongoing',
@@ -418,6 +425,7 @@ return array(
 		array(
 			'title'    => 'Караван на краю карты',
 			'slug'     => 'karavan-na-krayu-karty',
+			'cover'    => 'karavan-na-krayu-karty.jpg',
 			'genres'   => array( 'Приключения', 'Фэнтези' ),
 			'tags'     => array( 'путешествие', 'команда' ),
 			'status'   => 'ongoing',
@@ -462,6 +470,7 @@ return array(
 		array(
 			'title'    => 'Тихий предел',
 			'slug'     => 'tikhiy-predel',
+			'cover'    => 'tikhiy-predel.jpg',
 			'genres'   => array( 'Психология', 'Драма' ),
 			'tags'     => array( 'расследование' ),
 			'status'   => 'ongoing',
@@ -506,6 +515,7 @@ return array(
 		array(
 			'title'    => 'Возвращение к первой ступени',
 			'slug'     => 'vozvrashchenie-k-pervoy-stupeni',
+			'cover'    => 'vozvrashchenie-k-pervoy-stupeni.jpg',
 			'genres'   => array( 'Сянься', 'Боевые искусства' ),
 			'tags'     => array( 'перерождение', 'культивация' ),
 			'status'   => 'completed',
@@ -550,6 +560,7 @@ return array(
 		array(
 			'title'    => 'Станция «Тишина»',
 			'slug'     => 'stantsiya-tishina',
+			'cover'    => 'stantsiya-tishina.jpg',
 			'genres'   => array( 'Научная фантастика', 'Детектив' ),
 			'tags'     => array( 'расследование', 'команда' ),
 			'status'   => 'ongoing',

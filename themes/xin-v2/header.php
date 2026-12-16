@@ -19,6 +19,21 @@ $xv_studio=xv_author_url();
  <div class="xv-header-main">
   <button type="button" class="xv-header-icon xv-header-menu" data-xv-drawer-open aria-label="<?php esc_attr_e('Меню','xin-v2'); ?>" aria-expanded="false" aria-controls="xv-site-drawer"><?php xv_the_icon('menu'); ?></button>
   <a class="xv-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="XI Novels — <?php esc_attr_e('Главная','xin-v2'); ?>"><?php xv_site_logo(); ?></a>
+ <nav class="xv-header-navigation" aria-label="<?php esc_attr_e('Главная навигация','xin-v2'); ?>">
+  <div class="xv-header-links">
+   <?php foreach($xv_nav as $item) : ?>
+   <?php if(empty($item['children'])) : ?><a href="<?php echo esc_url($item['url']); ?>" <?php if($item['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($item['icon']); ?><?php echo esc_html($item['label']); ?></a>
+   <?php else : ?>
+   <div class="xv-header-more" data-xv-drop>
+    <button type="button" data-xv-drop-btn aria-expanded="false" aria-controls="xv-more-menu"><?php echo esc_html($item['label']); ?><?php xv_the_icon('chevron-down'); ?></button>
+    <div class="xv-header-popover" id="xv-more-menu" data-xv-drop-menu>
+     <?php foreach($item['children'] as $child) : ?><a href="<?php echo esc_url($child['url']); ?>" <?php if($child['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($child['icon']); ?><span><?php echo esc_html($child['label']); ?></span></a><?php endforeach; ?>
+    </div>
+   </div>
+   <?php endif; endforeach; ?>
+  </div>
+  <a class="xv-header-create" href="<?php echo esc_url($xv_studio); ?>"><?php xv_the_icon('pen'); ?><?php esc_html_e('Студия','xin-v2'); ?><?php xv_the_icon('arrow-right'); ?></a>
+ </nav>
   <form class="xv-header-search" role="search" action="<?php echo esc_url(home_url('/')); ?>" method="get">
    <?php xv_the_icon('search'); ?><input type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php esc_attr_e('Найти историю, автора…','xin-v2'); ?>" aria-label="<?php esc_attr_e('Поиск','xin-v2'); ?>" data-xv-search-input><input type="hidden" name="post_type" value="novel"><kbd>/</kbd>
   </form>
@@ -43,21 +58,6 @@ $xv_studio=xv_author_url();
    <?php else : ?><a class="xv-header-login" href="<?php echo esc_url(xv_login_url()); ?>"><?php xv_the_icon('user'); ?><span><?php esc_html_e('Войти','xin-v2'); ?></span></a><?php endif; ?>
   </div>
  </div>
- <nav class="xv-header-navigation" aria-label="<?php esc_attr_e('Главная навигация','xin-v2'); ?>">
-  <div class="xv-header-links">
-   <?php foreach($xv_nav as $item) : ?>
-   <?php if(empty($item['children'])) : ?><a href="<?php echo esc_url($item['url']); ?>" <?php if($item['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($item['icon']); ?><?php echo esc_html($item['label']); ?></a>
-   <?php else : ?>
-   <div class="xv-header-more" data-xv-drop>
-    <button type="button" data-xv-drop-btn aria-expanded="false" aria-controls="xv-more-menu"><?php echo esc_html($item['label']); ?><?php xv_the_icon('chevron-down'); ?></button>
-    <div class="xv-header-popover" id="xv-more-menu" data-xv-drop-menu>
-     <?php foreach($item['children'] as $child) : ?><a href="<?php echo esc_url($child['url']); ?>" <?php if($child['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($child['icon']); ?><span><?php echo esc_html($child['label']); ?></span></a><?php endforeach; ?>
-    </div>
-   </div>
-   <?php endif; endforeach; ?>
-  </div>
-  <a class="xv-header-create" href="<?php echo esc_url($xv_studio); ?>"><?php xv_the_icon('pen'); ?><?php esc_html_e('Студия','xin-v2'); ?><?php xv_the_icon('arrow-right'); ?></a>
- </nav>
  <div class="xv-search-overlay" data-xv-search-overlay hidden>
   <form class="xv-search-overlay-form" role="search" action="<?php echo esc_url(home_url('/')); ?>" method="get"><?php xv_the_icon('search'); ?><input type="search" name="s" placeholder="<?php esc_attr_e('Найти историю, автора…','xin-v2'); ?>" aria-label="<?php esc_attr_e('Поиск','xin-v2'); ?>"><input type="hidden" name="post_type" value="novel"><button type="button" class="xv-header-icon" data-xv-search-close aria-label="<?php esc_attr_e('Закрыть','xin-v2'); ?>"><?php xv_the_icon('close'); ?></button></form>
  </div>
@@ -70,5 +70,5 @@ $xv_studio=xv_author_url();
  <?php if(xv_local_dev_available() && !is_user_logged_in()) : ?><a class="xv-header-dev" href="<?php echo esc_url(add_query_arg('dev','1',xv_login_url($xv_studio))); ?>"><?php esc_html_e('Dev-вход','xin-v2'); ?></a><?php endif; ?>
 </aside>
 <?php endif; ?>
-<?php if(!is_singular('chapter') && !is_page_template('template-author.php')) get_template_part('template-parts/site','announcement'); ?>
+<?php if(!is_front_page() && !is_singular('chapter') && !is_page_template('template-author.php')) get_template_part('template-parts/site','announcement'); ?>
 <main id="xv-main" class="xv-main">

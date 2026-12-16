@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'XV_VERSION', '3.0.4-beta.1' );
+define( 'XV_VERSION', '3.0.4-beta.3' );
 
 /**
  * Настройка темы. Все опции живут в одном массиве, чтобы кастомайзер и
@@ -142,6 +142,7 @@ function xv_assets() {
 	if ( is_author() || is_page_template('template-author.php') ) {
 		wp_enqueue_style('xv-member',get_theme_file_uri('assets/css/profile.css'),array('xv-polish'),xv_asset_ver('assets/css/profile.css'));
 	}
+	wp_enqueue_style( 'xv-edition', get_theme_file_uri( 'assets/css/edition.css' ), array( 'xv-polish' ), xv_asset_ver( 'assets/css/edition.css' ) );
 	wp_enqueue_script('xv-interface', get_theme_file_uri('assets/js/interface.js'), array('xv-theme'), xv_asset_ver('assets/js/interface.js'), true);
 
 	wp_enqueue_script( 'xv-theme', get_theme_file_uri( 'assets/js/theme.js' ), array(), xv_asset_ver( 'assets/js/theme.js' ), true );

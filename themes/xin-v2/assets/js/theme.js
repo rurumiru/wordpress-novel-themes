@@ -142,6 +142,7 @@
 		var field = doc.querySelector('[data-xv-search-input]');
 		if (field) {
 			event.preventDefault();
+			if (!field.getClientRects().length) { searchOverlay(true); return; }
 			field.focus();
 			field.select();
 		}
