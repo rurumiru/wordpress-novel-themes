@@ -350,7 +350,8 @@ function xin_demo_install( $args = array() ) {
 		}
 	}
 
-	if ( post_type_exists( 'xin_banner' ) ) {
+	$banner_type = post_type_exists('xv_banner') ? 'xv_banner' : 'xin_banner';
+	if ( post_type_exists( $banner_type ) ) {
 		$links = array(
 			'updates'       => get_post_type_archive_link( 'chapter' ),
 			'novels'        => get_post_type_archive_link( 'novel' ),
@@ -359,12 +360,12 @@ function xin_demo_install( $args = array() ) {
 
 		foreach ( $data['banners'] as $index => $banner ) {
 			$slug     = 'demo-banner-' . ( $index + 1 );
-			$existing = get_page_by_path( $slug, OBJECT, 'xin_banner' );
+			$existing = get_page_by_path( $slug, OBJECT, $banner_type );
 			if ( $existing && ! get_post_meta( $existing->ID, '_xin_demo', true ) ) { continue; }
 
 			$banner_id = wp_insert_post( array(
 				'ID'          => $existing ? $existing->ID : 0,
-				'post_type'   => 'xin_banner',
+				'post_type'   => $banner_type,
 				'post_status' => 'publish',
 				'post_author' => $args['author_id'],
 				'post_title'  => $banner['title'],
@@ -410,7 +411,7 @@ function xin_demo_install( $args = array() ) {
 /** IDs of everything the demo created. */
 function xin_demo_ids() {
 	$posts = get_posts( array(
-		'post_type'      => 'any',
+		'post_type'      => array( 'novel', 'chapter', 'post', 'xv_banner', 'xin_banner' ),
 		'post_status'    => 'any',
 		'posts_per_page' => -1,
 		'fields'         => 'ids',

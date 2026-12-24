@@ -269,7 +269,7 @@ function xv_send_epub( $novel_id ) {
 			. '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>' . esc_html( $heading ) . '</title>'
 			. '<link rel="stylesheet" type="text/css" href="style.css"/></head><body>'
 			. '<h2>' . esc_html( '' !== $number ? $number . '. ' . $heading : $heading ) . '</h2>'
-			. xv_export_clean( apply_filters( 'the_content', get_post_field( 'post_content', $id ) ) )
+			. xv_export_clean( apply_filters( 'the_content', apply_filters('xin_demo_export_body',get_post_field( 'post_content', $id ),$id) ) )
 			. '</body></html>';
 
 		$zip->addFromString( 'OEBPS/' . $name . '.xhtml', $page );
@@ -343,7 +343,7 @@ function xv_send_fb2( $novel_id ) {
 	foreach ( $chapters as $id ) {
 		$heading = get_the_title( $id );
 		$number  = xv_chapter_number( $id );
-		$text    = xv_export_clean( apply_filters( 'the_content', get_post_field( 'post_content', $id ) ) );
+		$text    = xv_export_clean( apply_filters( 'the_content', apply_filters('xin_demo_export_body',get_post_field( 'post_content', $id ),$id) ) );
 
 		$text = preg_replace( '~</?(em|i)\b[^>]*>~i', '<emphasis>', $text );
 		$text = preg_replace( '~</?(b)\b[^>]*>~i', '<strong>', $text );

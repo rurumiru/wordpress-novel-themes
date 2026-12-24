@@ -1,3 +1,10 @@
+# 3.1.0-beta.6 — Multilingual demo
+
+- [Try the public demo](https://wp.xi.community/) in Russian, English or Brazilian Portuguese.
+- XI Demo Content 3.1.0 adds adapted editions of all 15 books, 65 chapters, five articles and three banner definitions.
+- Localize catalog searches, title order, credits, chapter length and document titles while keeping one set of reading records.
+- Update the installer, package links and project pages. XIN Setup 3.0.1 points to the live demo.
+
 # 3.1.0-beta.5 — XI Novels
 
 - Filter by combined or excluded genres, tags, status, credits, country, year range, rating and length. Seven sort orders and two layouts.

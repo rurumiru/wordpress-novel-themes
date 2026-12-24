@@ -31,7 +31,7 @@ $xv_rules = xv_glossary( $xv_novel_id );
 		<div class="xv-form-main">
 			<h2 class="xv-form-title">
 				<?php esc_html_e( 'Словарь проекта', 'xin-v2' ); ?>
-				<span class="xv-form-sub"><?php echo esc_html( $xv_novel->post_title ); ?></span>
+				<span class="xv-form-sub"><?php echo esc_html( get_the_title($xv_novel) ); ?></span>
 			</h2>
 
 			<div class="xv-field">

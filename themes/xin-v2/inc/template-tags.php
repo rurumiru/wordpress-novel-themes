@@ -454,8 +454,9 @@ function xv_chapter_state( $chapter ) {
  * Объём главы: слова и время чтения.
  */
 function xv_chapter_size( $chapter_id ) {
-	$content = get_post_field( 'post_content', $chapter_id );
-	$words   = str_word_count( wp_strip_all_tags( strip_shortcodes( $content ) ), 0, 'абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ' );
+	$content = apply_filters('xin_demo_export_body',get_post_field('post_content',$chapter_id),$chapter_id);
+    $plain = wp_strip_all_tags(strip_shortcodes(str_replace('</p>', ' ', $content)));
+    $words = (int)preg_match_all("/[\\p{L}\\p{N}]+(?:[-’'][\\p{L}\\p{N}]+)*/u", $plain);
 	$minutes = max( 1, (int) round( $words / 180 ) );
 
 	return array(

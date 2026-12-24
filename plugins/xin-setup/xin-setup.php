@@ -3,11 +3,11 @@
  * Plugin Name:       XIN Setup — настройка сайта под тему
  * Plugin URI:        https://github.com/rurumiru/wordpress-novel-themes
  * Description:       Готовит WordPress к работе с темой: заводит страницы на нужных шаблонах, меню, ссылки, жанры и статусы, приводит настройки чтения и обсуждений в порядок и подгоняет уже накопленные записи — главы без тайтла, пропавшие номера, обложки и счётчики. Каждое действие показывает, что именно изменит, до того как это сделать.
- * Version:           3.0.0
+ * Version:           3.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            XI Community
- * Author URI:        https://xi.community/
+ * Author URI:        https://wp.xi.community/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       xin-setup
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'XS_VERSION', '3.0.0' );
+define( 'XS_VERSION', '3.0.1' );
 define( 'XS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'XS_URL', plugin_dir_url( __FILE__ ) );
 

@@ -6,7 +6,7 @@
  * Version: 2.0.0
  * Requires PHP: 7.4
  * Author: XI Community
- * Author URI: https://xi.community/
+ * Author URI: https://wp.xi.community/
  * License: GPL-2.0-or-later
  * Text Domain: xi-novel-import
  * Domain Path: /languages

@@ -142,7 +142,7 @@ $xv_stats = !$xv_view && !$xv_novel ? xv_author_stats() : [];
 								?>
 							</span>
 							<h2 class="xv-work-title">
-								<a href="<?php echo esc_url( xv_author_url( array( 'work' => $xv_item->ID ) ) ); ?>"><?php echo esc_html( $xv_item->post_title ); ?></a>
+								<a href="<?php echo esc_url( xv_author_url( array( 'work' => $xv_item->ID ) ) ); ?>"><?php echo esc_html( get_the_title($xv_item) ); ?></a>
 							</h2>
 							<?php do_action('xv_work_checks', $xv_item); ?>
 							<p class="xv-work-meta">

@@ -1,10 +1,10 @@
-# XI Novels　 /　 3.1 Beta 5
+# XI Novels　 /　 3.1 Beta 6
 
 [English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
 
 **A home for serial fiction** — A WordPress library where readers follow new chapters and teams publish from the same site.
 
-[🌐 Project site](https://rurumiru.github.io/wordpress-novel-themes/index.html)　·　[Download kit](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-platform-3.1.0-beta.5.zip)　·　[Theme only](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.5)
+[📚 Live demo](https://wp.xi.community/?lang=en)　·　[🌐 Project site](https://rurumiru.github.io/wordpress-novel-themes/index.html)　·　[Download kit](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-platform-3.1.0-beta.6.zip)　·　[Theme only](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.6)
 
 ![XI Novels](docs/media/platform/home-dark.jpg)
 
@@ -22,7 +22,7 @@ Choose covers or a list. Require any or all selected genres, exclude others and 
 
 <details><summary>Screenshot</summary>
 
-![Build a shortlist](docs/media/platform/catalog51360.jpg)
+![Build a shortlist](docs/media/platform/live-en.jpg)
 
 </details>
 
@@ -97,11 +97,11 @@ Create a project, upload a cover and write a short blurb for discovery. Edit the
 3. Upload plugins separately. On a fresh site activate XIN Setup for pages and permalinks. Add XI Shelves for reading lists and XI Editorial for checks under Tools.
 4. Optional demo with PHP GD enabled. Activate XI Demo Content and run the importer under Tools. Open the catalog, read a chapter and check the studio with an editor account.
 
-- [xin-v2-3.1.0-beta.5.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)
-- [xin-setup-3.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-setup-3.0.0.zip)
-- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-shelves-1.0.0.zip)
-- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-editorial-1.0.0.zip)
-- [xi-demo-content-3.0.2.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-demo-content-3.0.2.zip)
+- [xin-v2-3.1.0-beta.6.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)
+- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-setup-3.0.1.zip)
+- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-shelves-1.0.0.zip)
+- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-editorial-1.0.0.zip)
+- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-demo-content-3.1.0.zip)
 
 ## Our journey
 
@@ -111,7 +111,7 @@ Create a project, upload a cover and write a short blurb for discovery. Edit the
 - **0.9**　Paper-inspired typography and a simpler home page
 - **2.0**　XIN-V2 joins XIN-Com with shared data, Setup and Turbo
 - **3.0–3.0.4**　XIN-V2 becomes the main theme. Carousel, rankings, demo covers and member profiles
-- **3.1 β5**　Advanced catalog, book details, studio, portfolios, XI Shelves and XI Editorial
+- **3.1 β6**　Advanced catalog, book details, studio, portfolios, XI Shelves and XI Editorial
 
 ## FAQ
 
@@ -133,9 +133,9 @@ Save Settings → Permalinks again. Check XIN Setup and server rewrite rules. Co
 
 </details>
 
-<details><summary>Why is a story still in Russian?</summary>
+<details><summary>How do I switch demo languages?</summary>
 
-Language selection changes interface labels. Books, names, posts and reader comments retain their original wording. Vary page caches by xv_lang.
+Select RU, EN or PT-BR. XI Demo Content 3.1 includes 15 books, 65 chapters and five blog posts. English and Brazilian Portuguese use shorter literary adaptations. Keep the plugin active. Original submissions and reader comments stay in their own language. Vary the page cache by xv_lang.
 
 </details>
 

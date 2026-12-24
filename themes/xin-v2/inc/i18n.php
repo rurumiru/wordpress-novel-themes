@@ -41,6 +41,10 @@ function xv_ui_label($label) {
         'Психология'=>__('Психология','xin-v2'),
     ];
     $extra = [
+        'Уголок читателя'=>['Reader hub','Espaço do leitor'],'Вход и регистрация'=>['Sign in or register','Entrar ou criar conta'],
+        'Панель управления'=>['Dashboard','Painel de controle'],'Поддержать площадку'=>['Support the site','Apoiar o site'],
+        'Правила площадки'=>['Site rules','Regras do site'],'Площадка'=>['Platform','Plataforma'],'Гайды'=>['Guides','Guias'],
+        'Команда'=>['Team','Equipe'],'Итоги'=>['Highlights','Destaques'],
         'антигерой'=>['Antihero','Anti-herói'], 'выживание'=>['Survival','Sobrevivência'],
         'дворцовые интриги'=>['Palace intrigue','Intrigas palacianas'], 'команда'=>['Teamwork','Trabalho em equipe'],
         'культивация'=>['Cultivation','Cultivo'], 'магическая академия'=>['Magic academy','Academia de magia'],
@@ -56,7 +60,7 @@ add_filter('nav_menu_item_title',function($title){return is_admin() ? $title : x
 add_filter('document_title_parts',function($parts){if(!is_admin() && isset($parts['title'])) $parts['title']=xv_ui_label($parts['title']);return $parts;});
 add_filter('the_title',function($title,$id){return !is_admin() && get_post_type($id)==='page' ? xv_ui_label($title) : $title;},20,2);
 function xv_localize_ui_term($term) {
-    if(is_admin() || !($term instanceof WP_Term) || !in_array($term->taxonomy,['genre','novel_status','novel_tag'],true)) return $term;
+    if(is_admin() || !($term instanceof WP_Term) || !in_array($term->taxonomy,['genre','novel_status','novel_tag','category'],true)) return $term;
     $translated=clone $term; $translated->name=xv_ui_label($term->name); return $translated;
 }
 add_filter('get_term','xv_localize_ui_term');

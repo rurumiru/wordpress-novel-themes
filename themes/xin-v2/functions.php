@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'XV_VERSION', '3.1.0-beta.5' );
+define( 'XV_VERSION', '3.1.0-beta.6' );
 
 /**
  * Настройка темы. Все опции живут в одном массиве, чтобы кастомайзер и

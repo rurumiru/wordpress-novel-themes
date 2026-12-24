@@ -268,7 +268,7 @@ function xv_apply_catalog_args( $query ) {
     if ($f['writer']) {
         $credit = ['relation'=>'OR'];
         foreach (['_xin_author_name','_xin_translator'] as $key) $credit[] = ['key'=>$key,'value'=>$f['writer'],'compare'=>'LIKE'];
-        $meta[] = $credit;
+        $meta[] = apply_filters('xv_catalog_credits',$credit,$f['writer']);
     }
     $field = ['popular'=>'views','rating'=>'rating','updated'=>'last_chapter_at','chapters'=>'chapter_count'][$f['sort']] ?? '';
     $order = $f['sort']==='title' ? ['title'=>'ASC'] : ['date'=>$f['sort']==='oldest'?'ASC':'DESC'];

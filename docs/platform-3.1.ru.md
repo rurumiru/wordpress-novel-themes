@@ -1,13 +1,13 @@
-# XI Novels 3.1 Beta 5
+# XI Novels 3.1 Beta 6
 
 ## Установка
 
 1. Создайте резервную копию сайта. Сначала проверьте бета-версию на тестовой копии WordPress.
-2. Установите xin-v2-3.1.0-beta.5.zip через «Внешний вид → Темы». Активируйте XI Community Library.
+2. Установите xin-v2-3.1.0-beta.6.zip через «Внешний вид → Темы». Активируйте XI Community Library.
 3. Установите плагины по отдельности через «Плагины → Добавить плагин → Загрузить плагин».
-4. Для нового сайта включите xin-setup-3.0.0.zip. Он настраивает постоянные ссылки и создаёт служебные страницы. При обновлении уже настроенного сайта этот шаг можно пропустить.
+4. Для нового сайта включите xin-setup-3.0.1.zip. Он настраивает постоянные ссылки и создаёт служебные страницы. При обновлении уже настроенного сайта этот шаг можно пропустить.
 5. Активируйте xi-shelves-1.0.0.zip и xi-editorial-1.0.0.zip.
-6. По желанию установите xi-demo-content-3.0.2.zip и выберите «Инструменты → Демо-контент». В демо 15 книг и 65 глав. Для изображений нужен PHP GD.
+6. По желанию установите xi-demo-content-3.1.0.zip и выберите «Инструменты → Демо-контент». В демо 15 книг и 65 глав. Для изображений нужен PHP GD.
 
 ## Читателям
 
@@ -32,3 +32,11 @@
 Для полного описания и текста главы доступны визуальное редактирование WordPress, HTML и предпросмотр. Краткая аннотация остаётся обычным текстом. Если виден только код, проверьте, включён ли визуальный редактор в настройках пользователя WordPress.
 
 В обсуждениях Ctrl+Enter или Cmd+Enter отправляют сообщение. Для удаления нужно подтвердить действие в карточке. Лимит сообщения — 4000 символов.
+
+## RU · EN · PT-BR
+
+Select RU, EN or PT-BR. XI Demo Content 3.1 includes 15 books, 65 chapters and five blog posts. English and Brazilian Portuguese use shorter literary adaptations. Keep the plugin active. Original submissions and reader comments stay in their own language. Vary the page cache by xv_lang. [↗](https://wp.xi.community/?lang=en)
+
+Выберите RU, EN или PT-BR. В XI Demo Content 3.1 доступны 15 книг, 65 глав и пять записей блога. На английском и бразильском португальском главы выходят в сокращённой адаптации. Оставьте плагин активным. Собственные публикации и комментарии сохраняют исходный язык. Разделяйте кэш страниц по xv_lang. [↗](https://wp.xi.community/?lang=ru)
+
+Escolha RU, EN ou PT-BR. O XI Demo Content 3.1 inclui 15 obras, 65 capítulos e cinco publicações do blog. As versões em inglês e português do Brasil são adaptações literárias mais curtas. Mantenha o plugin ativo. Publicações próprias e comentários preservam o idioma original. Separe o cache por xv_lang. [↗](https://wp.xi.community/?lang=pt)

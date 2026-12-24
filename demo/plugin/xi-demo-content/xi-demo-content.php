@@ -3,7 +3,7 @@
  * Plugin Name: XI Novels — демо-контент
  * Plugin URI: https://github.com/rurumiru/wordpress-novel-themes
  * Description: Наполняет сайт демонстрационным каталогом: 15 тайтлов, 65 глав, жанры, теги, записи блога и баннеры. Обложки рисуются на месте. Удаляется одной кнопкой.
- * Version: 3.0.2
+ * Version: 3.1.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: XI Community
@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/importer.php';
+require_once __DIR__ . '/languages.php';
 
 function xin_demo_menu() {
 	add_management_page(

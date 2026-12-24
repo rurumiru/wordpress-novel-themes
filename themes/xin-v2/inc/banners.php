@@ -212,7 +212,7 @@ function xv_banners( $place = 'home', $limit = 2 ) {
 			continue;
 		}
 
-		$out[] = $banner;
+		$out[] = apply_filters('xv_banner_display', $banner);
 
 		if ( count( $out ) >= $limit ) {
 			break;

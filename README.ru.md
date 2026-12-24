@@ -1,10 +1,10 @@
-# XI Novels　 /　 3.1 Beta 5
+# XI Novels　 /　 3.1 Beta 6
 
 [English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
 
 **Дом для ваших историй** — Библиотека на WordPress, где читатели следят за новыми главами, а авторы и переводчики выпускают их прямо на сайте.
 
-[🌐 Сайт проекта](https://rurumiru.github.io/wordpress-novel-themes/ru.html)　·　[Скачать комплект](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-platform-3.1.0-beta.5.zip)　·　[Только тема](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.5)
+[📚 Живое демо](https://wp.xi.community/?lang=ru)　·　[🌐 Сайт проекта](https://rurumiru.github.io/wordpress-novel-themes/ru.html)　·　[Скачать комплект](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-platform-3.1.0-beta.6.zip)　·　[Только тема](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.6)
 
 ![XI Novels](docs/media/platform/home-dark.jpg)
 
@@ -97,11 +97,11 @@
 3. Загрузите плагины отдельно. На новом сайте активируйте XIN Setup для страниц и постоянных ссылок. Добавьте XI Shelves для полок и XI Editorial для проверок в разделе Инструменты.
 4. Для демо включите PHP GD. Активируйте XI Demo Content и запустите импорт в Инструментах. Откройте каталог, прочитайте главу и проверьте студию под редактором.
 
-- [xin-v2-3.1.0-beta.5.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)
-- [xin-setup-3.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-setup-3.0.0.zip)
-- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-shelves-1.0.0.zip)
-- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-editorial-1.0.0.zip)
-- [xi-demo-content-3.0.2.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-demo-content-3.0.2.zip)
+- [xin-v2-3.1.0-beta.6.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)
+- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-setup-3.0.1.zip)
+- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-shelves-1.0.0.zip)
+- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-editorial-1.0.0.zip)
+- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-demo-content-3.1.0.zip)
 
 ## История
 
@@ -111,7 +111,7 @@
 - **0.9**　Книжная типографика и упрощённая главная
 - **2.0**　XIN-V2 и XIN-Com на общих данных, Setup и Turbo
 - **3.0–3.0.4**　XIN-V2 становится основной темой. Карусель, рейтинги, демо-обложки и профили
-- **3.1 β5**　Фильтры каталога, подробности книги, студия, портфолио, XI Shelves и XI Editorial
+- **3.1 β6**　Фильтры каталога, подробности книги, студия, портфолио, XI Shelves и XI Editorial
 
 ## ЧаВО
 
@@ -133,9 +133,9 @@
 
 </details>
 
-<details><summary>Почему книга осталась на русском?</summary>
+<details><summary>Как переключить язык демо?</summary>
 
-Выбор языка меняет интерфейс. Книги, имена, публикации и комментарии сохраняют исходный текст. Разделяйте кэш страниц по xv_lang.
+Выберите RU, EN или PT-BR. В XI Demo Content 3.1 доступны 15 книг, 65 глав и пять записей блога. На английском и бразильском португальском главы выходят в сокращённой адаптации. Оставьте плагин активным. Собственные публикации и комментарии сохраняют исходный язык. Разделяйте кэш страниц по xv_lang.
 
 </details>
 

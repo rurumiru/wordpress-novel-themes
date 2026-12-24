@@ -40,7 +40,7 @@ $xv_unlock = $xv_id ? (int) get_post_meta( $xv_id, '_xin_unlock_at', true ) : 0;
 		<div class="xv-form-main">
 			<h2 class="xv-form-title">
 				<?php echo esc_html( $xv_post ? __( 'Правка главы', 'xin-v2' ) : __( 'Новая глава', 'xin-v2' ) ); ?>
-				<span class="xv-form-sub"><?php echo esc_html( $xv_novel->post_title ); ?></span>
+				<span class="xv-form-sub"><?php echo esc_html( get_the_title($xv_novel) ); ?></span>
 			</h2>
 
 			<div class="xv-field-row">
