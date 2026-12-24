@@ -24,12 +24,12 @@ $xv_studio=xv_author_url();
    <?php foreach($xv_nav as $item) : ?>
    <?php if(empty($item['children'])) : ?><a href="<?php echo esc_url($item['url']); ?>" <?php if($item['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($item['icon']); ?><?php echo esc_html($item['label']); ?></a>
    <?php else : ?>
-   <div class="xv-header-more" data-xv-drop>
-    <button type="button" data-xv-drop-btn aria-expanded="false" aria-controls="xv-more-menu"><?php echo esc_html($item['label']); ?><?php xv_the_icon('chevron-down'); ?></button>
-    <div class="xv-header-popover" id="xv-more-menu" data-xv-drop-menu>
+   <details class="xi-resources">
+    <summary aria-controls="xv-more-menu"><?php echo esc_html($item['label']); ?><?php xv_the_icon('chevron-down'); ?></summary>
+    <div class="xi-resource-list" id="xv-more-menu">
      <?php foreach($item['children'] as $child) : ?><a href="<?php echo esc_url($child['url']); ?>" <?php if($child['active']) echo 'aria-current="page"'; ?>><?php xv_the_icon($child['icon']); ?><span><?php echo esc_html($child['label']); ?></span></a><?php endforeach; ?>
     </div>
-   </div>
+   </details>
    <?php endif; endforeach; ?>
   </div>
   <a class="xv-header-create" href="<?php echo esc_url($xv_studio); ?>"><?php xv_the_icon('pen'); ?><?php esc_html_e('Студия','xin-v2'); ?><?php xv_the_icon('arrow-right'); ?></a>
@@ -65,7 +65,7 @@ $xv_studio=xv_author_url();
 <div class="xv-drawer-overlay" data-xv-drawer-overlay hidden></div>
 <aside class="xv-site-drawer" id="xv-site-drawer" data-xv-drawer hidden aria-label="<?php esc_attr_e('Меню','xin-v2'); ?>">
  <div class="xv-site-drawer-head"><a class="xv-brand" href="<?php echo esc_url(home_url('/')); ?>"><?php xv_site_logo(); ?></a><button type="button" class="xv-header-icon" data-xv-drawer-close aria-label="<?php esc_attr_e('Закрыть','xin-v2'); ?>"><?php xv_the_icon('close'); ?></button></div>
- <nav><?php foreach($xv_nav as $item) : ?><?php if(empty($item['children'])) : ?><a href="<?php echo esc_url($item['url']); ?>"><?php xv_the_icon($item['icon']); ?><?php echo esc_html($item['label']); ?></a><?php else : ?><div class="xv-site-drawer-label"><?php echo esc_html($item['label']); ?></div><?php foreach($item['children'] as $child) : ?><a href="<?php echo esc_url($child['url']); ?>"><?php xv_the_icon($child['icon']); ?><?php echo esc_html($child['label']); ?></a><?php endforeach; endif; endforeach; ?></nav>
+ <nav><?php foreach($xv_nav as $item) : ?><?php if(empty($item['children'])) : ?><a href="<?php echo esc_url($item['url']); ?>"><?php xv_the_icon($item['icon']); ?><?php echo esc_html($item['label']); ?></a><?php else : ?><details class="xi-drawer-resources"><summary><?php xv_the_icon("layers"); echo esc_html($item["label"]); xv_the_icon("chevron-down"); ?></summary><?php foreach($item['children'] as $child) : ?><a href="<?php echo esc_url($child['url']); ?>"><?php xv_the_icon($child['icon']); ?><?php echo esc_html($child['label']); ?></a><?php endforeach; ?></details><?php endif; endforeach; ?></nav>
  <div class="xv-site-drawer-tools"><?php xv_lang_switcher(); ?><button type="button" class="xv-header-icon" data-xv-theme-toggle aria-label="<?php esc_attr_e('Сменить тему','xin-v2'); ?>"><?php xv_the_icon('sun'); ?></button></div>
  <?php if(xv_local_dev_available() && !is_user_logged_in()) : ?><a class="xv-header-dev" href="<?php echo esc_url(add_query_arg('dev','1',xv_login_url($xv_studio))); ?>"><?php esc_html_e('Dev-вход','xin-v2'); ?></a><?php endif; ?>
 </aside>

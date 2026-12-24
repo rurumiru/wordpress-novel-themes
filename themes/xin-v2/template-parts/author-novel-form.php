@@ -16,7 +16,7 @@ $xv_tags  = $xv_id ? wp_get_object_terms( $xv_id, 'novel_tag', array( 'fields' =
 $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 ?>
 
-<form class="xv-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+<form class="xv-form creator-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="xv_save_novel">
 	<input type="hidden" name="novel_id" value="<?php echo (int) $xv_id; ?>">
 	<?php wp_nonce_field( 'xv_save_novel' ); ?>
@@ -24,6 +24,8 @@ $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 	<div class="xv-form-grid">
 		<div class="xv-form-main">
 			<h2 class="xv-form-title"><?php echo esc_html( $xv_post ? __( 'Настройки тайтла', 'xin-v2' ) : __( 'Новый тайтл', 'xin-v2' ) ); ?></h2>
+            <?php get_template_part('template-parts/creator-book',null,['book'=>$xv_post]); ?>
+            <input type="hidden" name="genres_present" value="1">
 
 			<div class="xv-field">
 				<label class="xv-label" for="xv-title"><?php esc_html_e( 'Название', 'xin-v2' ); ?></label>
@@ -31,9 +33,12 @@ $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 			</div>
 
 			<div class="xv-field">
-				<label class="xv-label" for="xv-description"><?php esc_html_e( 'Описание', 'xin-v2' ); ?></label>
-				<textarea class="xv-textarea" id="xv-description" name="description" rows="9"><?php echo esc_textarea( $xv_post ? $xv_post->post_content : '' ); ?></textarea>
-				<p class="xv-help"><?php esc_html_e( 'Первые две-три строки попадают в карточку каталога.', 'xin-v2' ); ?></p>
+                <label class="xv-label" for="xv-summary"><?php echo esc_html(xv_creator_label('Краткая аннотация','Short synopsis','Sinopse curta')); ?></label>
+                <textarea id="xv-summary" class="xv-textarea" rows="3" name="summary"><?php echo esc_textarea($xv_post ? $xv_post->post_excerpt : ''); ?></textarea>
+            </div>
+            <div class="xv-field">
+				<?php xv_manuscript_editor('description', $xv_post ? $xv_post->post_content : ''); ?>
+				<p class="xv-help"><?php echo esc_html(xv_creator_label('Если аннотация пустая, в подборке появится начало описания.','Leave the synopsis empty to use the start of the description.','Se a sinopse estiver vazia, será usado o início da descrição.')); ?></p>
 			</div>
 
 			<div class="xv-field-row">
@@ -70,7 +75,8 @@ $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 
 				<div class="xv-field">
 					<label class="xv-label" for="xv-status"><?php esc_html_e( 'Состояние', 'xin-v2' ); ?></label>
-					<select class="xv-select" id="xv-status" name="status" data-xv-status>
+					<select class="xv-select" id="xv-status" name="status" data-xv-status <?php disabled(!current_user_can('publish_posts')); ?>>
+                        <?php if ($xv_post && 'pending'===$xv_post->post_status): ?><option value="pending" selected><?php echo esc_html(xv_creator_label('На проверке','Pending','Em análise')); ?></option><?php endif; ?>
 						<option value="draft" <?php selected( $xv_post ? $xv_post->post_status : 'draft', 'draft' ); ?>><?php esc_html_e( 'Черновик', 'xin-v2' ); ?></option>
 						<option value="publish" <?php selected( $xv_post ? $xv_post->post_status : '', 'publish' ); ?>><?php esc_html_e( 'Опубликован', 'xin-v2' ); ?></option>
 						<option value="future" <?php selected( $xv_post ? $xv_post->post_status : '', 'future' ); ?>><?php esc_html_e( 'По расписанию', 'xin-v2' ); ?></option>
@@ -107,6 +113,7 @@ $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 					<?php endif; ?>
 				</div>
 			</div>
+            <?php if (!$xv_post || current_user_can('edit_others_posts') || (int)$xv_post->post_author===get_current_user_id()): ?>
 
 			<div class="xv-form-card">
 				<h3 class="xv-aside-title"><?php esc_html_e( 'Команда проекта', 'xin-v2' ); ?></h3>
@@ -117,11 +124,13 @@ $xv_stat  = $xv_id ? xv_novel_status( $xv_id ) : null;
 					<p class="xv-help"><?php esc_html_e( 'Соавторы правят тайтл и его главы и читают ранний доступ. Логин, ник-адрес или почта — через запятую.', 'xin-v2' ); ?></p>
 				</div>
 			</div>
+            <?php endif; ?>
 
 			<div class="xv-form-card">
 				<h3 class="xv-aside-title"><?php esc_html_e( 'Обложка', 'xin-v2' ); ?></h3>
 				<?php if ( $xv_id && xv_cover_url( $xv_id ) ) : ?>
-					<img class="xv-form-cover" src="<?php echo esc_url( xv_cover_url( $xv_id ) ); ?>" alt="">
+					<label class="xv-filter-item"><input type="checkbox" class="xv-checkbox" name="remove_cover" value="1"><?php echo esc_html(xv_creator_label('Убрать обложку','Remove cover','Remover capa')); ?></label>
+                    <img class="xv-form-cover" src="<?php echo esc_url( xv_cover_url( $xv_id ) ); ?>" alt="">
 				<?php endif; ?>
 				<input class="xv-input" type="file" name="cover" accept="image/*">
 				<p class="xv-help"><?php esc_html_e( 'Вертикальная, 2:3 — например 600×900.', 'xin-v2' ); ?></p>

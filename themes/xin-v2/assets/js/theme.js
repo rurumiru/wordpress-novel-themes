@@ -266,3 +266,43 @@
 		});
 	});
 })();
+
+(() => {
+    const menu=document.querySelector('.xi-resources');
+    if (!menu) return;
+    const trigger=menu.querySelector('summary');
+    document.addEventListener('click',event=>{if(!menu.contains(event.target)) menu.open=false;});
+    document.addEventListener('keydown',event=>{
+        if(event.key==='Escape' && menu.open){menu.open=false;trigger.focus();}
+    });
+    document.addEventListener('focusin',event=>{if(!menu.contains(event.target)) menu.open=false;});
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.xf-bar select,.xf-portfolio select').forEach(el => {
+        el.addEventListener('change', () => el.form.requestSubmit());
+    });
+    const panel = document.querySelector('.xf-panel');
+    if (panel) {
+        const narrow = matchMedia('(max-width: 760px)');
+        panel.open = !narrow.matches;
+        narrow.addEventListener('change', () => panel.open = !narrow.matches);
+        panel.closest('form').addEventListener('formdata', e => {
+            for (const [key,value] of [...e.formData]) if (value === '') e.formData.delete(key);
+        });
+    }
+    document.querySelector('.xf-more')?.addEventListener('click', e => {
+        const tab = document.querySelector('.xv-book-jump a[href="#xv-book-chapters"]');
+        if (tab) { e.preventDefault(); tab.click(); tab.scrollIntoView({block:'center'}); }
+    });
+    const list = document.querySelector('.xi-desk .xv-works');
+    if (!list) return;
+    const items = [...list.querySelectorAll('.xv-work')];
+    document.querySelector('.xf-sort')?.addEventListener('change', e => {
+        const order = items.slice();
+        const title = el => el.querySelector('.xv-work-title').textContent.trim();
+        if (e.target.value === 'views') order.sort((a,b) => b.dataset.views - a.dataset.views);
+        if (e.target.value === 'title') order.sort((a,b) => title(a).localeCompare(title(b)));
+        list.append(...order);
+    });
+});

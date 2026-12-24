@@ -22,7 +22,7 @@ function xv_ui_label($label) {
     $labels = [
         'Главная'=>__('Главная','xin-v2'), 'Каталог'=>__('Каталог','xin-v2'),
         'Обновления'=>__('Обновления','xin-v2'), 'Рейтинг'=>__('Рейтинг','xin-v2'),
-        'Закладки'=>__('Закладки','xin-v2'), 'Блог'=>__('Блог','xin-v2'),
+        'Моя библиотека'=>__('Моя библиотека','xin-v2'), 'Закладки'=>__('Закладки','xin-v2'), 'Блог'=>__('Блог','xin-v2'),
         'Сообщество'=>__('Сообщество','xin-v2'), 'Ресурсы'=>__('Ресурсы','xin-v2'),
         'Студия'=>__('Студия','xin-v2'), 'Кабинет автора'=>__('Творческая студия','xin-v2'),
         'Помощь'=>__('Помощь','xin-v2'), 'Правила'=>__('Правила','xin-v2'),
@@ -40,13 +40,23 @@ function xv_ui_label($label) {
         'Мистика'=>__('Мистика','xin-v2'), 'Научная фантастика'=>__('Научная фантастика','xin-v2'),
         'Психология'=>__('Психология','xin-v2'),
     ];
+    $extra = [
+        'антигерой'=>['Antihero','Anti-herói'], 'выживание'=>['Survival','Sobrevivência'],
+        'дворцовые интриги'=>['Palace intrigue','Intrigas palacianas'], 'команда'=>['Teamwork','Trabalho em equipe'],
+        'культивация'=>['Cultivation','Cultivo'], 'магическая академия'=>['Magic academy','Academia de magia'],
+        'медленный роман'=>['Slow burn','Romance gradual'], 'перерождение'=>['Reincarnation','Reencarnação'],
+        'путешествие'=>['Journey','Jornada'], 'расследование'=>['Investigation','Investigação'],
+        'сильный герой'=>['Powerful protagonist','Protagonista poderoso'], 'система'=>['System','Sistema'],
+        'Анонс'=>['Coming soon','Em breve'],'Тестовый жанр'=>['Test genre','Gênero de teste']
+    ];
+    if (isset($extra[$label]) && xv_current_lang()!=='ru') return $extra[$label][xv_current_lang()==='pt'?1:0];
     return $labels[$label] ?? $label;
 }
 add_filter('nav_menu_item_title',function($title){return is_admin() ? $title : xv_ui_label($title);});
 add_filter('document_title_parts',function($parts){if(!is_admin() && isset($parts['title'])) $parts['title']=xv_ui_label($parts['title']);return $parts;});
 add_filter('the_title',function($title,$id){return !is_admin() && get_post_type($id)==='page' ? xv_ui_label($title) : $title;},20,2);
 function xv_localize_ui_term($term) {
-    if(is_admin() || !($term instanceof WP_Term) || !in_array($term->taxonomy,['genre','novel_status'],true)) return $term;
+    if(is_admin() || !($term instanceof WP_Term) || !in_array($term->taxonomy,['genre','novel_status','novel_tag'],true)) return $term;
     $translated=clone $term; $translated->name=xv_ui_label($term->name); return $translated;
 }
 add_filter('get_term','xv_localize_ui_term');
@@ -76,7 +86,7 @@ function xv_current_lang() {
 	$langs = xv_languages();
 
 	// Явный выбор из адреса важнее всего: по нему приходят со ссылки.
-	if ( isset( $_GET['lang'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( isset( $_GET['lang'] ) && is_string( $_GET['lang'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$key = sanitize_key( wp_unslash( $_GET['lang'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		if ( isset( $langs[ $key ] ) ) {
@@ -84,7 +94,7 @@ function xv_current_lang() {
 		}
 	}
 
-	if ( isset( $_COOKIE[ XV_LANG_COOKIE ] ) ) {
+	if ( isset( $_COOKIE[ XV_LANG_COOKIE ] ) && is_string( $_COOKIE[ XV_LANG_COOKIE ] ) ) {
 		$key = sanitize_key( wp_unslash( $_COOKIE[ XV_LANG_COOKIE ] ) );
 
 		if ( isset( $langs[ $key ] ) ) {
@@ -105,7 +115,7 @@ function xv_current_lang() {
 }
 
 function xv_lang_cookie() {
-	if ( ! isset( $_GET['lang'] ) || headers_sent() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! isset( $_GET['lang'] ) || !is_string( $_GET['lang'] ) || headers_sent() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}
 
@@ -123,7 +133,7 @@ add_action( 'init', 'xv_lang_cookie', 1 );
  * Админку не трогаем: там язык выбирает сам WordPress по учётной записи.
  */
 function xv_filter_locale( $locale ) {
-	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+	if ( (is_admin() && !wp_doing_ajax()) || wp_doing_cron() ) {
 		return $locale;
 	}
 
@@ -162,3 +172,22 @@ function xv_lang_switcher() {
 
 	echo '</div>';
 }
+
+// A Russian WordPress installation may supply Russian month names even in a different front-end locale.
+add_filter('wp_date', static function ($date, $format, $timestamp, $timezone) {
+    if (is_admin() || xv_current_lang()==='ru' || !preg_match('/[А-Яа-яЁё]/u',$date)) return $date;
+    $instant = (new DateTimeImmutable('@'.$timestamp))->setTimezone($timezone ?: wp_timezone());
+    $months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    if (xv_current_lang()==='pt') {
+        $short = $months[(int)$instant->format('n')-1];
+        $format = str_replace('M',addcslashes($short,'a..z'),$format);
+    }
+    return $instant->format($format);
+}, 20, 4);
+
+add_filter('the_title', static function($title,$id) {
+    if (!is_admin() && xv_current_lang()!=='ru' && preg_match('/^Глава\s+([\d.]+)$/u',$title,$m) && get_post_type($id)==='chapter') {
+        return (xv_current_lang()==='pt'?'Capítulo ':'Chapter ').$m[1];
+    }
+    return $title;
+}, 21, 2);

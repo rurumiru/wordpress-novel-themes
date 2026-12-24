@@ -32,7 +32,7 @@ $xv_orders = array(
 );
 ?>
 
-<section class="xv-comments" id="comments" data-xv-comments="<?php echo (int) $xv_post_id; ?>">
+<section class="xv-comments" id="comments" data-order="<?php echo esc_attr($xv_order); ?>" data-login="<?php echo esc_url(xv_login_url(get_permalink().'#comments')); ?>" data-cancel="<?php echo esc_attr(xv_creator_label('Отмена','Cancel','Cancelar')); ?>" data-xv-comments="<?php echo (int) $xv_post_id; ?>">
 
 	<div class="xv-comments-bar">
 		<h2 class="xv-comments-title">
@@ -54,8 +54,8 @@ $xv_orders = array(
 			<form class="xv-cmt-form" data-xv-cmt-form>
 				<?php echo xv_avatar( get_current_user_id(), 34, 'xv-cmt-form-avatar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<div class="xv-cmt-form-body">
-					<div class="xv-cmt-composer-name"><?php echo esc_html(wp_get_current_user()->display_name); ?><span><?php esc_html_e('Ваш комментарий','xin-v2'); ?></span></div>
-					<textarea class="xv-textarea" name="text" rows="3" placeholder="<?php esc_attr_e( 'Поделитесь впечатлениями…', 'xin-v2' ); ?>" aria-label="<?php esc_attr_e( 'Текст комментария', 'xin-v2' ); ?>" required></textarea>
+					<div class="xv-cmt-composer-name"><?php echo esc_html(xv_author_name(get_current_user_id())); ?><span><?php esc_html_e('Ваш комментарий','xin-v2'); ?></span></div>
+					<textarea class="xv-textarea" name="text" rows="3" maxlength="4000" placeholder="<?php esc_attr_e( 'Поделитесь впечатлениями…', 'xin-v2' ); ?>" aria-label="<?php esc_attr_e( 'Текст комментария', 'xin-v2' ); ?>" required></textarea>
 					<div class="xv-cmt-form-foot">
 						<span class="xv-cmt-form-note" data-xv-cmt-note></span>
 						<button type="submit" class="xv-btn primary sm"><?php esc_html_e( 'Отправить', 'xin-v2' ); ?></button>
@@ -66,7 +66,7 @@ $xv_orders = array(
 			<div class="xv-cmt-guest">
 				<p><?php esc_html_e( 'Чтобы оставить комментарий, войдите.', 'xin-v2' ); ?></p>
 				<div class="xv-cmt-guest-actions">
-					<a class="xv-btn primary sm" href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"><?php esc_html_e( 'Войти', 'xin-v2' ); ?></a>
+					<a class="xv-btn primary sm" href="<?php echo esc_url( xv_login_url( get_permalink().'#comments' ) ); ?>"><?php esc_html_e( 'Войти', 'xin-v2' ); ?></a>
 					<?php if ( get_option( 'users_can_register' ) ) : ?>
 						<a class="xv-btn sm" href="<?php echo esc_url( wp_registration_url() ); ?>"><?php esc_html_e( 'Регистрация', 'xin-v2' ); ?></a>
 					<?php endif; ?>

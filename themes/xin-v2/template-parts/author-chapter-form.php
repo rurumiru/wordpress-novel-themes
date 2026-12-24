@@ -14,9 +14,9 @@ $xv_id       = isset( $args['chapter'] ) ? (int) $args['chapter'] : 0;
 $xv_post     = $xv_id ? get_post( $xv_id ) : null;
 $xv_novel    = $xv_novel_id ? get_post( $xv_novel_id ) : null;
 
-if ( $xv_post && ! current_user_can( 'edit_post', $xv_id ) ) {
-	$xv_post = null;
-	$xv_id   = 0;
+if ( $xv_id && (!$xv_post || 'chapter' !== $xv_post->post_type || (int)get_post_meta($xv_id,'_xin_novel',true)!==$xv_novel_id || !current_user_can('edit_post',$xv_id)) ) {
+	echo esc_html__('Недостаточно прав.', 'xin-v2');
+	return;
 }
 
 if ( ! $xv_novel ) {
@@ -30,7 +30,7 @@ $xv_locked = $xv_id ? get_post_meta( $xv_id, '_xin_locked', true ) : '';
 $xv_unlock = $xv_id ? (int) get_post_meta( $xv_id, '_xin_unlock_at', true ) : 0;
 ?>
 
-<form class="xv-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+<form class="xv-form creator-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="xv_save_chapter">
 	<input type="hidden" name="novel_id" value="<?php echo (int) $xv_novel_id; ?>">
 	<input type="hidden" name="chapter_id" value="<?php echo (int) $xv_id; ?>">
@@ -55,14 +55,7 @@ $xv_unlock = $xv_id ? (int) get_post_meta( $xv_id, '_xin_unlock_at', true ) : 0;
 			</div>
 
 			<div class="xv-field">
-				<label class="xv-label" for="xv-content"><?php esc_html_e( 'Текст главы', 'xin-v2' ); ?></label>
-				<div class="xv-editor-toolbar"><button type="button" data-xv-editor-tab="edit" aria-pressed="true"><?php esc_html_e( 'Редактор', 'xin-v2' ); ?></button><button type="button" data-xv-editor-tab="preview" aria-pressed="false"><?php esc_html_e( 'Предпросмотр', 'xin-v2' ); ?></button><span><?php esc_html_e( 'Текст → глава', 'xin-v2' ); ?></span></div>
-				<textarea class="xv-textarea xv-editor" id="xv-content" name="content" rows="26" data-xv-count><?php echo esc_textarea( $xv_post ? $xv_post->post_content : '' ); ?></textarea>
-				<div class="xv-editor-preview" data-xv-editor-preview hidden></div>
-				<p class="xv-help">
-					<span data-xv-count-out></span>
-					<?php esc_html_e( 'Пустая строка разделяет абзацы.', 'xin-v2' ); ?>
-				</p>
+				<?php xv_manuscript_editor('content', $xv_post ? $xv_post->post_content : ''); ?>
 			</div>
 		</div>
 
@@ -72,7 +65,8 @@ $xv_unlock = $xv_id ? (int) get_post_meta( $xv_id, '_xin_unlock_at', true ) : 0;
 
 				<div class="xv-field">
 					<label class="xv-label" for="xv-chapter-status"><?php esc_html_e( 'Состояние', 'xin-v2' ); ?></label>
-					<select class="xv-select" id="xv-chapter-status" name="status" data-xv-status>
+					<select class="xv-select" id="xv-chapter-status" name="status" data-xv-status <?php disabled(!current_user_can('publish_posts')); ?>>
+                        <?php if ($xv_post && 'pending'===$xv_post->post_status): ?><option value="pending" selected><?php echo esc_html(xv_creator_label('На проверке','Pending','Em análise')); ?></option><?php endif; ?>
 						<option value="draft" <?php selected( $xv_post ? $xv_post->post_status : 'draft', 'draft' ); ?>><?php esc_html_e( 'Черновик', 'xin-v2' ); ?></option>
 						<option value="publish" <?php selected( $xv_post ? $xv_post->post_status : '', 'publish' ); ?>><?php esc_html_e( 'Опубликована', 'xin-v2' ); ?></option>
 						<option value="future" <?php selected( $xv_post ? $xv_post->post_status : '', 'future' ); ?>><?php esc_html_e( 'По расписанию', 'xin-v2' ); ?></option>

@@ -1,33 +1,167 @@
-# XI Novels 3 — beta
+# XI Novels　 /　 3.1 Beta 5
 
-[English](README.md) · [Русский](README.ru.md) · **Português**
+[English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/xin-v2-3/home-dark.jpg">
-  <img alt="XI Novels 3" src="screenshots/xin-v2-3/home-light.jpg">
-</picture>
+**Um lar para suas histórias** — Uma biblioteca WordPress onde leitores acompanham novos capítulos e equipes publicam no mesmo site.
 
-<sub>A imagem acima acompanha o seu tema do GitHub, claro ou escuro.</sub>
+[🌐 Site do projeto](https://rurumiru.github.io/wordpress-novel-themes/pt-BR.html)　·　[Baixar pacote](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-platform-3.1.0-beta.5.zip)　·　[Apenas o tema](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.5)
 
-XI Novels é um tema WordPress para sites de novels e traduções: página inicial, catálogo, página do título, leitor, discussões e um estúdio para autores e tradutores. Na versão 3, o **XIN-V2** passou a ser o tema principal. O tema anterior, **XIN-Com**, continua no repositório como alternativa, e os dois usam o mesmo banco de dados.
+![XI Novels](docs/media/platform/home-dark.jpg)
 
-> **Versão beta.** O modelo de dados `_xin_*`, a hierarquia de templates e os hooks são estáveis; a marcação dos componentes compartilhados pode mudar entre as betas. Faça backup do banco de dados e da pasta `uploads` antes de instalar num site em produção.
->
-> **Baixar:** [a versão mais recente](https://github.com/rurumiru/wordpress-novel-themes/releases/latest) — o tema, o XIN Setup e a demonstração.
+**WordPress 6.4+　 /　 PHP 8.0+　 /　 mbstring　 /　 GPL-2.0+　 /　 RU · EN · PT-BR**
 
-## Na branch main · 3.0.4-beta.3
+## Plataforma
 
-O ranking dos leitores aparece ao lado dos destaques na página inicial. Em telas grandes, a navegação ocupa uma linha. A demonstração 3.0.2 inclui capas ilustradas para os 15 livros.
+### 01　Descubra
 
-## Versão mais recente: 3.0.4-beta.1 — perfis de membros
+Da vitrine ilustrada ao capítulo mais recente. Abra uma obra pela página inicial, compare os rankings por gênero ou acompanhe as atualizações.
 
-Cada membro agora tem uma página pública: banner, avatar, função, ano de cadastro, bio, links e obras publicadas. As obras incluem os títulos do próprio membro e os projetos em que ele faz parte da equipe. As estatísticas consideram a lista inteira; as capas são paginadas de doze em doze.
+### 02　Monte sua seleção
 
-Rascunhos, projetos de outras pessoas, e-mails e histórico de leitura nunca aparecem na página pública. Os links para a biblioteca pessoal e para o estúdio só aparecem para o dono do perfil. Qualquer membro conectado, inclusive assinantes, pode alterar bio, pseudônimo, subtítulo, links e avatar pelo mesmo formulário de perfil do site.
+Escolha capas ou lista. Combine um ou todos os gêneros, exclua outros e filtre por tags, status, autor ou tradutor, país, intervalo de anos, nota mínima e número de capítulos. Ordene por data crescente ou decrescente, atualização, visualizações, nota, capítulos ou título.
 
-<img width="720" src="screenshots/xin-v2-3/profile-desktop.jpg" alt="Perfil de membro">
+<details><summary>Captura de tela</summary>
 
-## O caminho: da primeira beta à versão 3
+![Monte sua seleção](docs/media/platform/catalog51360.jpg)
+
+</details>
+
+### 03　Por dentro da obra
+
+Leia a sinopse, confira os créditos e os três capítulos publicados mais recentes. Dê uma nota de 1 a 5, favorite ou escolha uma estante. Abra o índice para buscar capítulos pelo título.
+
+<details><summary>Captura de tela</summary>
+
+![Por dentro da obra](docs/media/platform/more5.jpg)
+
+</details>
+
+### 04　Leia no seu ritmo
+
+Um capítulo por página. Ajuste fonte, espaçamento e cores e retome a leitura pela biblioteca. O XI Shelves mantém o status de leitura separado do último capítulo e dos favoritos.
+
+<details><summary>Captura de tela</summary>
+
+![Leia no seu ritmo](docs/media/platform/reader-desktop.jpg)
+
+</details>
+
+### 05　Converse sobre a leitura
+
+Responda na conversa, reconheça a equipe pelos cargos e envie comentários com Ctrl ou Cmd + Enter. A exclusão exige confirmação.
+
+<details><summary>Captura de tela</summary>
+
+![Converse sobre a leitura](docs/media/platform/comments-desktop.jpg)
+
+</details>
+
+### 06　Conheça a equipe
+
+O portfólio público reúne obras e traduções publicadas. Ordene por atualização, publicação ou título. Rascunhos e histórico de leitura continuam privados.
+
+<details><summary>Captura de tela</summary>
+
+![Conheça a equipe](docs/media/platform/fan1360.jpg)
+
+</details>
+
+### 07　Seu perfil
+
+Escolha capa, avatar, pseudônimo e obra em destaque. Inclua uma apresentação, biografia, site e link de apoio. Confira a página antes de compartilhá-la.
+
+<details><summary>Captura de tela</summary>
+
+![Seu perfil](docs/media/platform/custom1360.jpg)
+
+</details>
+
+### 08　Publique pelo estúdio
+
+Crie uma obra, envie a capa e escreva um resumo para a vitrine. Edite a descrição completa e os capítulos no modo visual ou em HTML. Confira a prévia, salve um rascunho, agende a publicação e gerencie colaboradores. O XI Editorial indica o que falta.
+
+<details><summary>Captura de tela</summary>
+
+![Publique pelo estúdio](docs/media/platform/desk51360.jpg)
+
+</details>
+
+| Plataforma | Estúdio | Leitor | PT-BR |
+|---|---|---|---|
+|![home-mobile](docs/media/platform/home-mobile.jpg)|![desk5390](docs/media/platform/desk5390.jpg)|![reader-mobile](docs/media/platform/reader-mobile.jpg)|![ranking-mobile-pt](docs/media/platform/ranking-mobile-pt.jpg)|
+
+## Instalação
+
+1. Faça backup do banco de dados e de uploads. Teste em uma cópia com WordPress 6.4+ e PHP 8.0+.
+2. Extraia o pacote uma vez. Em Aparência → Temas → Adicionar → Enviar tema, instale o ZIP interno xin-v2 e ative XI Community Library.
+3. Envie cada plugin separadamente. Em um site novo, ative XIN Setup para criar páginas e configurar links permanentes. Adicione XI Shelves para estantes e XI Editorial para verificações em Ferramentas.
+4. Para a demonstração, ative o PHP GD. Ative XI Demo Content e execute a importação em Ferramentas. Abra o catálogo, leia um capítulo e teste o estúdio com uma conta de editor.
+
+- [xin-v2-3.1.0-beta.5.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-v2-3.1.0-beta.5.zip)
+- [xin-setup-3.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xin-setup-3.0.0.zip)
+- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-shelves-1.0.0.zip)
+- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-editorial-1.0.0.zip)
+- [xi-demo-content-3.0.2.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.5/xi-demo-content-3.0.2.zip)
+
+## Trajetória
+
+- **0.0.1**　Leitor em tela cheia e estúdio no site
+- **0.0.8–9**　Contas e moderação no site
+- **0.1–0.8**　EPUB, FB2, coautores, glossário, importação, PT-BR e quadrinhos
+- **0.9**　Tipografia editorial e página inicial simplificada
+- **2.0**　XIN-V2 e XIN-Com compartilham dados, Setup e Turbo
+- **3.0–3.0.4**　XIN-V2 se torna o tema principal. Carrossel, rankings, capas e perfis
+- **3.1 β5**　Filtros avançados, detalhes da obra, estúdio, portfólios, XI Shelves e XI Editorial
+
+## Dúvidas
+
+<details><summary>Qual ZIP devo enviar ao WordPress?</summary>
+
+Envie apenas xin-v2 para Temas. O pacote contém cinco arquivos ZIP e um guia. Instale os plugins separadamente.
+
+</details>
+
+<details><summary>Como migrar do XIN-Com?</summary>
+
+Os dois temas usam metadados _xin_*. Faça backup, troque o tema em homologação e confira menus, links e modelos personalizados. Pule a demonstração em produção.
+
+</details>
+
+<details><summary>Por que um capítulo retorna 404?</summary>
+
+Salve Configurações → Links permanentes novamente. Confira XIN Setup e as regras do servidor. Verifique a publicação e o vínculo com a obra.
+
+</details>
+
+<details><summary>Por que a obra continua em russo?</summary>
+
+A escolha de idioma altera a interface. Obras, nomes, publicações e comentários mantêm o texto original. Separe o cache por xv_lang.
+
+</details>
+
+<details><summary>Onde está o editor visual?</summary>
+
+Abra a descrição completa ou o capítulo no estúdio. Ative a edição visual na conta do WordPress. O resumo usa texto simples.
+
+</details>
+
+<details><summary>E se eu desativar XI Shelves?</summary>
+
+Os controles somem, mas as escolhas ficam nos metadados do usuário. Reative o plugin para voltar a usá-los.
+
+</details>
+
+<details><summary>Como informar um erro?</summary>
+
+Abra uma issue no GitHub com versões do WordPress e PHP, idioma, largura da tela e passos para reproduzir. Oculte dados pessoais nas capturas.
+
+</details>
+
+[Changelog](CHANGELOG.md) · [GitHub Issues](https://github.com/rurumiru/wordpress-novel-themes/issues) · [GPL](LICENSE)
+
+<details><summary>Arquivo ilustrado</summary>
+
+### O caminho: da primeira beta à versão 3
 
 A primeira beta pública saiu em 15 de agosto de 2026, e o XI Novels 3 em 13 de outubro. Nesse intervalo foram 26 versões com tag, e o visual foi refeito quatro vezes.
 
@@ -107,7 +241,7 @@ A 3.0.1 trouxe uma demonstração ilustrada; a 3.0.3 refez o ranking e revisou a
 |---|---|
 | ![Leitor, 0.0.1](docs/media/history/reader-0.0.1.jpg) | ![Leitor, 3.0](screenshots/xin-v2-3/reader-desktop.jpg) |
 
-## Front-end
+### Front-end
 
 - **Sem etapa de build.** Sem npm, sem bundler, sem framework CSS. Os estilos usam o sistema de tokens do próprio tema. Os scripts são JavaScript puro, divididos em módulos (interface, leitor, discussões, glossário, notificações) e carregados no fim da página.
 - **Nenhuma requisição para outro domínio.** As fontes vêm com o tema — Manrope na interface e mais três famílias, só cirílico e latim. Os ícones são SVG embutido.
@@ -117,7 +251,7 @@ A 3.0.1 trouxe uma demonstração ilustrada; a 3.0.3 refez o ranking e revisou a
 - **Celular.** Menu em gaveta e navegação inferior; o layout foi verificado em 320, 390 e 768 px. O carrossel funciona com setas, pontos, teclado e rolagem comum, e respeita `prefers-reduced-motion`. A tecla <kbd>/</kbd> abre a busca.
 - **Web Push** para novos capítulos via service worker.
 
-## Back-end
+### Back-end
 
 - **Modelo de dados.** Tipos de post `novel` e `chapter`, taxonomias de gêneros, tags e status, e metadados `_xin_*`. Os metadados são compartilhados pelo XIN-V2 e pelo XIN-Com, então dá para trocar de tema sem migrar dados.
 - **A ordem dos capítulos** é um índice guardado nos metadados do título e reconstruído automaticamente quando um capítulo surge, muda de número ou de status, ou é excluído. O sumário de um título com 4.000 capítulos custa seis consultas — o mesmo que um título com quatro.
@@ -136,7 +270,7 @@ A 3.0.1 trouxe uma demonstração ilustrada; a 3.0.3 refez o ranking e revisou a
 | **XI From Fictioneer** | Migra um site do tema Fictioneer em lotes, com registro e opção de desfazer. |
 | **XI Novel Manager** | Edição de títulos em massa: status, gêneros, donos, capas, CSV. |
 
-## Por que tudo acontece fora do painel
+### Por que tudo acontece fora do painel
 
 O WordPress parte do princípio de que o trabalho é feito no `/wp-admin`. Num site de leitura isso atrapalha quase todo mundo que trabalha nele, por isso leitores, autores e moderadores têm cada um a sua tela no próprio site. Permissões, dados e verificações continuam com o WordPress.
 
@@ -145,80 +279,4 @@ O WordPress parte do princípio de que o trabalho é feito no `/wp-admin`. Num s
 - **Moderadores.** O moderador precisa de três coisas: a fila de comentários, as funções e os pedidos para virar autor. Não faz sentido mandá-lo para as tabelas do painel por causa disso, onde ele também veria todo o resto, que não precisa ver. O painel do site oferece exatamente essas três coisas. Por ele não dá para promover nem rebaixar um administrador, e ninguém pode mudar a própria função.
 - **O que continua com o WordPress.** Toda ação no site passa por verificação de nonce e por `current_user_can()`. Os dados são posts, metadados e a tabela de comentários comuns. Por isso moderação, antispam, importadores e backups continuam funcionando, e o `/wp-admin` segue disponível para o administrador fazer todo o resto.
 
-## Instalação
-
-Requer WordPress 6.4+ e PHP 8.0+. Os recursos de texto, capas e EPUB precisam de `mbstring`, suporte a imagens e `ZipArchive`.
-
-1. Instale o tema a partir de `xin-v2-3.0.4-beta.3.zip` e ative **XI Community Library**.
-2. Instale o plugin a partir de `xin-setup-3.0.0.zip` e ative **XIN Setup**.
-3. Abra o painel do WordPress, e a configuração roda sozinha. O relatório fica em **Ferramentas → Настройка темы** — por enquanto, as telas do próprio plugin estão em russo.
-4. Importe seus títulos ou instale `xi-demo-content-3.0.2.zip` para experimentar o tema com conteúdo de demonstração.
-
-> **Servidor.** No Apache, o `.htaccess` precisa ter permissão de escrita. No Nginx, use o fallback habitual do WordPress, `try_files $uri $uri/ /index.php?$args;`; o plugin não consegue alterar a configuração do Nginx.
-
-| Arquivo | O que é |
-|---|---|
-| `xin-v2-3.0.4-beta.3.zip` | O tema. Aparece na lista de temas como **XI Community Library**. |
-| `xin-setup-3.0.0.zip` | XIN Setup 3, configuração automática do site. |
-| `xi-demo-content-3.0.2.zip` | Conteúdo de demonstração: 15 títulos, 65 capítulos, 15 capas ilustradas. Opcional. |
-
-Os demais plugins estão na pasta `plugins/` do repositório.
-
-## O que foi verificado e o que ainda não foi
-
-Verificado numa instalação local: PHP 8.3, WordPress e banco SQLite. Foram cobertos configuração, avaliações, estúdio, discussões, biblioteca, exportação EPUB e FB2, troca de idioma e de esquema, e layouts em 320, 390 e 768 px. O tema não foi testado em aparelhos iOS ou Android físicos. Entrega de e-mail e Web Push, pagamentos via WooCommerce e combinações com plugins de terceiros precisam ser testados no seu próprio ambiente.
-
-## Repositório
-
-| Caminho | Conteúdo |
-|---|---|
-| `themes/xin-v2` | O tema principal da 3.0 |
-| `themes/xin-com` | O tema alternativo, no mesmo banco de dados |
-| `plugins/xin-setup` | Configuração automática depois da instalação e da importação |
-| `plugins/xi-novel-import`, `plugins/xi-from-fictioneer` | Importação |
-| `plugins/xi-novel-manager`, `plugins/xi-studio` | Gerenciamento de títulos em massa e editor visual |
-| `plugins/xin-turbo`, `plugins/xin-v2-kit` | Velocidade e manutenção de dados, opcionais |
-| `screenshots/xin-v2-3` | Capturas do design atual |
-| `docs/media/history` | Capturas das versões anteriores |
-| `docs/media/covers` | Capas de demonstração |
-| `tools/verify-release.php` | Verificações locais de configuração e avaliações |
-
-O repositório não contém banco de dados do WordPress, `uploads`, contas nem senhas. Textos e contadores nas capturas são conteúdo de demonstração.
-
-## Rode as verificações você mesmo
-
-```bash
-php tools/verify-release.php /path/to/test-wordpress/wp-load.php
-```
-
-O script altera configurações do site e cria registros temporários, que depois vão para a lixeira. Rode-o só numa instalação de teste.
-
-Licença GPL-2.0-or-later, veja [LICENSE](LICENSE).
-
-[Registro de alterações](CHANGELOG.md) · [Apresentação do design](docs/design-v3.md) · [Instalação](docs/install.md) · [Relatório de verificação](docs/validation-v3.md)
-
-## Como fica
-
-<table>
-<tr>
-<td width="33%"><img src="screenshots/xin-v2-3/catalog-desktop.jpg" alt="Catálogo"><br><sub>Catálogo</sub></td>
-<td width="33%"><img src="screenshots/xin-v2-3/title-desktop.jpg" alt="Título"><br><sub>Título</sub></td>
-<td width="33%"><img src="screenshots/xin-v2-3/home-carousel.jpg" alt="Carrossel"><br><sub>Carrossel</sub></td>
-</tr>
-<tr>
-<td><img src="screenshots/xin-v2-3/reader-desktop.jpg" alt="Leitor"><br><sub>Leitor</sub></td>
-<td><img src="screenshots/xin-v2-3/studio-editor.jpg" alt="Estúdio"><br><sub>Estúdio</sub></td>
-<td><img src="screenshots/xin-v2-3/comments-desktop.jpg" alt="Discussões"><br><sub>Discussões</sub></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="25%"><img src="screenshots/xin-v2-3/home-mobile.jpg" alt=""></td>
-<td width="25%"><img src="screenshots/xin-v2-3/catalog-mobile.jpg" alt=""></td>
-<td width="25%"><img src="screenshots/xin-v2-3/reader-mobile.jpg" alt=""></td>
-<td width="25%"><img src="screenshots/xin-v2-3/ranking-mobile-pt.jpg" alt=""></td>
-</tr>
-</table>
-
-<sub>Celular, 390 px; o ranking aparece em português do Brasil.</sub>
+</details>

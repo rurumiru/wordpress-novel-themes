@@ -9,6 +9,9 @@
       panel.classList.toggle('is-active', active);
       panel.querySelectorAll('a').forEach(link => link.tabIndex = active ? 0 : -1);
     });
+    root.closest('.platform-lead')?.querySelectorAll('[data-preview]').forEach(link => {
+      link.hidden = Number(link.dataset.preview) === index;
+    });
     picks.forEach((pick, i) => {
       const active = i === index;
       pick.classList.toggle('is-active', active);

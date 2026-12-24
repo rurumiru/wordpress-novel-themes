@@ -29,7 +29,7 @@ $xv_chapters = xv_author_chapters( $xv_novel_id );
 		<?php endif; ?>
 	</span>
 	<div>
-		<h2 class="xv-work-head-title"><?php echo esc_html( $xv_novel->post_title ); ?></h2>
+		<h2 class="xv-work-head-title"><?php esc_html_e('Главы','xin-v2'); ?></h2>
 		<p class="xv-work-head-meta">
 			<?php
 			printf(
@@ -45,7 +45,9 @@ $xv_chapters = xv_author_chapters( $xv_novel_id );
 </div>
 
 <?php if ( $xv_chapters ) : ?>
-	<div class="xv-toc">
+	<input type="search" class="xv-input xi-find-chapter" placeholder="<?php esc_attr_e('Поиск по главам','xin-v2'); ?>" aria-label="<?php esc_attr_e('Поиск по главам','xin-v2'); ?>">
+    <p data-no-chapters hidden><?php echo esc_html(xv_creator_label('Ничего не найдено','No matches','Nenhum resultado')); ?></p>
+    <div class="xv-toc">
 		<div class="xv-toc-legend">
 			<span><?php esc_html_e( '№', 'xin-v2' ); ?></span>
 			<span><?php esc_html_e( 'Название', 'xin-v2' ); ?></span>
@@ -60,7 +62,7 @@ $xv_chapters = xv_author_chapters( $xv_novel_id );
 			<div class="xv-toc-row is-static">
 				<span class="xv-toc-num"><?php echo esc_html( xv_chapter_number( $xv_chapter->ID ) ?: (string) ( $xv_i + 1 ) ); ?></span>
 				<span class="xv-toc-title">
-					<a href="<?php echo esc_url( xv_author_url( array( 'work' => $xv_novel_id, 'part' => $xv_chapter->ID, 'view' => 'chapter' ) ) ); ?>"><?php echo esc_html( $xv_chapter->post_title ); ?></a>
+					<a href="<?php echo esc_url( xv_author_url( array( 'work' => $xv_novel_id, 'part' => $xv_chapter->ID, 'view' => 'chapter' ) ) ); ?>"><?php echo esc_html( get_the_title( $xv_chapter ) ); ?></a>
 					<?php if ( 'publish' !== $xv_chapter->post_status ) : ?>
 						<span class="xv-toc-badge"><?php echo esc_html( $xv_status ? $xv_status->label : $xv_chapter->post_status ); ?></span>
 					<?php endif; ?>

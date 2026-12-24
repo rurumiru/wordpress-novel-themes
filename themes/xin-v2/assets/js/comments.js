@@ -42,12 +42,55 @@
 	}
 
 	function setCount(value) {
-		if (counter) { counter.textContent = value.toLocaleString('ru-RU'); }
+		if (counter) { counter.textContent = Number(value).toLocaleString(document.documentElement.lang || 'en'); }
 	}
 
 	/* ── Отправка ───────────────────────────────────────────── */
 
-	function submit(form, parent) {
+	function decorate(form) {
+        const input = form.querySelector('textarea');
+        const foot = form.querySelector('.xv-cmt-form-foot');
+        const note = form.querySelector('[data-xv-cmt-note]');
+        note.setAttribute('role','status');
+        const count = document.createElement('span');
+        count.className = 'xv-cmt-length';
+        foot.insertBefore(count,foot.querySelector('button'));
+        function update(){
+            const size = Array.from(input.value).length;
+            count.textContent = size + ' / 4000';
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight+3,320)+'px';
+        }
+        input.addEventListener('input',update);
+        input.addEventListener('keydown',event=>{
+            if ((event.ctrlKey || event.metaKey) && event.key==='Enter' && !event.isComposing) {
+                event.preventDefault();
+                form.requestSubmit();
+            }
+        });
+        if (form.dataset.parent) {
+            input.setAttribute('aria-label',say('replyPlaceholder'));
+            const cancel = document.createElement('button');
+            cancel.type='button';
+            cancel.className='xv-cmt-act';
+            cancel.textContent=root.dataset.cancel;
+            cancel.onclick=()=>form.remove();
+            foot.insertBefore(cancel,foot.querySelector('button'));
+        }
+        update();
+    }
+    root.querySelectorAll('[data-xv-cmt-form]').forEach(decorate);
+    function actionError(button,error) {
+        const host = button.closest('.xv-cmt-body');
+        let alert = host.querySelector('[role=alert]');
+        if (!alert) {
+            alert=document.createElement('p');
+            alert.setAttribute('role','alert');
+            host.appendChild(alert);
+        }
+        alert.textContent=error.message || say('error');
+    }
+    function submit(form, parent) {
 		var field = form.querySelector('textarea');
 		var text = field.value.trim();
 
@@ -58,7 +101,9 @@
 		}
 
 		var button = form.querySelector('button[type="submit"]');
-		button.disabled = true;
+		if (button.disabled) return;
+        field.readOnly = true;
+        button.disabled = true;
 		note(form, say('sending'));
 
 		send('comment', { post: postId, parent: parent || 0, text: text })
@@ -96,7 +141,7 @@
 					kids.setAttribute('data-xv-cmt-children', '');
 					thread2.appendChild(kids);
 
-					list.insertBefore(thread2, list.firstChild);
+					if (root.dataset.order==='old') list.appendChild(thread2); else list.prepend(thread2);
 
 					field.value = '';
 					note(form, say('posted'));
@@ -106,7 +151,7 @@
 				setCount(data.count);
 			})
 			.catch(function (error) { note(form, error.message, true); })
-			.finally(function () { button.disabled = false; });
+			.finally(function () { button.disabled = false; field.readOnly=false; field.dispatchEvent(new Event('input')); });
 	}
 
 	root.addEventListener('submit', function (event) {
@@ -133,7 +178,7 @@
 			}
 
 			if (!xvData.loggedIn) {
-				window.location.href = xvData.home + 'wp-login.php';
+				window.location.href = root.dataset.login;
 				return;
 			}
 
@@ -150,7 +195,8 @@
 				'</div></div>';
 
 			thread.querySelector('[data-xv-cmt-children]').appendChild(form);
-			form.querySelector('textarea').focus();
+			decorate(form);
+            form.querySelector('textarea').focus();
 			return;
 		}
 
@@ -160,7 +206,7 @@
 
 		if (like) {
 			if (!xvData.loggedIn) {
-				window.location.href = xvData.home + 'wp-login.php';
+				window.location.href = root.dataset.login;
 				return;
 			}
 
@@ -174,7 +220,7 @@
 					var out = like.querySelector('[data-xv-cmt-likes]');
 					if (out) { out.textContent = data.likes; }
 				})
-				.catch(function () {})
+				.catch(function (error) {actionError(like,error);})
 				.finally(function () { like.disabled = false; });
 
 			return;
@@ -185,7 +231,24 @@
 		var remove = event.target.closest('[data-xv-cmt-delete]');
 
 		if (remove) {
-			if (!window.confirm(say('dropAsk'))) { return; }
+			if (!remove.dataset.confirmed) {
+                const prompt = document.createElement('span');
+                prompt.className='xv-cmt-confirm';
+                prompt.textContent=say('dropAsk');
+                const yes=document.createElement('button');
+                const no=document.createElement('button');
+                yes.type=no.type='button';
+                yes.textContent=remove.textContent.trim();
+                no.textContent=root.dataset.cancel;
+                no.onclick=()=>{prompt.remove();remove.hidden=false;remove.focus();};
+                yes.onclick=()=>{prompt.remove();remove.hidden=false;remove.dataset.confirmed='1';remove.click();};
+                prompt.append(yes,no);
+                remove.after(prompt);
+                remove.hidden=true;
+                no.focus();
+                return;
+            }
+            delete remove.dataset.confirmed;
 
 			var commentId = parseInt(remove.getAttribute('data-xv-cmt-delete'), 10);
 			remove.disabled = true;
@@ -196,7 +259,8 @@
 					var thread = root.querySelector('[data-xv-cmt-thread="' + commentId + '"]');
 
 					if (thread) {
-						thread.remove();
+						if (thread.querySelector('.xv-cmt-children .xv-cmt')) {window.location.reload();return;}
+                        thread.remove();
 					} else if (card) {
 						card.remove();
 					}
@@ -210,7 +274,7 @@
 						list.appendChild(empty);
 					}
 				})
-				.catch(function () { remove.disabled = false; });
+				.catch(function (error) { remove.disabled = false;actionError(remove,error); });
 		}
 	});
 })();

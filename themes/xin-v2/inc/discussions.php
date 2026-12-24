@@ -50,9 +50,18 @@ function xv_comment_tree( $post_id, $order = 'new' ) {
 	) );
 
 	$by_parent = array();
+    $visible = wp_list_pluck($comments,'comment_parent','comment_ID');
 
 	foreach ( $comments as $comment ) {
-		$by_parent[ (int) $comment->comment_parent ][] = $comment;
+		$parent = (int)$comment->comment_parent;
+        $seen = array();
+        while (isset($visible[$parent]) && !isset($seen[$parent])) {
+            $seen[$parent] = true;
+            $next = (int)$visible[$parent];
+            if (!$next || !isset($visible[$next])) break;
+            $parent = $next;
+        }
+        $by_parent[ isset($visible[$parent]) && $parent !== (int)$comment->comment_ID ? $parent : 0 ][] = $comment;
 	}
 
 	if ( empty( $by_parent[0] ) ) {
@@ -123,7 +132,7 @@ function xv_comment_liked( $comment_id, $user_id = 0 ) {
  */
 function xv_comment_card( $comment, $is_reply = false ) {
 	$author_id = (int) $comment->user_id;
-	$name      = $author_id ? get_the_author_meta( 'display_name', $author_id ) : $comment->comment_author;
+	$name      = $author_id ? xv_author_name($author_id) : $comment->comment_author;
 	$likes     = xv_comment_likes( $comment->comment_ID );
 	$liked     = xv_comment_liked( $comment->comment_ID );
 	$own       = $author_id && get_current_user_id() === $author_id;
@@ -137,7 +146,9 @@ function xv_comment_card( $comment, $is_reply = false ) {
 
 		<div class="xv-cmt-body">
 			<header class="xv-cmt-head">
-				<span class="xv-cmt-name"><?php echo esc_html( $name ); ?></span>
+				<?php if ($author_id && get_userdata($author_id)): ?>
+                <a class="xv-cmt-name" href="<?php echo esc_url(get_author_posts_url($author_id)); ?>"><?php echo esc_html($name); ?></a>
+                <?php else: ?><span class="xv-cmt-name"><?php echo esc_html($name); ?></span><?php endif; ?>
 				<span class="xv-cmt-role"><?php echo esc_html($role); ?></span>
 				<time class="xv-cmt-time" datetime="<?php echo esc_attr( get_comment_date( 'c', $comment ) ); ?>"><?php echo esc_html( xv_ago( strtotime( $comment->comment_date_gmt . ' GMT' ) ) ); ?></time>
 			</header>
@@ -150,7 +161,7 @@ function xv_comment_card( $comment, $is_reply = false ) {
 					<span data-xv-cmt-likes><?php echo (int) $likes; ?></span>
 				</button>
 
-				<?php if ( ! $is_reply ) : ?>
+				<?php if ( ! $is_reply && xv_discussion_open($comment->comment_post_ID) ) : ?>
 					<button type="button" class="xv-cmt-act" data-xv-cmt-reply="<?php echo (int) $comment->comment_ID; ?>">
 						<?php esc_html_e( 'Ответить', 'xin-v2' ); ?>
 					</button>
@@ -333,7 +344,9 @@ function xv_rest_delete_comment( WP_REST_Request $request ) {
 		return new WP_Error( 'xv_forbidden', __( 'Недостаточно прав.', 'xin-v2' ), array( 'status' => 403 ) );
 	}
 
-	wp_trash_comment( $comment_id );
+	if (!wp_trash_comment($comment_id)) {
+        return new WP_Error('xv_delete_failed',__('Не удалось сохранить. Попробуйте ещё раз.','xin-v2'),array('status'=>500));
+    }
 
 	return array( 'deleted' => true, 'count' => xv_comment_count( (int) $comment->comment_post_ID ) );
 }

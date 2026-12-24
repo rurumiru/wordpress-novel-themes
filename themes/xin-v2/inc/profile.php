@@ -139,7 +139,17 @@ function xv_handle_profile_save() {
 		update_user_meta( $user_id, $key, $value );
 	}
 
-	if ( ! empty( $_FILES['avatar']['name'] ) ) {
+	if (isset($_POST['creator_theme']) && is_string($_POST['creator_theme']) && isset(xv_creator_themes()[$_POST['creator_theme']])) {
+        update_user_meta($user_id,'xv_creator_theme',sanitize_key($_POST['creator_theme']));
+    }
+    if (isset($_POST['creator_pin'])) {
+        $pin = absint($_POST['creator_pin']);
+        if (!$pin || in_array($pin,xv_portfolio_ids($user_id),true)) {
+            update_user_meta($user_id,'xv_pin',$pin);
+        }
+    }
+
+    if ( ! empty( $_FILES['avatar']['name'] ) ) {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -208,3 +218,31 @@ function xv_save_user_fields( $user_id ) {
 }
 add_action( 'personal_options_update', 'xv_save_user_fields' );
 add_action( 'edit_user_profile_update', 'xv_save_user_fields' );
+
+/** Public portfolio includes only published titles with verified membership. */
+function xv_portfolio_ids( $user ) {
+    $query = array('post_type'=>'novel','post_status'=>'publish','posts_per_page'=>-1,'fields'=>'ids');
+    $owned = get_posts($query + array('author'=>(int)$user));
+    $shared = get_posts($query + array('meta_query'=>array(array('key'=>'_xin_team','value'=>'i:'.(int)$user.';','compare'=>'LIKE'))));
+    foreach ($shared as $book) {
+        if (xv_in_team($book,$user)) $owned[] = $book;
+    }
+    return array_values(array_unique(array_map('intval',$owned)));
+}
+
+function xv_creator_label($ru,$en,$pt) {
+    return array('ru'=>$ru,'pt'=>$pt)[xv_current_lang()] ?? $en;
+}
+
+function xv_creator_themes() {
+    return array(
+        'night'=>xv_creator_label('Сумерки','Twilight','Crepúsculo'),
+        'forest'=>xv_creator_label('Хвойный лес','Pine forest','Floresta'),
+        'sunset'=>xv_creator_label('Закат','Sunset','Pôr do sol'),
+    );
+}
+
+function xv_creator_style($user) {
+    $key = get_user_meta($user,'xv_creator_theme',true);
+    return isset(xv_creator_themes()[$key]) ? $key : 'night';
+}

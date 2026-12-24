@@ -14,19 +14,19 @@ $xv_fields = xv_profile_fields();
 $xv_avatar = (int) get_user_meta( $xv_user->ID, 'xv_avatar_id', true );
 ?>
 
-<form class="xv-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+<form class="xv-form creator-form xf-settings" method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="xv_save_profile">
 	<?php wp_nonce_field( 'xv_save_profile' ); ?>
 
 	<div class="xv-form-grid">
 		<div class="xv-form-main">
-			<h2 class="xv-form-title">
-				<?php esc_html_e( 'Профиль', 'xin-v2' ); ?>
-				<span class="xv-form-sub"><?php esc_html_e( 'Так вас видят читатели на странице автора', 'xin-v2' ); ?></span>
-			</h2>
+			<h2 class="xv-form-title"><?php echo esc_html(xv_creator_label('Оформление','Appearance','Aparência')); ?></h2>
 
-			<?php foreach ( $xv_fields as $xv_key => $xv_field ) : ?>
-				<div class="xv-field">
+			<?php get_template_part('template-parts/creator-settings'); ?>
+			<h2 class="xv-form-title"><?php echo esc_html(xv_creator_label('Публичные данные','Public information','Informações públicas')); ?></h2>
+            <?php foreach ( $xv_fields as $xv_key => $xv_field ) : ?>
+				<?php if($xv_key==='xv_site'): ?><h2 class="xv-form-title"><?php echo esc_html(xv_creator_label('Контакты и поддержка','Links and support','Links e apoio')); ?></h2><?php endif; ?>
+                <div class="xv-field">
 					<label class="xv-label" for="xv-<?php echo esc_attr( $xv_key ); ?>"><?php echo esc_html( $xv_field['label'] ); ?></label>
 					<?php if ( 'textarea' === $xv_field['type'] ) : ?>
 						<textarea class="xv-textarea" id="xv-<?php echo esc_attr( $xv_key ); ?>" name="<?php echo esc_attr( $xv_key ); ?>" rows="6"><?php echo esc_textarea( xv_profile_value( $xv_user->ID, $xv_key ) ); ?></textarea>

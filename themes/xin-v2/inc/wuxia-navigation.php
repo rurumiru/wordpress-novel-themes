@@ -14,9 +14,9 @@ function xv_wuxia_nav_items() {
         array(__('Блог','xin-v2'),xv_blog_url(),'newspaper'),
         array(__('Студия автора и переводчика','xin-v2'),xv_author_url(),'pen'),
         array(__('Стать автором','xin-v2'),xv_page_url('template-become-author.php'),'user'),
-        array(__('Помощь','xin-v2'),home_url('/help/'),'book-open'),
+        array(__('Помощь','xin-v2'),get_page_by_path('help') ? get_permalink(get_page_by_path('help')) : '','book-open'),
     ) as $row) {
-        if ($row[1]) $resources[]=array('label'=>$row[0],'url'=>$row[1],'icon'=>$row[2],'active'=>untrailingslashit(home_url($_SERVER['REQUEST_URI'] ?? '/')) === untrailingslashit($row[1]));
+        if ($row[1]) $resources[]=array('label'=>$row[0],'url'=>$row[1],'icon'=>$row[2],'active'=>untrailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '/',PHP_URL_PATH)) === untrailingslashit(wp_parse_url($row[1],PHP_URL_PATH)));
     }
     $items[]=array('label'=>__('Ресурсы','xin-v2'),'url'=>'#','icon'=>'layers','active'=>is_page_template('template-author.php'),'children'=>$resources);
     return array_values(array_filter($items, function($item){return !empty($item['url']);}));

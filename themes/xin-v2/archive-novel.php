@@ -1,175 +1,69 @@
 <?php
-/**
- * Каталог: фильтры слева, сетка обложек справа.
- *
- * Используется и для архива тайтлов, и для страниц жанров и тегов —
- * фильтры в обоих случаях те же.
- *
- * @package XIN_V2
- */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
+defined('ABSPATH') || exit;
 get_header();
-
-$xv_is_tax   = is_tax();
-$xv_term     = $xv_is_tax ? get_queried_object() : null;
-$xv_base     = $xv_is_tax ? get_term_link( $xv_term ) : get_post_type_archive_link( 'novel' );
-$xv_sort     = isset( $_GET['sort'] ) ? sanitize_key( wp_unslash( $_GET['sort'] ) ) : 'new';
-$xv_statuses = get_terms( array( 'taxonomy' => 'novel_status', 'hide_empty' => true ) );
-$xv_genres   = get_terms( array( 'taxonomy' => 'genre', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 16 ) );
-$xv_tags     = get_terms( array( 'taxonomy' => 'novel_tag', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 14 ) );
-$xv_picked   = array(
-	'status' => isset( $_GET['status'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_GET['status'] ) ) : array(),
-	'genre'  => isset( $_GET['genre'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_GET['genre'] ) ) : array(),
-	'tag'    => isset( $_GET['tag'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_GET['tag'] ) ) : array(),
-);
-$xv_stats = xv_site_stats();
+global $wp_query;
+$f = xv_catalog_filters();
+$term = is_tax() ? get_queried_object() : null;
+$base = $term ? get_term_link($term) : get_post_type_archive_link('novel');
+$t = static fn(...$args)=>esc_html(xv_creator_label(...$args));
+$sorts = [
+    'new'=>$t('Сначала новые','Newest first','Mais recentes'),
+    'updated'=>$t('Свежие главы','Latest chapters','Últimos capítulos'),
+    'popular'=>$t('По просмотрам','Most viewed','Mais lidos'),
+    'rating'=>$t('По рейтингу','Top rated','Melhores avaliações'),
+    'chapters'=>$t('Больше глав','Most chapters','Mais capítulos'),
+    'title'=>$t('По алфавиту','Alphabetical','Ordem alfabética'),
+    'oldest'=>$t('Сначала старые','Oldest first','Mais antigos')
+];
+$active = 0;
+foreach(array_diff_key($f,array_flip(['sort','layout','q','match_genres'])) as $v) $active += is_array($v) ? count($v) : (int)($v!=='');
+$rows = $f['layout']==='rows';
 ?>
-
-<div class="xv-section xv-section-wide xv-kakao-catalog">
-	<?php get_template_part("template-parts/discovery"); ?><header class="xv-page-head">
-		<h1 class="xv-page-title"><?php echo esc_html( $xv_term ? $xv_term->name : __( 'Каталог', 'xin-v2' ) ); ?></h1>
-		<p class="xv-page-lede">
-			<?php
-			if ( $xv_term && $xv_term->description ) {
-				echo esc_html( $xv_term->description );
-			} else {
-				esc_html_e( 'Все тайтлы платформы. Отфильтруйте по жанру, статусу или тегу — и найдите следующую историю.', 'xin-v2' );
-			}
-			?>
-		</p>
-		<p class="xv-page-facts">
-			<?php
-			printf(
-				/* translators: 1: число тайтлов, 2: число жанров. */
-				esc_html__( '%1$s тайтлов · %2$s жанров', 'xin-v2' ),
-				esc_html( number_format_i18n( $xv_stats['novels'] ) ),
-				esc_html( number_format_i18n( $xv_stats['genres'] ) )
-			);
-			?>
-		</p>
-	</header>
-
-	<nav class="xv-catalog-genres" aria-label="<?php esc_attr_e('Жанры', 'xin-v2'); ?>"><a href="<?php echo esc_url(get_post_type_archive_link("novel")); ?>" class="<?php echo !$xv_is_tax && !$xv_picked["genre"] ? "active" : ""; ?>"><?php esc_html_e('Все', 'xin-v2'); ?></a><?php if($xv_genres && !is_wp_error($xv_genres)) foreach($xv_genres as $genre) : ?><a href="<?php echo esc_url(get_term_link($genre)); ?>" class="<?php echo $xv_term && $xv_term->term_id===$genre->term_id ? "active" : ""; ?>"><?php echo esc_html($genre->name); ?></a><?php endforeach; ?></nav><div class="xv-catalog">
-		<?php xv_banner_block( 'catalog', 1 ); ?>
-		<details class="xv-catalog-filter-panel"<?php if(!empty($_GET["q"])||!empty($_GET["year"])||array_filter($xv_picked))echo " open"; ?>><summary><?php xv_the_icon("settings"); esc_html_e('Фильтры и поиск', 'xin-v2'); ?></summary><form class="xv-filters" method="get" action="<?php echo esc_url( $xv_base ); ?>">
-			<div class="xv-filter-group">
-				<h2 class="xv-filter-title"><?php esc_html_e( 'Поиск', 'xin-v2' ); ?></h2>
-				<input class="xv-input" type="search" name="q" value="<?php echo esc_attr( isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '' ); ?>" placeholder="<?php esc_attr_e( 'Название или автор…', 'xin-v2' ); ?>" aria-label="<?php esc_attr_e( 'Поиск по каталогу', 'xin-v2' ); ?>">
-			</div>
-
-			<?php if ( $xv_statuses && ! is_wp_error( $xv_statuses ) ) : ?>
-				<div class="xv-filter-group">
-					<h2 class="xv-filter-title"><?php esc_html_e( 'Статус', 'xin-v2' ); ?></h2>
-					<div class="xv-filter-list">
-						<?php foreach ( $xv_statuses as $xv_item ) : ?>
-							<label class="xv-filter-item">
-								<input class="xv-checkbox" type="checkbox" name="status[]" value="<?php echo esc_attr( $xv_item->slug ); ?>" <?php checked( in_array( $xv_item->slug, $xv_picked['status'], true ) ); ?>>
-								<span><?php echo esc_html( $xv_item->name ); ?></span>
-								<span class="xv-filter-count"><?php echo esc_html( (int) $xv_item->count ); ?></span>
-							</label>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			<?php endif; ?>
-
-			<div class="xv-filter-group">
-				<h2 class="xv-filter-title"><?php esc_html_e( 'Год выхода', 'xin-v2' ); ?></h2>
-				<input class="xv-input" type="text" name="year" inputmode="numeric" value="<?php echo esc_attr( isset( $_GET['year'] ) ? sanitize_text_field( wp_unslash( $_GET['year'] ) ) : '' ); ?>" placeholder="<?php echo esc_attr( wp_date( 'Y' ) ); ?>" aria-label="<?php esc_attr_e( 'Год выхода', 'xin-v2' ); ?>">
-			</div>
-
-			<?php if ( $xv_genres && ! is_wp_error( $xv_genres ) && ! is_tax( 'genre' ) ) : ?>
-				<div class="xv-filter-group">
-					<h2 class="xv-filter-title"><?php esc_html_e( 'Жанры', 'xin-v2' ); ?></h2>
-					<div class="xv-filter-list">
-						<?php foreach ( $xv_genres as $xv_item ) : ?>
-							<label class="xv-filter-item">
-								<input class="xv-checkbox" type="checkbox" name="genre[]" value="<?php echo esc_attr( $xv_item->slug ); ?>" <?php checked( in_array( $xv_item->slug, $xv_picked['genre'], true ) ); ?>>
-								<span><?php echo esc_html( $xv_item->name ); ?></span>
-								<span class="xv-filter-count"><?php echo esc_html( (int) $xv_item->count ); ?></span>
-							</label>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( $xv_tags && ! is_wp_error( $xv_tags ) && ! is_tax( 'novel_tag' ) ) : ?>
-				<div class="xv-filter-group">
-					<h2 class="xv-filter-title"><?php esc_html_e( 'Теги', 'xin-v2' ); ?></h2>
-					<div class="xv-filter-list">
-						<?php foreach ( $xv_tags as $xv_item ) : ?>
-							<label class="xv-filter-item">
-								<input class="xv-checkbox" type="checkbox" name="tag[]" value="<?php echo esc_attr( $xv_item->slug ); ?>" <?php checked( in_array( $xv_item->slug, $xv_picked['tag'], true ) ); ?>>
-								<span><?php echo esc_html( $xv_item->name ); ?></span>
-								<span class="xv-filter-count"><?php echo esc_html( (int) $xv_item->count ); ?></span>
-							</label>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			<?php endif; ?>
-
-			<input type="hidden" name="sort" value="<?php echo esc_attr( $xv_sort ); ?>">
-
-			<div class="xv-filter-actions">
-				<button type="submit" class="xv-btn primary sm"><?php esc_html_e( 'Применить', 'xin-v2' ); ?></button>
-				<a class="xv-btn sm" href="<?php echo esc_url( $xv_base ); ?>"><?php esc_html_e( 'Сбросить', 'xin-v2' ); ?></a>
-			</div>
-		</form></details>
-
-		<div>
-			<div class="xv-catalog-bar">
-				<span class="xv-catalog-count">
-					<?php
-					printf(
-						/* translators: %s: число найденных тайтлов. */
-						esc_html__( 'Найдено: %s', 'xin-v2' ),
-						esc_html( number_format_i18n( (int) $GLOBALS['wp_query']->found_posts ) )
-					);
-					?>
-				</span>
-
-				<div class="xv-catalog-sort">
-					<?php
-					$xv_sorts = array(
-						'new'     => __( 'Сначала новые', 'xin-v2' ),
-						'popular' => __( 'По просмотрам', 'xin-v2' ),
-						'rating'  => __( 'По оценке', 'xin-v2' ),
-						'updated' => __( 'По обновлению', 'xin-v2' ),
-						'title'   => __( 'По названию', 'xin-v2' ),
-					);
-					?>
-					<label class="xv-label-hint" for="xv-sort"><?php esc_html_e( 'Порядок', 'xin-v2' ); ?></label>
-					<select class="xv-select" id="xv-sort" data-xv-sort>
-						<?php foreach ( $xv_sorts as $xv_key => $xv_label ) : ?>
-							<option value="<?php echo esc_url( add_query_arg( 'sort', $xv_key ) ); ?>" <?php selected( $xv_sort, $xv_key ); ?>><?php echo esc_html( $xv_label ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</div>
-			</div>
-
-			<?php if ( have_posts() ) : ?>
-				<div class="xv-catalog-grid">
-					<?php
-					while ( have_posts() ) :
-						the_post();
-						xv_novel_card( get_the_ID() );
-					endwhile;
-					?>
-				</div>
-
-				<?php xv_pagination(); ?>
-			<?php else : ?>
-				<div class="xv-empty">
-					<p class="xv-empty-title"><?php esc_html_e( 'Ничего не нашлось', 'xin-v2' ); ?></p>
-					<p class="xv-empty-text"><?php esc_html_e( 'Попробуйте снять часть фильтров.', 'xin-v2' ); ?></p>
-					<a class="xv-btn" href="<?php echo esc_url( $xv_base ); ?>"><?php esc_html_e( 'Сбросить фильтры', 'xin-v2' ); ?></a>
-				</div>
-			<?php endif; ?>
-		</div>
-	</div>
+<div class="xi-find">
+<header><h1><?php echo $term ? esc_html($term->name) : $t('Каталог','Catalog','Catálogo'); ?></h1>
+<span><?php echo $t('Найдено','Results','Resultados').' · '.(int)$wp_query->found_posts; ?></span></header>
+<form method="get" action="<?php echo esc_url($base); ?>">
+<div class="xf-bar">
+<label><?php xv_the_icon('search'); ?><input type="search" name="q" value="<?php echo esc_attr($f['q']); ?>" placeholder="<?php echo $t('Название или описание','Title or description','Título ou descrição'); ?>"></label>
+<select name="sort" aria-label="<?php echo $t('Сортировка','Sort','Ordenar'); ?>">
+<?php foreach($sorts as $key=>$label): ?><option value="<?php echo esc_attr($key); ?>" <?php selected($key,$f['sort']); ?>><?php echo $label; ?></option><?php endforeach; ?>
+</select>
+<select name="layout" aria-label="<?php echo $t('Вид','Layout','Visualização'); ?>"><option value="grid"><?php echo $t('Обложки','Covers','Capas'); ?></option><option value="rows" <?php selected($rows); ?>><?php echo $t('Список','List','Lista'); ?></option></select>
+<button class="xf-go"><?php echo $t('Найти','Search','Buscar'); ?></button>
 </div>
-
+<details class="xf-panel" open>
+<summary><?php echo $t('Фильтры','Filters','Filtros').($active?' · '.$active:''); ?></summary>
+<?php foreach([
+    'status'=>['novel_status',$t('Статус','Status','Status')],
+    'genres'=>['genre',$t('Жанры','Genres','Gêneros')],
+    'exclude_genres'=>['genre',$t('Исключить жанры','Exclude genres','Excluir gêneros')],
+    'tags_in'=>['novel_tag',$t('Теги','Tags','Tags')]
+] as $name=>[$tax,$title]):
+if(is_tax($tax)) continue;
+$terms=get_terms(['taxonomy'=>$tax,'hide_empty'=>true]);
+if(!$terms || is_wp_error($terms)) continue; ?>
+<details <?php if($f[$name] || in_array($name,['status','genres'],true)) echo 'open'; ?>>
+<summary><?php echo $title; ?></summary>
+<?php if($name==='genres'): ?><label><input type="checkbox" name="match_genres" value="all" <?php checked($f['match_genres'],'all'); ?>> <?php echo $t('Все выбранные сразу','Match all selected','Incluir todos os selecionados'); ?></label><?php endif; ?>
+<div class="xf-options"><?php foreach($terms as $item): ?>
+<label><input type="checkbox" name="<?php echo esc_attr($name); ?>[]" value="<?php echo esc_attr($item->slug); ?>" <?php checked(in_array($item->slug,$f[$name],true)); ?>><span><?php echo esc_html($item->name); ?></span></label>
+<?php endforeach; ?></div></details>
+<?php endforeach; ?>
+<div class="xf-fields">
+<?php foreach(['min_rating'=>$t('Оценка от','Min. rating','Nota mínima'),'min_chapters'=>$t('Глав от','Min. chapters','Mín. de capítulos'),'from_year'=>$t('Год от','From year','Ano inicial'),'to_year'=>$t('Год до','To year','Ano final'),'writer'=>$t('Автор или переводчик','Author or translator','Autor ou tradutor'),'country'=>$t('Страна','Country','País')] as $name=>$title): ?>
+<label><?php echo $title; ?><input name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr($f[$name]); ?>" <?php echo in_array($name,['writer','country'],true)?'type="text"':'type="number" min="0"'; if($name==='min_rating') echo ' max="5" step="0.1"'; ?>></label>
+<?php endforeach; ?></div>
+<footer><button class="xf-go"><?php echo $t('Применить','Apply','Aplicar'); ?></button><a href="<?php echo esc_url($base); ?>"><?php echo $t('Сбросить','Reset','Limpar'); ?></a></footer>
+</details>
+<div class="xf-results">
+<div class="<?php echo $rows?'xf-rows':'xf-grid'; ?>">
+<?php while(have_posts()): the_post(); if(!$rows): xv_novel_card(get_the_ID()); else: ?>
+<article><a href="<?php the_permalink(); ?>"><?php if(xv_cover_url(get_the_ID())): ?><img alt="" src="<?php echo esc_url(xv_cover_url(get_the_ID())); ?>"><?php endif; ?></a>
+<div><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+<strong>★ <?php echo esc_html(get_post_meta(get_the_ID(),'_xin_rating',true) ?: '—'); ?> · <?php $n=(int)get_post_meta(get_the_ID(),'_xin_chapter_count',true); echo esc_html($n.' '.xv_label_chapters($n)); ?></strong>
+<p><?php echo esc_html(wp_trim_words(get_the_excerpt(),36)); ?></p><?php echo get_the_term_list(get_the_ID(),'genre','', ' · '); ?></div></article>
+<?php endif; endwhile; ?></div>
+<?php if(!$wp_query->post_count): ?><h2><?php echo $t('Ничего не найдено','No matches','Nenhum resultado'); ?></h2><a href="<?php echo esc_url($base); ?>"><?php echo $t('Сбросить фильтры','Clear filters','Limpar filtros'); ?></a><?php endif; ?>
+<?php xv_pagination(); ?></div>
+</form></div>
 <?php get_footer(); ?>

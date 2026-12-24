@@ -236,85 +236,49 @@ add_action( 'pre_get_posts', 'xv_pre_get_posts' );
 /**
  * Фильтры каталога. Держим в одном месте: их читают и архив, и таксономии.
  */
+function xv_catalog_filters() {
+    $filters = [];
+    foreach (['sort','q','writer','from_year','to_year','min_chapters','min_rating','match_genres','layout','country'] as $name) {
+        $raw = $_GET[$name] ?? '';
+        $filters[$name] = is_string($raw) ? sanitize_text_field(wp_unslash($raw)) : '';
+    }
+    foreach (['genres'=>'genre','tags_in'=>'tag','status'=>'status','exclude_genres'=>'exclude_genres'] as $key=>$legacy) {
+        $terms = (array) wp_unslash($_GET[$key] ?? $_GET[$legacy] ?? []);
+        $filters[$key] = array_filter(array_map('sanitize_title',array_filter($terms,'is_string')));
+    }
+    return $filters;
+}
+
 function xv_apply_catalog_args( $query ) {
-	$sort = isset( $_GET['sort'] ) ? sanitize_key( wp_unslash( $_GET['sort'] ) ) : 'new';
-
-	switch ( $sort ) {
-		case 'popular':
-			$query->set( 'meta_key', '_xin_views' );
-			$query->set( 'orderby', 'meta_value_num' );
-			$query->set( 'order', 'DESC' );
-			break;
-
-		case 'rating':
-			$query->set( 'meta_key', '_xin_rating' );
-			$query->set( 'orderby', 'meta_value_num' );
-			$query->set( 'order', 'DESC' );
-			break;
-
-		case 'updated':
-			$query->set( 'meta_key', '_xin_last_chapter_at' );
-			$query->set( 'orderby', 'meta_value_num' );
-			$query->set( 'order', 'DESC' );
-			break;
-
-		case 'title':
-			$query->set( 'orderby', 'title' );
-			$query->set( 'order', 'ASC' );
-			break;
-
-		default:
-			$query->set( 'orderby', 'date' );
-			$query->set( 'order', 'DESC' );
-	}
-
-	$tax = array();
-
-	if ( ! empty( $_GET['status'] ) ) {
-		$tax[] = array(
-			'taxonomy' => 'novel_status',
-			'field'    => 'slug',
-			'terms'    => array_map( 'sanitize_title', (array) wp_unslash( $_GET['status'] ) ),
-		);
-	}
-
-	if ( ! empty( $_GET['genre'] ) && ! $query->is_tax( 'genre' ) ) {
-		$tax[] = array(
-			'taxonomy' => 'genre',
-			'field'    => 'slug',
-			'terms'    => array_map( 'sanitize_title', (array) wp_unslash( $_GET['genre'] ) ),
-		);
-	}
-
-	if ( ! empty( $_GET['tag'] ) && ! $query->is_tax( 'novel_tag' ) ) {
-		$tax[] = array(
-			'taxonomy' => 'novel_tag',
-			'field'    => 'slug',
-			'terms'    => array_map( 'sanitize_title', (array) wp_unslash( $_GET['tag'] ) ),
-		);
-	}
-
-	if ( count( $tax ) > 1 ) {
-		$tax['relation'] = 'AND';
-	}
-
-	if ( $tax ) {
-		$existing = (array) $query->get( 'tax_query' );
-		$query->set( 'tax_query', array_merge( $existing, $tax ) );
-	}
-
-	if ( ! empty( $_GET['q'] ) ) {
-		$query->set( 's', sanitize_text_field( wp_unslash( $_GET['q'] ) ) );
-	}
-
-	if ( ! empty( $_GET['year'] ) ) {
-		$meta   = (array) $query->get( 'meta_query' );
-		$meta[] = array(
-			'key'   => '_xin_year',
-			'value' => sanitize_text_field( wp_unslash( $_GET['year'] ) ),
-		);
-		$query->set( 'meta_query', $meta );
-	}
+    $f = xv_catalog_filters();
+    $query->set('post_status','publish');
+    $meta = (array) $query->get('meta_query');
+    $tax = (array) $query->get('tax_query');
+    foreach (['genres'=>'genre','exclude_genres'=>'genre','status'=>'novel_status','tags_in'=>'novel_tag'] as $key=>$taxonomy) {
+        if (!$f[$key]) continue;
+        $op = $key==='exclude_genres' ? 'NOT IN' : ($key==='genres' && $f['match_genres']==='all' ? 'AND' : 'IN');
+        $tax[] = ['taxonomy'=>$taxonomy,'field'=>'slug','terms'=>$f[$key],'operator'=>$op,'include_children'=>false];
+    }
+    if ($tax) $query->set('tax_query',$tax);
+    if ($f['q']!=='') $query->set('s',$f['q']);
+    foreach (['from_year'=>['year','>='],'to_year'=>['year','<='],'min_chapters'=>['chapter_count','>='],'min_rating'=>['rating','>=']] as $name=>[$key,$op]) {
+        if (is_numeric($f[$name])) $meta[] = ['key'=>'_xin_'.$key,'value'=>$f[$name],'compare'=>$op,'type'=>$key==='rating'?'DECIMAL(4,2)':'NUMERIC'];
+    }
+    if ($f['country']) $meta[] = ['key'=>'_xin_country','value'=>$f['country'],'compare'=>'LIKE'];
+    if ($f['writer']) {
+        $credit = ['relation'=>'OR'];
+        foreach (['_xin_author_name','_xin_translator'] as $key) $credit[] = ['key'=>$key,'value'=>$f['writer'],'compare'=>'LIKE'];
+        $meta[] = $credit;
+    }
+    $field = ['popular'=>'views','rating'=>'rating','updated'=>'last_chapter_at','chapters'=>'chapter_count'][$f['sort']] ?? '';
+    $order = $f['sort']==='title' ? ['title'=>'ASC'] : ['date'=>$f['sort']==='oldest'?'ASC':'DESC'];
+    if ($field) {
+        $key = '_xin_'.$field;
+        $meta[] = ['relation'=>'OR','metric'=>['key'=>$key,'compare'=>'EXISTS','type'=>'DECIMAL(20,4)'],['key'=>$key,'compare'=>'NOT EXISTS']];
+        $order = ['metric'=>'DESC','date'=>'DESC'];
+    }
+    if ($meta) $query->set('meta_query',$meta);
+    $query->set('orderby',$order+['ID'=>'DESC']);
 }
 
 /**

@@ -120,6 +120,7 @@ while ( have_posts() ) :
 
 					<p class="xv-chapter-end">— <?php esc_html_e( 'конец главы', 'xin-v2' ); ?> —</p>
 
+					<?php if ($xv_novel && is_user_logged_in()) do_action('xv_shelf_control', $xv_novel->ID); ?>
 					<div class="xv-chapter-foot">
 						<?php if ( xv_discussion_open( $xv_id ) ) : ?>
 							<a class="xv-btn sm" href="#comments">

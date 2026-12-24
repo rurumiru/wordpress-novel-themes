@@ -18,7 +18,7 @@ get_header();
 $xv_user = get_current_user_id();
 ?>
 
-<div class="xv-section xv-section-wide">
+<div class="xv-section xv-section-wide xv-platform-library">
 	<header class="xv-page-head">
 		<?php xv_breadcrumbs( array( array( 'label' => __( 'Главная', 'xin-v2' ), 'url' => home_url( '/' ) ), array( 'label' => get_the_title() ) ) ); ?>
 		<h1 class="xv-page-title"><?php the_title(); ?></h1>
@@ -76,6 +76,7 @@ $xv_user = get_current_user_id();
 			</div>
 		</div>
 
+		<?php do_action('xv_library_lists'); ?>
 		<?php if ( $xv_reading ) : ?>
 			<section class="xv-shelf">
 				<?php

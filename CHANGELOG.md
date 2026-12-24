@@ -1,3 +1,11 @@
+# 3.1.0-beta.5 — XI Novels
+
+- Filter by combined or excluded genres, tags, status, credits, country, year range, rating and length. Seven sort orders and two layouts.
+- Browse recent public chapters, reading progress, public portfolios and the redesigned writing studio.
+- Edit chapters and descriptions with preview, manage discussions and organize personal shelves.
+- Add XI Editorial checks and XI Shelves as optional plugins.
+- Localize catalog terms, chapter labels and dates for English and Brazilian Portuguese.
+- Read the illustrated project history, setup guide and FAQ in three languages on [the project site](https://rurumiru.github.io/wordpress-novel-themes/).
 # 3.0.0 — Primary XI Novels design
 
 - XIN-V2 becomes the primary theme with redesigned navigation, logo, discovery catalog, title pages, homepage modules and illustrated carousel.

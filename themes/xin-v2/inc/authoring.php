@@ -40,7 +40,10 @@ function xv_author_novels( $user_id = 0 ) {
 
 	// Редактор видит всё — иначе он не может помочь с чужим тайтлом.
 	if ( ! current_user_can( 'edit_others_posts' ) ) {
-		$args['author'] = $user_id;
+		$projects = array_filter(xv_user_projects($user_id), static function ($book) use ($user_id) {
+            return (int)get_post_field('post_author',$book) === (int)$user_id || xv_in_team($book,$user_id);
+        });
+        $args['post__in'] = array_values($projects) ?: [0];
 	}
 
 	return get_posts( $args );
@@ -144,18 +147,29 @@ function xv_handle_novel_save() {
 		'post_content' => isset( $_POST['description'] ) ? wp_kses_post( wp_unslash( $_POST['description'] ) ) : '',
 	);
 
-	$data = array_merge( $data, xv_requested_schedule() );
+	if (isset($_POST['summary'])) {
+        $data['post_excerpt'] = sanitize_textarea_field(wp_unslash($_POST['summary']));
+    }
+    $data = array_merge( $data, xv_requested_schedule() );
 
-	if ( $id ) {
-		if ( ! current_user_can( 'edit_post', $id ) ) {
+	if ($id && get_post_status($id)==='pending' && ($_POST['status'] ?? '')==='pending') $data['post_status']='pending';
+    if ($id && !current_user_can('publish_posts') && in_array(get_post_status($id),['publish','future','pending'],true)) {
+        $data['post_status'] = get_post_status($id);
+    }
+
+    if ( $id ) {
+        if ( 'novel' !== get_post_type($id) || ! current_user_can( 'edit_post', $id ) ) {
 			wp_die( esc_html__( 'Недостаточно прав.', 'xin-v2' ), 403 );
 		}
 
 		$data['ID'] = $id;
-		wp_update_post( $data );
+		$saved = wp_update_post( wp_slash($data), true );
+        if (is_wp_error($saved) || !$saved) {
+            xv_back(['view'=>'novel','work'=>$id], 'save-failed');
+        }
 	} else {
 		$data['post_author'] = get_current_user_id();
-		$id                  = wp_insert_post( $data );
+		$id                  = wp_insert_post( wp_slash($data), true );
 
 		if ( is_wp_error( $id ) || ! $id ) {
 			xv_back( array(), 'save-failed' );
@@ -176,8 +190,8 @@ function xv_handle_novel_save() {
 		xv_set_novel_team( $id, sanitize_text_field( wp_unslash( $_POST['team'] ) ) );
 	}
 
-	if ( isset( $_POST['genres'] ) ) {
-		wp_set_object_terms( $id, array_map( 'intval', (array) $_POST['genres'] ), 'genre' );
+	if ( isset( $_POST['genres_present'] ) || isset( $_POST['genres'] ) ) {
+		wp_set_object_terms( $id, array_map( 'intval', (array) ( $_POST['genres'] ?? [] ) ), 'genre' );
 	}
 
 	if ( isset( $_POST['novel_status'] ) ) {
@@ -190,10 +204,12 @@ function xv_handle_novel_save() {
 	}
 
 	if ( ! empty( $_FILES['cover']['name'] ) ) {
-		xv_attach_cover( $id, 'cover' );
+		if (!xv_attach_cover($id,'cover')) xv_back(['view'=>'novel','work'=>$id], 'save-failed');
+	} elseif ( !empty($_POST['remove_cover']) ) {
+		delete_post_thumbnail($id);
 	}
 
-	xv_back( array( 'work' => $id ), '', 'saved' );
+	xv_back( array( 'work' => $id, 'view'=>'novel' ), '', 'saved' );
 }
 add_action( 'admin_post_xv_save_novel', 'xv_handle_novel_save' );
 
@@ -204,7 +220,7 @@ function xv_handle_chapter_save() {
 	$novel = isset( $_POST['novel_id'] ) ? (int) $_POST['novel_id'] : 0;
 	$title = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
 
-	if ( ! $novel || ! current_user_can( 'edit_post', $novel ) ) {
+	if ( ! $novel || 'novel' !== get_post_type($novel) || ! current_user_can( 'edit_post', $novel ) ) {
 		wp_die( esc_html__( 'Недостаточно прав.', 'xin-v2' ), 403 );
 	}
 
@@ -221,15 +237,19 @@ function xv_handle_chapter_save() {
 	$data = array_merge( $data, xv_requested_schedule() );
 
 	if ( $id ) {
-		if ( ! current_user_can( 'edit_post', $id ) ) {
+		if (get_post_type($id)!=='chapter' || (int)get_post_meta($id,'_xin_novel',true)!==$novel || !current_user_can('edit_post',$id)) {
 			wp_die( esc_html__( 'Недостаточно прав.', 'xin-v2' ), 403 );
 		}
 
 		$data['ID'] = $id;
-		wp_update_post( $data );
+		if (!current_user_can('publish_posts') || (get_post_status($id)==='pending' && ($_POST['status'] ?? '')==='pending')) {
+            $data['post_status']=get_post_status($id);
+        }
+        $saved=wp_update_post(wp_slash($data),true);
+        if (!$saved || is_wp_error($saved)) xv_back(['view'=>'chapter','work'=>$novel,'part'=>$id],'save-failed');
 	} else {
 		$data['post_author'] = get_current_user_id();
-		$id                  = wp_insert_post( $data );
+		$id                  = wp_insert_post( wp_slash($data), true );
 
 		if ( is_wp_error( $id ) || ! $id ) {
 			xv_back( array( 'work' => $novel ), 'save-failed' );
@@ -264,7 +284,7 @@ function xv_handle_chapter_save() {
 		delete_post_meta( $id, '_xin_unlock_at' );
 	}
 
-	xv_back( array( 'work' => $novel ), '', 'saved' );
+	xv_back( array( 'work' => $novel, 'view'=>'chapter', 'part'=>$id ), '', 'saved' );
 }
 add_action( 'admin_post_xv_save_chapter', 'xv_handle_chapter_save' );
 
@@ -363,4 +383,29 @@ function xv_author_notice() {
 			printf( '<p class="xv-notice is-ok">%s</p>', esc_html( $done[ $key ] ) );
 		}
 	}
+}
+
+function xv_manuscript_editor( $name, $value ) {
+    $id = 'xv'.$name;
+    $chapter = 'content' === $name;
+    ?>
+    <div class="xv-manuscript" data-manuscript="<?php echo esc_attr($id); ?>">
+        <div class="xv-manuscript-head">
+            <label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($chapter ? __('Текст главы','xin-v2') : __('Описание','xin-v2')); ?></label>
+            <button type="button" data-proof aria-pressed="false" data-edit-label="<?php esc_attr_e('Редактор','xin-v2'); ?>"><?php esc_html_e('Предпросмотр','xin-v2'); ?></button>
+        </div>
+        <?php wp_editor($value, $id, array(
+            'textarea_name'=>$name, 'media_buttons'=>false, 'editor_height'=>$chapter ? 470 : 260,
+            'textarea_rows'=>$chapter ? 20 : 10,
+            'quicktags'=>array('buttons'=>'strong,em,link,block,del,ul,ol,li,close'),
+            'tinymce'=>array(
+                'toolbar1'=>'formatselect,bold,italic,strikethrough,blockquote,bullist,numlist,alignleft,aligncenter,alignright,link,unlink,removeformat,undo,redo',
+                'toolbar2'=>'','toolbar3'=>'','toolbar4'=>'',
+                'content_style'=>'body#tinymce {font:17px/1.75 Georgia,serif;padding:8px 18px;color:#242333} blockquote {border-left:3px solid #8570db;padding-left:16px;margin-left:0}',
+            ),
+        )); ?>
+        <iframe class="xv-proof" sandbox="" hidden title="<?php esc_attr_e('Предпросмотр','xin-v2'); ?>"></iframe>
+        <span class="xv-writing-count" data-xv-count-out></span>
+    </div>
+    <?php
 }

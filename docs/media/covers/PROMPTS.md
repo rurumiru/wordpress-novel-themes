@@ -1,6 +1,6 @@
 # Generated demo covers
 
-Mode: built-in `imagegen`. Three original portrait illustrations, 1024 × 1536, generated for the local demo. No text, logos or third-party cover artwork. PNG files are included here; the local WordPress media library has optimized thumbnail variants.
+Three original portrait illustrations, 1024 × 1536, generated for the local demo. No text, logos or third-party cover artwork. PNG files are included here; the local WordPress media library has optimized thumbnail variants.
 
 ## garden.png
 
