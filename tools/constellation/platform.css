@@ -1,0 +1,3 @@
+@reference "tailwindcss";
+@import "./platform-base.css";
+@import "./platform-edit.css";

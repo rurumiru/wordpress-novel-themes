@@ -1,3 +1,16 @@
+# XI Platform 1.0.0 · One WordPress plugin
+
+[Download xi-platform.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/xi-platform-v1.0.0/xi-platform.zip) · [Install](docs/install.md) · [Установка](docs/install.ru.md) · [Instalação](docs/install.pt-BR.md)
+
+- Install the bundled XI Community Library theme (XIN-V2 3.1.0-beta.7) and manage XI Shelves, XI Editorial, XI Demo Content and XIN Setup from one dashboard. Existing theme files remain in place.
+- Switch from active standalone copies to bundled modules. Site setup and demo import each require an explicit action.
+- Organize books with the studio search, filters and sorting. Edit chapters and descriptions with TinyMCE, HTML, focus mode, preview, TXT tools, local recovery and WordPress revisions.
+- Personalize reader profiles, resume chapters and update account details on the site. Keep personal shelves and reading history private.
+- Open the dashboard in WordPress or at `/manage/`. Review books, check links and manage catalog and reader options.
+- Fix the favorites count, initial manuscript revision, mobile toolbar and account form verification. Calculate demo dates from the actual number of books and chapters so all 65 chapters publish on import.
+
+[Screenshots](docs/media/xi-platform) · [Validation and limitations](docs/xi-platform-checks.md) · [Build guide](tools/constellation/README.md#xi-platform)
+
 # 3.1.0-beta.7 — Constellation
 
 - Redesign the homepage, chapter feed, rankings, navigation, catalog cards, sign-in and footer with locally compiled Tailwind CSS 4.

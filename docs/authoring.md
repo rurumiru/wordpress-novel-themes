@@ -1,5 +1,7 @@
 # Authoring guide
 
+> This page documents the earlier XIN-Com studio. For **XI Platform 1.0.0**, see [the first chapter walkthrough](install.md#check-your-first-chapter) and [the new studio gallery](https://rurumiru.github.io/wordpress-novel-themes/#gallery).
+
 Everything an author or translator needs, without touching `/wp-admin`.
 
 ## Roles

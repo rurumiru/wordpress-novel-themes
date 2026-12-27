@@ -1,40 +1,76 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XI Novels · A home for serial fiction</title>
+<title>XI Platform 1.0.0 · Publish serial fiction with WordPress</title>
+<meta name="description" content="XI Platform brings readers, authors and translators together on an XI Novels site. Publish chapters in the studio, follow a series across devices and manage the library from one dashboard.">
+<meta property="og:image" content="https://rurumiru.github.io/wordpress-novel-themes/media/xi-platform/cover.jpg">
+<meta property="og:title" content="XI Platform · Publish serial fiction with WordPress">
 <link rel="stylesheet" href="platform.css">
+<script src="gallery.js" defer></script>
+</head>
 <body>
 <nav>
 <b>✦ XI Novels</b>
-<a href="#gallery">Platform</a>
-<a href="#story">Our journey</a>
+<a href="#gallery">Screenshots</a>
+<a href="#install">Installation</a>
 <a href="#faq">FAQ</a>
 <div>
-<a href="index.html">EN</a>
-<a href="ru.html">RU</a>
-<a href="pt-BR.html">PT-BR</a>
+<a href="index.html" hreflang="en" aria-current="page">EN</a>
+<a href="ru.html" hreflang="ru">RU</a>
+<a href="pt-BR.html" hreflang="pt-BR">PT-BR</a>
 </div>
 </nav>
 <main>
 <header>
+<h1><img src="media/xi-platform/cover.jpg" width="1620" height="540" alt="XI Platform 1.0.0 · Publish serial fiction with WordPress"></h1>
 <div>
-<small>WORDPRESS　 /　 3.1 BETA 7</small>
-<h1>A home for serial fiction</h1>
-<p>A WordPress library where readers follow new chapters and teams publish from the same site.</p>
+<p>XI Platform brings readers, authors and translators together on an XI Novels site. Publish chapters in the studio, follow a series across devices and manage the library from one dashboard.</p>
 <aside>
-<a href="https://wp.xi.community/?lang=en">Try the demo ↗</a>
-<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-platform-3.1.0-beta.7.zip">Download kit ↓</a>
-<a href="https://github.com/rurumiru/wordpress-novel-themes">GitHub ↗</a>
+<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/download/xi-platform-v1.0.0/xi-platform.zip">Download plugin ↓</a>
+<a href="https://wp.xi.community/?lang=en">Live demo ↗</a>
 </aside>
 </div>
-<figure>
-<img src="media/blade.jpg" alt="">
-<img src="media/garden.jpg" alt="">
-<img src="media/floor.jpg" alt="">
-</figure>
 </header>
-<h2 id="gallery">Platform</h2>
+<h2 id="gallery">Inside the plugin</h2>
+<div class="showcase">
+<div class="choices">
+<a href="media/xi-platform/studio.jpg" data-summary="Search your projects, filter drafts and scheduled releases, then open a title to edit its cover, synopsis, glossary or chapters." aria-current="true"><span>01</span> Writing studio</a>
+<a href="media/xi-platform/editor.jpg" data-summary="Write in TinyMCE or HTML, preview a chapter and load an earlier revision. Focus mode, dark mode and TXT import and export are built in."><span>02</span> Chapter editor</a>
+<a href="media/xi-platform/reader-profile.jpg" data-summary="Choose an avatar and cover, pin a project and resume the last chapter. Only the owner sees reading history, shelves and streaks."><span>03</span> Reader profile</a>
+<a href="media/xi-platform/admin.jpg" data-summary="Turn modules on or off, check page links, find books with missing covers and adjust catalog and reader settings. Administrators can also open /manage/ on the site."><span>04</span> WordPress dashboard</a>
+<a href="media/xi-platform/dashboard.jpg" data-summary="Review author applications and open moderation from the same page you use to configure the platform."><span>05</span> Site dashboard</a>
+<a href="media/xi-platform/focus.jpg" data-summary="Hide the sidebar to write, then return to the publication controls to review the status before saving."><span>06</span> Focus mode</a>
+</div>
+<div class="frame" aria-live="polite">
+<a href="media/xi-platform/studio.jpg" title="Open full size">
+<img src="media/xi-platform/studio.jpg" width="1440" height="960" alt="Writing studio">
+</a>
+<p>Search your projects, filter drafts and scheduled releases, then open a title to edit its cover, synopsis, glossary or chapters.</p>
+</div>
+</div>
+<p class="hint">This gallery uses test profiles. The public demo requires the corresponding account permissions to open the studio or moderation tools.</p>
+<h2 id="install">Installation</h2>
+<div class="install">
+<ol>
+<li>Back up your site. Upload xi-platform.zip directly under Plugins → Add Plugin → Upload Plugin and activate XI Platform.</li>
+<li>Open XI Platform and install the included theme if prompted. An existing xin-v2 folder is preserved.</li>
+<li>On a new site, go to Site checks → Set up pages and menus. Optionally import the demo library with PHP GD enabled.</li>
+</ol>
+<div>
+<h3>Already using XI Novels?</h3>
+<p>With the four older plugins or any subset active, use Modules → Use bundled modules. Check the library before archiving old copies. Skip setup and demo import on an existing catalog.</p>
+<a href="https://github.com/rurumiru/wordpress-novel-themes/blob/xi-platform-v1.0.0/docs/install.md">Full installation guide ↗</a>
+</div>
+</div>
+<aside>
+<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/download/xi-platform-v1.0.0/xi-platform.zip">xi-platform.zip ↓</a>
+<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/tag/xi-platform-v1.0.0">Release notes ↗</a>
+<a href="https://github.com/rurumiru/wordpress-novel-themes">GitHub ↗</a>
+</aside>
+<h2>Explore XI Novels</h2>
+<p>15 books · 65 chapters · 13 genres</p>
 <section>
 <article>
 <a href="media/platform/home-en.jpg">
@@ -87,43 +123,52 @@
 </div>
 </article>
 <article>
-<a href="media/platform/fan1360.jpg">
-<img loading="lazy" src="media/platform/fan1360.jpg" alt="Meet the team">
+<a href="media/platform/signin.jpg">
+<img loading="lazy" src="media/platform/signin.jpg" alt="Sign in">
 </a>
 <div>
 <small>06</small>
-<h3>Meet the team</h3>
-<p>A public portfolio groups published projects and translations. Sort works by update, publication date or title. Drafts and reading history stay private.</p>
-</div>
-</article>
-<article>
-<a href="media/platform/custom1360.jpg">
-<img loading="lazy" src="media/platform/custom1360.jpg" alt="Make it yours">
-</a>
-<div>
-<small>07</small>
-<h3>Make it yours</h3>
-<p>Choose a banner, avatar, pen name and featured project. Add a short introduction, biography, website and support link. Preview the profile before sharing it.</p>
-</div>
-</article>
-<article>
-<a href="media/platform/desk51360.jpg">
-<img loading="lazy" src="media/platform/desk51360.jpg" alt="Publish from the studio">
-</a>
-<div>
-<small>08</small>
-<h3>Publish from the studio</h3>
-<p>Create a project, upload a cover and write a short blurb for discovery. Edit the full description and chapters visually or in HTML. Preview, save a draft, schedule publication and manage collaborators. XI Editorial flags missing material.</p>
+<h3>Sign in</h3>
+<a href="https://wp.xi.community/account/?lang=en">Sign in ↗</a>
 </div>
 </article>
 </section>
-<h2>Constellation</h2>
-<p>Tailwind CSS 4 powers a new homepage, chapter feed, rankings, sign-in and illustrated footer. Search the help center by question or answer.</p>
+<h2>Help center</h2>
 <section>
-<article><a href="media/platform/footer.jpg"><img loading="lazy" src="media/platform/footer.jpg" alt="Illustrated footer"></a><div><h3>Illustrated footer</h3><a href="https://wp.xi.community/?lang=en">XI Novels ↗</a></div></article>
-<article><a href="media/platform/guide-en.jpg"><img loading="lazy" src="media/platform/guide-en.jpg" alt="Help center"></a><div><h3>Help center</h3><a href="https://wp.xi.community/help/?lang=en">Help center ↗</a></div></article>
+<article><a href="media/platform/footer.jpg"><img loading="lazy" src="media/platform/footer.jpg" alt="XI Novels"></a><div><a href="https://wp.xi.community/?lang=en">XI Novels ↗</a></div></article>
+<article><a href="media/platform/guide-en.jpg"><img loading="lazy" src="media/platform/guide-en.jpg" alt="Help center"></a><div><a href="https://wp.xi.community/help/?lang=en">Help center ↗</a></div></article>
 </section>
-<h2 id="story">Our journey</h2>
+<h2 id="faq">FAQ</h2>
+<details>
+<summary>Which ZIP goes into WordPress?</summary>
+<p>Choose the xi-platform.zip release asset. GitHub’s automatically generated Source code archives contain the repository and cannot be installed as a plugin.</p>
+</details>
+<details>
+<summary>Can I upgrade from XIN-Com?</summary>
+<p>Both themes use _xin_* metadata. Back up first, switch on staging and check menus, chapter links and custom templates. Skip the demo on a live site.</p>
+</details>
+<details>
+<summary>Why does a chapter return 404?</summary>
+<p>Save Settings → Permalinks again. Check XIN Setup and server rewrite rules. Confirm that the chapter is published and linked to its book.</p>
+</details>
+<details>
+<summary>How do I switch demo languages?</summary>
+<p>Select RU, EN or PT-BR. XI Demo Content 3.1 includes 15 books, 65 chapters and five blog posts. English and Brazilian Portuguese use shorter literary adaptations. Keep the demo module active. Original submissions and reader comments stay in their own language. Vary the page cache by xv_lang.</p>
+</details>
+<details>
+<summary>Where is the visual editor?</summary>
+<p>Open the full description or chapter in Studio. Enable visual editing in your WordPress account. The short blurb is plain text.</p>
+</details>
+<details>
+<summary>What if I disable XI Shelves?</summary>
+<p>The shelf controls disappear. The assignments stay in user metadata. Reactivate to restore the controls.</p>
+</details>
+<details>
+<summary>How do I report a bug?</summary>
+<p>Open a GitHub issue with WordPress and PHP versions, language, screen width and reproduction steps. Remove account data from screenshots.</p>
+</details>
+
+<h2 id="story">History</h2>
 <div class="strip">
 <div>
 <a href="media/history/home-0.0.1.jpg">
@@ -178,48 +223,8 @@
 <b>3.1 β7</b>
 <span>Advanced catalog, book details, studio, portfolios, XI Shelves and XI Editorial</span>
 </div>
-<h2>Installation</h2>
-<ol>
-<li>Back up the database and uploads. Test on a staging copy with WordPress 6.4+ and PHP 8.0+.</li>
-<li>Extract the platform kit once. In Appearance → Themes → Add New → Upload Theme, install the inner xin-v2 ZIP and activate XI Community Library.</li>
-<li>Upload plugins separately. On a fresh site activate XIN Setup for pages and permalinks. Add XI Shelves for reading lists and XI Editorial for checks under Tools.</li>
-<li>Optional demo with PHP GD enabled. Activate XI Demo Content and run the importer under Tools. Open the catalog, read a chapter and check the studio with an editor account.</li>
-</ol>
-<aside>
-<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip">Theme only ↓</a>
-<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.7">3.1.0-beta.7 ↗</a>
-</aside>
-<h2 id="faq">FAQ</h2>
-<details>
-<summary>Which ZIP goes into WordPress?</summary>
-<p>Only xin-v2 goes into Themes. The platform kit contains five ZIP files and a guide. Install each plugin separately.</p>
-</details>
-<details>
-<summary>Can I upgrade from XIN-Com?</summary>
-<p>Both themes use _xin_* metadata. Back up first, switch on staging and check menus, chapter links and custom templates. Skip the demo on a live site.</p>
-</details>
-<details>
-<summary>Why does a chapter return 404?</summary>
-<p>Save Settings → Permalinks again. Check XIN Setup and server rewrite rules. Confirm that the chapter is published and linked to its book.</p>
-</details>
-<details>
-<summary>How do I switch demo languages?</summary>
-<p>Select RU, EN or PT-BR. XI Demo Content 3.1 includes 15 books, 65 chapters and five blog posts. English and Brazilian Portuguese use shorter literary adaptations. Keep the plugin active. Original submissions and reader comments stay in their own language. Vary the page cache by xv_lang.</p>
-</details>
-<details>
-<summary>Where is the visual editor?</summary>
-<p>Open the full description or chapter in Studio. Enable visual editing in your WordPress account. The short blurb is plain text.</p>
-</details>
-<details>
-<summary>What if I disable XI Shelves?</summary>
-<p>The shelf controls disappear. The assignments stay in user metadata. Reactivate to restore the controls.</p>
-</details>
-<details>
-<summary>How do I report a bug?</summary>
-<p>Open a GitHub issue with WordPress and PHP versions, language, screen width and reproduction steps. Remove account data from screenshots.</p>
-</details>
+<div class="line"><b>XI Platform 1.0</b><span>One upload. XI Platform 1.0.0 bundles the XI Community Library theme (xin-v2 3.1.0-beta.7) and four modules. WordPress keeps the theme and plugin separately active.</span></div>
 </main>
-<footer>XI Novels　 /　 GPL-2.0+　 <a href="https://github.com/rurumiru/wordpress-novel-themes/issues">GitHub Issues ↗</a>
-</footer>
+<footer>XI Novels　 /　 GPL-2.0+ <a href="https://github.com/rurumiru/wordpress-novel-themes/releases/tag/xi-platform-v1.0.0">XI Platform 1.0.0 ↗</a><a href="https://github.com/rurumiru/wordpress-novel-themes/issues">GitHub Issues ↗</a></footer>
 </body>
 </html>

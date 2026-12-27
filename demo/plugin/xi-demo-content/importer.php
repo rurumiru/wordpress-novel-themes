@@ -60,7 +60,7 @@ function xin_demo_draw( $title, $hue, $w, $h, $file, $with_title = true ) {
 
 	for ( $y = 0; $y < $h; $y++ ) {
 		$t   = $y / $h;
-		$col = xin_demo_hsl( $img, ( $hue + $t * 34 ) % 360, 0.42, 0.30 - $t * 0.20 );
+		$col = xin_demo_hsl( $img, fmod( $hue + $t * 34, 360 ), 0.42, 0.30 - $t * 0.20 );
 		imagefilledrectangle( $img, 0, $y, $w, $y, $col );
 	}
 
@@ -190,12 +190,15 @@ function xin_demo_install( $args = array() ) {
 		}
 	}
 
-	$day = 0;
+	// Reserve a release slot for every book and chapter, including the last one.
+	$slots = count( $data['novels'] ) + array_sum( array_map( 'count', array_column( $data['novels'], 'chapters' ) ) );
+	$published = time() - HOUR_IN_SECONDS - $slots * 8 * HOUR_IN_SECONDS;
 
 	foreach ( $data['novels'] as $index => $novel ) {
 		$existing = get_page_by_path( $novel['slug'], OBJECT, 'novel' );
 		if ( $existing && ! get_post_meta( $existing->ID, '_xin_demo', true ) ) { continue; }
 
+		$published += 8 * HOUR_IN_SECONDS;
 		$novel_id = wp_insert_post( array(
 			'ID'           => $existing ? $existing->ID : 0,
 			'post_type'    => 'novel',
@@ -205,7 +208,8 @@ function xin_demo_install( $args = array() ) {
 			'post_name'    => $novel['slug'],
 			'post_excerpt' => $novel['synopsis'],
 			'post_content' => $novel['about'],
-			'post_date'    => gmdate( 'Y-m-d H:i:s', time() - ( 40 - $index * 3 ) * DAY_IN_SECONDS ),
+			'post_date'    => wp_date( 'Y-m-d H:i:s', $published ),
+			'post_date_gmt'=> gmdate( 'Y-m-d H:i:s', $published ),
 		), true );
 
 		if ( is_wp_error( $novel_id ) ) {
@@ -277,7 +281,7 @@ function xin_demo_install( $args = array() ) {
 				$body .= '<p>' . $paragraph . "</p>\n";
 			}
 
-			$day++;
+			$published += 8 * HOUR_IN_SECONDS;
 			$chapter_id = wp_insert_post( array(
 				'ID'           => isset( $known[ (string) (float) $number ] ) ? $known[ (string) (float) $number ] : 0,
 				'post_type'    => 'chapter',
@@ -285,7 +289,8 @@ function xin_demo_install( $args = array() ) {
 				'post_author'  => $args['author_id'],
 				'post_title'   => $chapter[0],
 				'post_content' => $body,
-				'post_date'    => gmdate( 'Y-m-d H:i:s', time() - ( 60 - $day ) * 8 * HOUR_IN_SECONDS ),
+				'post_date'    => wp_date( 'Y-m-d H:i:s', $published ),
+				'post_date_gmt'=> gmdate( 'Y-m-d H:i:s', $published ),
 			), true );
 
 			if ( is_wp_error( $chapter_id ) ) {

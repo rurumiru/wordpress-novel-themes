@@ -1,181 +1,71 @@
-# XI Novels　 /　 3.1 Beta 7
+<p align="center">
+  <a href="README.md">English</a>　·　<a href="README.ru.md">Русский</a>　·　<a href="README.pt-BR.md">Português (Brasil)</a>
+</p>
 
-[English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
+[![XI Novels · XI Platform 1.0.0 · WordPress](docs/media/xi-platform/cover.jpg)](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/xi-platform-v1.0.0)
 
-**Um lar para suas histórias** — Uma biblioteca WordPress onde leitores acompanham novos capítulos e equipes publicam no mesmo site.
+<p align="center">
+  <strong><a href="https://github.com/rurumiru/wordpress-novel-themes/releases/download/xi-platform-v1.0.0/xi-platform.zip">↓ Baixar plugin · ZIP</a></strong>　 · 　<a href="https://wp.xi.community/?lang=pt">Ver demonstração ↗</a>　 · 　<a href="docs/install.pt-BR.md">Instalação</a>　 · 　<a href="https://rurumiru.github.io/wordpress-novel-themes/pt-BR.html#gallery">Capturas de tela</a>　 · 　<a href="https://github.com/rurumiru/wordpress-novel-themes/releases/tag/xi-platform-v1.0.0">Notas da versão</a>
+</p>
 
-[📚 Demonstração](https://wp.xi.community/?lang=pt)　·　[🌐 Site do projeto](https://rurumiru.github.io/wordpress-novel-themes/pt-BR.html)　·　[Baixar pacote](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-platform-3.1.0-beta.7.zip)　·　[Apenas o tema](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.7)
+# Publique histórias em capítulos no WordPress
 
-[![XI Novels](docs/media/platform/home-pt.jpg)](https://wp.xi.community/?lang=pt)
+O XI Platform reúne leitores, autores e tradutores em um site XI Novels. Publique capítulos no estúdio, retome a leitura em outro dispositivo e gerencie a biblioteca em um só painel.
 
-**Constellation　·　3.1 Beta 7**　A página inicial, a lista de capítulos, o ranking, o login e o rodapé ilustrado usam Tailwind CSS 4. A central de ajuda permite buscar perguntas e respostas.
+**Um único arquivo ZIP.** O XI Platform 1.0.0 inclui o tema XI Community Library (`xin-v2` 3.1.0-beta.7) e quatro módulos. O WordPress mantém o tema e o plugin ativos separadamente.
 
-[Central de ajuda](https://wp.xi.community/help/?lang=pt)　·　[Entrar](https://wp.xi.community/account/?lang=pt)　·　[Desenvolvimento do tema](tools/constellation/README.md)
-
-<details><summary>Conheça o novo design</summary>
-
-![Rodapé ilustrado](docs/media/platform/footer.jpg)
-
-| Entrar | Central de ajuda |
-| --- | --- |
-| ![Entrar](docs/media/platform/signin.jpg) | ![Central de ajuda](docs/media/platform/guide-pt.jpg) |
-
-</details>
-
-**WordPress 6.4+　 /　 PHP 8.0+　 /　 mbstring　 /　 GPL-2.0+　 /　 RU · EN · PT-BR**
-
-## Plataforma
-
-### 01　Descubra
-
-Da vitrine ilustrada ao capítulo mais recente. Abra uma obra pela página inicial, compare os rankings por gênero ou acompanhe as atualizações.
-
-### 02　Monte sua seleção
-
-Escolha capas ou lista. Combine um ou todos os gêneros, exclua outros e filtre por tags, status, autor ou tradutor, país, intervalo de anos, nota mínima e número de capítulos. Ordene por data crescente ou decrescente, atualização, visualizações, nota, capítulos ou título.
-
-<details><summary>Captura de tela</summary>
-
-![Monte sua seleção](docs/media/platform/live-pt.jpg)
-
-</details>
-
-### 03　Por dentro da obra
-
-Leia a sinopse, confira os créditos e os três capítulos publicados mais recentes. Dê uma nota de 1 a 5, favorite ou escolha uma estante. Abra o índice para buscar capítulos pelo título.
-
-<details><summary>Captura de tela</summary>
-
-![Por dentro da obra](docs/media/platform/more5.jpg)
-
-</details>
-
-### 04　Leia no seu ritmo
-
-Um capítulo por página. Ajuste fonte, espaçamento e cores e retome a leitura pela biblioteca. O XI Shelves mantém o status de leitura separado do último capítulo e dos favoritos.
-
-<details><summary>Captura de tela</summary>
-
-![Leia no seu ritmo](docs/media/platform/reader-desktop.jpg)
-
-</details>
-
-### 05　Converse sobre a leitura
-
-Responda na conversa, reconheça a equipe pelos cargos e envie comentários com Ctrl ou Cmd + Enter. A exclusão exige confirmação.
-
-<details><summary>Captura de tela</summary>
-
-![Converse sobre a leitura](docs/media/platform/comments-desktop.jpg)
-
-</details>
-
-### 06　Conheça a equipe
-
-O portfólio público reúne obras e traduções publicadas. Ordene por atualização, publicação ou título. Rascunhos e histórico de leitura continuam privados.
-
-<details><summary>Captura de tela</summary>
-
-![Conheça a equipe](docs/media/platform/fan1360.jpg)
-
-</details>
-
-### 07　Seu perfil
-
-Escolha capa, avatar, pseudônimo e obra em destaque. Inclua uma apresentação, biografia, site e link de apoio. Confira a página antes de compartilhá-la.
-
-<details><summary>Captura de tela</summary>
-
-![Seu perfil](docs/media/platform/custom1360.jpg)
-
-</details>
-
-### 08　Publique pelo estúdio
-
-Crie uma obra, envie a capa e escreva um resumo para a vitrine. Edite a descrição completa e os capítulos no modo visual ou em HTML. Confira a prévia, salve um rascunho, agende a publicação e gerencie colaboradores. O XI Editorial indica o que falta.
-
-<details><summary>Captura de tela</summary>
-
-![Publique pelo estúdio](docs/media/platform/desk51360.jpg)
-
-</details>
-
-| Plataforma | Estúdio | Leitor | PT-BR |
-|---|---|---|---|
-|![home-mobile](docs/media/platform/home-mobile.jpg)|![desk5390](docs/media/platform/desk5390.jpg)|![reader-mobile](docs/media/platform/reader-mobile.jpg)|![ranking-mobile-pt](docs/media/platform/ranking-mobile-pt.jpg)|
+**WordPress 6.4+**　 · 　**PHP 8.0+**　 · 　mbstring　 · 　Tailwind CSS 4　 · 　[GPL-2.0+](LICENSE)
 
 ## Instalação
 
-1. Faça backup do banco de dados e de uploads. Teste em uma cópia com WordPress 6.4+ e PHP 8.0+.
-2. Extraia o pacote uma vez. Em Aparência → Temas → Adicionar → Enviar tema, instale o ZIP interno xin-v2 e ative XI Community Library.
-3. Envie cada plugin separadamente. Em um site novo, ative XIN Setup para criar páginas e configurar links permanentes. Adicione XI Shelves para estantes e XI Editorial para verificações em Ferramentas.
-4. Para a demonstração, ative o PHP GD. Ative XI Demo Content e execute a importação em Ferramentas. Abra o catálogo, leia um capítulo e teste o estúdio com uma conta de editor.
+1. Faça um backup. Envie [**xi-platform.zip**](https://github.com/rurumiru/wordpress-novel-themes/releases/download/xi-platform-v1.0.0/xi-platform.zip) sem descompactar em Plugins → Adicionar plugin → Enviar plugin e ative o XI Platform.
+2. Abra XI Platform e, se solicitado, instale o tema incluído. A pasta xin-v2 existente será preservada.
+3. Em um site novo, abra Diagnóstico → Configurar páginas e menus. Para importar o acervo de demonstração, habilite o PHP GD.
 
-- [xin-v2-3.1.0-beta.7.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)
-- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-setup-3.0.1.zip)
-- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-shelves-1.0.0.zip)
-- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-editorial-1.0.0.zip)
-- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-demo-content-3.1.0.zip)
+> **Já usa o XI Novels?** Se algum plugin XI antigo estiver ativo, escolha Módulos → Usar módulos integrados. Confira a biblioteca e arquive as cópias antigas. Em um catálogo existente, pule a configuração de páginas e a importação de exemplo.
 
-## Trajetória
+[Guia de instalação →](docs/install.pt-BR.md)　 · 　[Central de ajuda](https://wp.xi.community/help/?lang=pt)　 · 　[Compilar o código](tools/constellation/README.md#xi-platform)
 
-- **0.0.1**　Leitor em tela cheia e estúdio no site
-- **0.0.8–9**　Contas e moderação no site
-- **0.1–0.8**　EPUB, FB2, coautores, glossário, importação, PT-BR e quadrinhos
-- **0.9**　Tipografia editorial e página inicial simplificada
-- **2.0**　XIN-V2 e XIN-Com compartilham dados, Setup e Turbo
-- **3.0–3.0.4**　XIN-V2 se torna o tema principal. Carrossel, rankings, capas e perfis
-- **3.1 β7**　Filtros avançados, detalhes da obra, estúdio, portfólios, XI Shelves e XI Editorial
+## Por dentro do plugin
 
-## Dúvidas
+| Estúdio de escrita | Editor de capítulos |
+| :--- | :--- |
+| [![Estúdio de escrita](docs/media/xi-platform/studio.jpg)](docs/media/xi-platform/studio.jpg) | [![Editor de capítulos](docs/media/xi-platform/editor.jpg)](docs/media/xi-platform/editor.jpg) |
+| Busque projetos e filtre rascunhos ou publicações agendadas. Abra uma obra para editar a capa, a sinopse, o glossário e os capítulos. | Escreva no TinyMCE ou em HTML, visualize o capítulo e recupere uma versão anterior. Use o modo foco, o tema escuro e a importação ou exportação de TXT. |
 
-<details><summary>Qual ZIP devo enviar ao WordPress?</summary>
+| Perfil do leitor | Painel do WordPress |
+| :--- | :--- |
+| [![Perfil do leitor](docs/media/xi-platform/reader-profile.jpg)](docs/media/xi-platform/reader-profile.jpg) | [![Painel do WordPress](docs/media/xi-platform/admin.jpg)](docs/media/xi-platform/admin.jpg) |
+| Escolha um avatar e uma capa, fixe uma obra e retome o último capítulo. Só o titular do perfil vê o histórico, as estantes e a sequência de dias de leitura. | Ative módulos, verifique links, encontre obras sem capa e ajuste o catálogo e o leitor. Administradores também podem abrir /manage/ no site. |
 
-Envie apenas xin-v2 para Temas. O pacote contém cinco arquivos ZIP e um guia. Instale os plugins separadamente.
+<details>
+<summary><strong>Mais detalhes</strong> · Gestão pelo site / Modo foco / No celular</summary>
 
-</details>
+Acesse os pedidos de autoria e a moderação na mesma página usada para configurar a plataforma.
 
-<details><summary>Como migrar do XIN-Com?</summary>
+[![Gestão pelo site](docs/media/xi-platform/dashboard.jpg)](docs/media/xi-platform/dashboard.jpg)
 
-Os dois temas usam metadados _xin_*. Faça backup, troque o tema em homologação e confira menus, links e modelos personalizados. Pule a demonstração em produção.
+| Configurações do site | Modo foco |
+| :--- | :--- |
+| [![Configurações do site](docs/media/xi-platform/settings.jpg)](docs/media/xi-platform/settings.jpg) | [![Modo foco](docs/media/xi-platform/focus.jpg)](docs/media/xi-platform/focus.jpg) |
 
-</details>
+<p align="center">
+  <a href="docs/media/xi-platform/admin-mobile.jpg"><img width="245" src="docs/media/xi-platform/admin-mobile.jpg" alt="Painel do WordPress"></a>
+  　<a href="docs/media/xi-platform/editor-mobile.jpg"><img width="245" src="docs/media/xi-platform/editor-mobile.jpg" alt="Editor de capítulos"></a>
+</p>
 
-<details><summary>Por que um capítulo retorna 404?</summary>
-
-Salve Configurações → Links permanentes novamente. Confira XIN Setup e as regras do servidor. Verifique a publicação e o vínculo com a obra.
-
-</details>
-
-<details><summary>Como mudar o idioma da demonstração?</summary>
-
-Escolha RU, EN ou PT-BR. O XI Demo Content 3.1 inclui 15 obras, 65 capítulos e cinco publicações do blog. As versões em inglês e português do Brasil são adaptações literárias mais curtas. Mantenha o plugin ativo. Publicações próprias e comentários preservam o idioma original. Separe o cache por xv_lang.
+A galeria usa perfis de teste. O acesso às ferramentas de publicação e moderação na demonstração depende das permissões da conta.
 
 </details>
 
-<details><summary>Onde está o editor visual?</summary>
+## Conheça o XI Novels
 
-Abra a descrição completa ou o capítulo no estúdio. Ative a edição visual na conta do WordPress. O resumo usa texto simples.
+[**15 obras · 65 capítulos · 13 gêneros**](https://wp.xi.community/?lang=pt)　 · 　[Ver todas as telas ↗](https://rurumiru.github.io/wordpress-novel-themes/pt-BR.html)
 
-</details>
+[![XI Novels · 15 obras · 65 capítulos · 13 gêneros](docs/media/platform/home-pt.jpg)](https://wp.xi.community/?lang=pt)
 
-<details><summary>E se eu desativar XI Shelves?</summary>
-
-Os controles somem, mas as escolhas ficam nos metadados do usuário. Reative o plugin para voltar a usá-los.
-
-</details>
-
-<details><summary>Como informar um erro?</summary>
-
-Abra uma issue no GitHub com versões do WordPress e PHP, idioma, largura da tela e passos para reproduzir. Oculte dados pessoais nas capturas.
-
-</details>
-
-[Changelog](CHANGELOG.md) · [GitHub Issues](https://github.com/rurumiru/wordpress-novel-themes/issues) · [GPL](LICENSE)
-
-<details><summary>Arquivo ilustrado</summary>
-
-### O caminho: da primeira beta à versão 3
+<details>
+<summary>História ilustrada do XI Novels</summary>
 
 A primeira beta pública saiu em 15 de agosto de 2026, e o XI Novels 3 em 13 de outubro. Nesse intervalo foram 26 versões com tag, e o visual foi refeito quatro vezes.
 
@@ -255,42 +145,8 @@ A 3.0.1 trouxe uma demonstração ilustrada; a 3.0.3 refez o ranking e revisou a
 |---|---|
 | ![Leitor, 0.0.1](docs/media/history/reader-0.0.1.jpg) | ![Leitor, 3.0](screenshots/xin-v2-3/reader-desktop.jpg) |
 
-### Front-end
-
-- **Sem etapa de build.** Sem npm, sem bundler, sem framework CSS. Os estilos usam o sistema de tokens do próprio tema. Os scripts são JavaScript puro, divididos em módulos (interface, leitor, discussões, glossário, notificações) e carregados no fim da página.
-- **Nenhuma requisição para outro domínio.** As fontes vêm com o tema — Manrope na interface e mais três famílias, só cirílico e latim. Os ícones são SVG embutido.
-- **Leitor.** Um capítulo por página e uma barra fixa: capítulo anterior e próximo, sumário, histórico e comentários. Tamanho do texto, largura da coluna, papel e tema ficam salvos.
-- **Discussões próprias.** `comment_form()` e `wp_list_comments()` não são usados, porque trazem marcação alheia e recarregam a página. Respostas, reações e selos de função — leitor, editor, autor.
-- **Esquemas claro e escuro** e seletor RU / EN / PT. A escolha de idioma fica num cookie, então os links são compartilhados normalmente.
-- **Celular.** Menu em gaveta e navegação inferior; o layout foi verificado em 320, 390 e 768 px. O carrossel funciona com setas, pontos, teclado e rolagem comum, e respeita `prefers-reduced-motion`. A tecla <kbd>/</kbd> abre a busca.
-- **Web Push** para novos capítulos via service worker.
-
-### Back-end
-
-- **Modelo de dados.** Tipos de post `novel` e `chapter`, taxonomias de gêneros, tags e status, e metadados `_xin_*`. Os metadados são compartilhados pelo XIN-V2 e pelo XIN-Com, então dá para trocar de tema sem migrar dados.
-- **A ordem dos capítulos** é um índice guardado nos metadados do título e reconstruído automaticamente quando um capítulo surge, muda de número ou de status, ou é excluído. O sumário de um título com 4.000 capítulos custa seis consultas — o mesmo que um título com quatro.
-- **As visualizações** se acumulam no cache de objetos e vão para o banco num único `UPDATE` por lote. O incremento acontece no próprio banco, então dois visitantes no mesmo segundo contam como dois.
-- **As listas de cards** carregam metadados, termos e capas de uma vez: uma página de catálogo com 24 cards faz 9 consultas em vez de 91.
-- **O acesso ao capítulo** é decidido num só lugar e entende as duas travas: acesso antecipado até uma data e compra de um produto WooCommerce. A página do capítulo, o sumário, o feed e a exportação respondem do mesmo jeito.
-- **EPUB e FB2** são gerados na hora e enviados em streaming. Nenhum arquivo pronto fica guardado, então nada fica desatualizado depois que um capítulo é editado. O livro contém só o que o leitor já pode abrir.
-- **Avaliações.** Um novo voto substitui o anterior, e os totais importados são preservados. Votos fora de 1–5, fracionários ou anônimos são recusados.
-
-| Plugin | O que faz |
-|---|---|
-| **XIN Setup 3** | Depois da ativação do tema ou de uma importação, cria páginas e menus, ativa links permanentes, verifica as rotas e recalcula os contadores em lotes de 100 títulos. Rodar de novo não cria duplicatas. |
-| **XIN Turbo** | Cache de página inteira para visitantes: a página de um título sai em 0,015 s em vez de 0,41 s, e uma visita repetida com ETag recebe 304 e zero bytes. Usuários conectados nunca recebem páginas do cache. |
-| **XIN-V2 Kit** | Mantém os tipos de post e os metadados fora do tema, acompanha os contadores e corrige divergências. |
-| **XI Novel Import** | Importação de capítulos de .docx, .txt, .md, .html, ZIP e links do Google Docs, com fila de lançamentos agendados. |
-| **XI From Fictioneer** | Migra um site do tema Fictioneer em lotes, com registro e opção de desfazer. |
-| **XI Novel Manager** | Edição de títulos em massa: status, gêneros, donos, capas, CSV. |
-
-### Por que tudo acontece fora do painel
-
-O WordPress parte do princípio de que o trabalho é feito no `/wp-admin`. Num site de leitura isso atrapalha quase todo mundo que trabalha nele, por isso leitores, autores e moderadores têm cada um a sua tela no próprio site. Permissões, dados e verificações continuam com o WordPress.
-
-- **Leitores.** O `wp-login.php` parece a página de outro site, e aparece justamente no momento em que a pessoa confia pela primeira vez seu e-mail e sua senha ao site. Por isso login, cadastro e recuperação de senha ficam numa página comum, com o visual do site. Usuário e senha são verificados pelo núcleo (`wp_signon()`, `register_new_user()`); o tema não tem criptografia própria. Depois de oito tentativas erradas do mesmo endereço, o formulário fecha por 15 minutos. A barra de ferramentas do WordPress fica oculta nas páginas do site.
-- **Autores e tradutores.** Quem publica capítulos precisa de uma ferramenta de escrita, não de um CMS. O estúdio no site cuida de títulos, capítulos, rascunhos, agendamento, acesso antecipado, equipe do projeto, glossário e perfil. Não existe uma função especial: é usada a função padrão de Autor do WordPress. Coautores editam os títulos de cuja equipe fazem parte.
-- **Moderadores.** O moderador precisa de três coisas: a fila de comentários, as funções e os pedidos para virar autor. Não faz sentido mandá-lo para as tabelas do painel por causa disso, onde ele também veria todo o resto, que não precisa ver. O painel do site oferece exatamente essas três coisas. Por ele não dá para promover nem rebaixar um administrador, e ninguém pode mudar a própria função.
-- **O que continua com o WordPress.** Toda ação no site passa por verificação de nonce e por `current_user_can()`. Os dados são posts, metadados e a tabela de comentários comuns. Por isso moderação, antispam, importadores e backups continuam funcionando, e o `/wp-admin` segue disponível para o administrador fazer todo o resto.
-
 </details>
+
+---
+
+[Alterações](CHANGELOG.md)　 · 　[Testes da versão](docs/xi-platform-checks.md)　 · 　[Versões anteriores](https://github.com/rurumiru/wordpress-novel-themes/releases)　 · 　[GitHub Issues](https://github.com/rurumiru/wordpress-novel-themes/issues)　 · 　[GPL](LICENSE)
