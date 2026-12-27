@@ -20,29 +20,35 @@ if ( ! in_array( $xv_do, array( 'login', 'register', 'lost' ), true ) ) {
 $xv_to   = xv_auth_target();
 $xv_tabs = array( 'login' => __( 'Вход', 'xin-v2' ) );
 
-if ( xv_registration_open() ) {
+$xv_can_register = xv_registration_open();
+if ( $xv_can_register ) {
 	$xv_tabs['register'] = __( 'Регистрация', 'xin-v2' );
+} elseif ( 'register' === $xv_do ) {
+	$xv_do = 'login';
 }
 
 $xv_tabs['lost'] = __( 'Забыли пароль', 'xin-v2' );
 ?>
 
-<div class="xv-section xv-section-narrow">
+<div class="xv-section xv-section-narrow xi-account">
 	<div class="xv-auth">
 		<header class="xv-auth-head">
-			<h1 class="xv-auth-title"><?php the_title(); ?></h1>
+			<h1 class="xv-auth-title"><?php echo esc_html( $xv_can_register ? get_the_title() : $xv_tabs[ $xv_do ] ); ?></h1>
 			<p class="xv-auth-lede"><?php esc_html_e( 'Учётная запись нужна для закладок, прогресса чтения и обсуждений.', 'xin-v2' ); ?></p>
 		</header>
 
+		<?php if ( $xv_can_register ) : ?>
 		<div class="xv-tabs xv-auth-tabs">
 			<?php foreach ( $xv_tabs as $xv_key => $xv_label ) : ?>
 				<a class="xv-tab <?php echo $xv_do === $xv_key ? 'on' : ''; ?>"
+					<?php if ( $xv_do === $xv_key ) echo 'aria-current="page"'; ?>
 					href="<?php echo esc_url( add_query_arg( array( 'do' => $xv_key, 'to' => rawurlencode( $xv_to ) ), get_permalink() ) ); ?>">
 					<?php echo esc_html( $xv_label ); ?>
 				</a>
 			<?php endforeach; ?>
 		</div>
 
+		<?php endif; ?>
 		<?php xv_auth_notice(); ?>
 
 		<?php if ( 'login' === $xv_do ) : ?>

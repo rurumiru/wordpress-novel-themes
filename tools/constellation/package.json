@@ -1,0 +1,1 @@
+{"name":"xin-constellation","private":true,"scripts":{"build":"tailwindcss -i ./theme.css -o ../../themes/xin-v2/assets/css/constellation.css --minify"},"devDependencies":{"@tailwindcss/cli":"4.3.5","tailwindcss":"4.3.5"}}

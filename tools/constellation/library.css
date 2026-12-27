@@ -1,0 +1,141 @@
+/* Banners come from the WordPress banner editor, with one or two slots. */
+.xv-edition .xi-features {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+  margin-bottom:44px;
+}
+.xi-features .xv-promo:only-child{grid-column:1/-1}
+body .xi-features .xv-promo {
+  @apply relative isolate flex items-center overflow-hidden;
+  min-height:211px;border:0;border-radius:var(--xi-radius);padding:26px 30px;background:#1f204f;box-shadow:var(--xi-shadow);
+}
+body .xi-features .xv-promo:nth-child(even){background:#193953}
+body .xi-features .xv-promo:before,body .xi-features .xv-promo:after{display:none}
+body .xi-features .xv-promo .xv-promo-image {
+  position:absolute;inset:0 0 0 auto;width:48%;height:100%;background-size:cover;background-position:center 14%;opacity:.94;z-index:-1;
+  mask-image:linear-gradient(90deg,transparent 0%,black 79%);
+}
+body .xi-features .xv-promo .xv-promo-body {
+  @apply flex flex-col items-start;
+  width:70%;padding:0;gap:8px;color:#fff;text-align:left;
+}
+body .xi-features .xv-promo .xv-promo-badge {
+  position:static;color:#eee9ff;background:#ffffff1a;letter-spacing:.1em;
+  font:750 10px/1.35 var(--sans);padding:5px 10px;border:1px solid #ffffff36;border-radius:8px;
+}
+body .xi-features .xv-promo .xv-promo-sub{font-size:11px;color:#d7e2ff}
+body .xi-features .xv-promo:has(.xv-promo-badge) .xv-promo-sub{display:none}
+body .xi-features .xv-promo .xv-promo-title{font:800 clamp(21px,1.8vw,27px)/1.17 var(--sans);letter-spacing:-.03em;color:white;text-wrap:balance;margin:3px 0 0}
+body .xi-features .xv-promo .xv-promo-text{font:500 14px/1.45 var(--sans);color:#e2e5fc;max-width:38ch}
+body .xi-features .xv-promo .xv-promo-cta{margin:5px 0 0;font:700 14px/1.45 var(--sans);color:#fff}
+/* Accent the demo plugin's abstract artwork. Media chosen by editors stays intact. */
+body .xi-features .xv-promo-image[style*="/xin-banner-"]:after{
+  content:"";position:absolute;inset:5% 0 5% 16%;background:url('../images/week.svg') right center/contain no-repeat;
+}
+body .xi-features .xv-promo:nth-child(even) .xv-promo-image[style*="/xin-banner-"]:after{background-image:url('../images/folio.svg')}
+body .xi-features .xv-promo .xv-promo-image[style*="/xin-banner-"]{mask-image:linear-gradient(90deg,transparent,black 43%)}
+@media(max-width:520px),(min-width:768px) and (max-width:1070px){
+  body .xi-features .xv-promo-image[style*="/xin-banner-"]:after{inset:6px 0 auto auto;width:60%;aspect-ratio:1}
+}
+.xi-features .xv-promo-cta span {display:inline-block;margin-left:6px;transition:transform .2s}
+.xi-features a:hover .xv-promo-cta span{transform:translateX(5px)}
+.xi-digest {
+  @apply grid items-start gap-6;
+  grid-template-columns:minmax(0,1.88fr) minmax(355px,1fr);
+}
+.xi-latest,.xi-aside,.xi-chart,.xi-news {min-width:0}
+.xi-aside {display:grid;gap:26px}
+.xi-aside:only-child {grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+.xi-feed,.xi-chart,.xi-news {
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--xi-radius);
+  box-shadow:var(--xi-shadow);overflow:hidden;
+}
+.xi-chart,.xi-news {padding:22px}
+body .xi-digest .xv-section-head {display:flex;justify-content:space-between;margin:0 0 20px;align-items:center;gap:12px;flex-wrap:wrap}
+body .xi-digest .xv-section-head h2 {margin:0}
+body .xi-aside .xv-section-head h2 {font-size:21px!important}
+body .xi-aside .xv-section-head>a {font-size:12px}
+body .xi-aside .xv-section-head {margin-bottom:14px}
+.xi-rank-tabs {
+  @apply grid grid-cols-2 gap-1 p-1 rounded-xl;
+  background:var(--surface-2);margin-bottom:7px;
+}
+.xi-rank-tabs button {
+  @apply text-center cursor-pointer font-bold rounded-lg;
+  padding:8px 3px;border:0;font:700 13px/1.3 var(--sans);background:none;color:var(--text-muted);
+}
+.xi-rank-tabs button[aria-selected=true]{color:var(--accent);background:var(--surface);box-shadow:0 2px 6px #19163910}
+.xi-ranking[hidden]{display:none}
+.xi-place {display:grid;align-items:center;grid-template-columns:22px 46px minmax(0,1fr) max-content;gap:10px;padding-block:12px}
+.xi-place+.xi-place,.xi-post-link+.xi-post-link{border-top:1px solid var(--border)}
+.xi-place:last-child,.xi-post-link:last-child{padding-bottom:0}
+.xi-order {font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;text-align:center;color:var(--text-muted)}
+.xi-place:nth-child(-n+3) .xi-order {color:var(--accent)}
+.xi-place:first-child .xi-order {background:var(--accent-soft);border-radius:7px;padding-block:3px}
+.xi-place img {width:46px;height:63px;border-radius:8px;object-fit:cover}
+.xi-entry {display:grid;gap:4px;min-width:0}
+.xi-entry strong,.xi-post-link strong{font-size:14px;line-height:1.35;font-weight:750;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;color:var(--text)}
+.xi-entry small {font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xi-score,.xi-post-link span {display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.4;color:var(--text-muted);white-space:nowrap}
+.xi-score svg,.xi-post-link svg {width:15px;height:15px}
+.xi-score {font-weight:700;color:var(--accent)}
+.xi-post-link {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 0}
+.xi-post-link time {margin-left:7px}
+.xi-place:hover strong,.xi-post-link:hover strong {color:var(--accent)}
+body .xv-updates-page.xv-section {padding:0;width:calc(100% - var(--gutter)*2);max-width:var(--frame);margin:38px auto 0}
+.xv-updates-page .xv-page-head {margin:0 0 25px;padding:0}
+.xv-updates-page .xv-page-lede {color:var(--text-muted)}
+body .xi-feed .xv-upd-row {
+  @apply grid items-center gap-4;
+  grid-template-columns:46px minmax(0,1fr) minmax(105px,.46fr) 98px;
+  min-height:84px;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 20px;
+  background:none;box-shadow:none;
+}
+body .xi-feed .xv-upd-row:last-child {border-bottom:0}
+body .xi-feed .xv-upd-row:hover {background:var(--surface-hover)}
+body .xi-feed .xv-upd-cover {grid-area:auto;width:46px;min-width:0;height:62px;border-radius:8px;overflow:hidden;display:block;margin:0}
+body .xi-feed .xv-upd-cover img{width:100%;height:100%;object-fit:cover}
+body .xi-feed .xv-upd-body {grid-area:auto;display:grid;gap:5px;min-width:0}
+body .xi-feed :is(.xv-upd-chapter,.xv-upd-novel,.xv-upd-author,.xv-upd-time) {grid-area:auto;display:block;min-width:0;font:600 13px/1.4 var(--sans);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+body .xi-feed .xv-upd-novel {font-size:15px;font-weight:750;color:var(--text)}
+body .xi-feed .xv-upd-chapter {color:var(--text-2)}
+body .xi-feed .xv-upd-num {color:var(--accent);font-weight:700}
+body .xi-feed .xv-upd-sep {margin-inline:2px;color:var(--text-muted)}
+body .xi-feed .xv-upd-time {text-align:right;font-size:12px;font-weight:500;white-space:normal}
+body .xi-feed .xv-upd-lock {display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;color:var(--gold)}
+body .xi-feed a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1000px){
+  body .xv-updates-page .xi-feed .xv-upd-row{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) minmax(110px,.55fr) 105px}
+  body .xv-updates-page .xi-feed .xv-upd-body{display:contents}
+  body .xv-updates-page .xi-feed .xv-upd-chapter{font-size:14px}
+}
+@media(max-width:1060px) and (min-width:901px){
+  body .xi-latest .xi-feed .xv-upd-row {grid-template-columns:42px minmax(0,1fr) 92px}
+  body .xi-latest .xi-feed .xv-upd-author {display:none}
+}
+@media(max-width:900px){
+  .xi-digest {grid-template-columns:minmax(0,1fr)}
+  .xi-aside {grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px;align-items:start}
+}
+@media(max-width:760px){
+  body .xv-updates-page.xv-section{margin-top:24px}
+  body .xi-digest .xv-section-head {margin-bottom:14px}
+  .xi-news,.xi-chart{padding:16px}
+  .xi-post-link strong {font-size:13px}
+  .xv-edition .xi-features {margin:0 0 28px;gap:12px}
+  body .xi-features .xv-promo {padding:18px;min-height:180px}
+  body .xi-features .xv-promo .xv-promo-body{width:80%;gap:6px}
+  body .xi-features .xv-promo .xv-promo-text {font-size:13px}
+  body .xi-feed .xv-upd-row {grid-template-columns:40px minmax(0,1fr);gap:4px 11px;min-height:0;padding:13px}
+  body .xi-feed .xv-upd-novel {font-size:14px}
+  body .xi-feed .xv-upd-cover {grid-row:1/3;grid-column:1;width:40px;height:59px}
+  body .xi-feed .xv-upd-body {grid-row:1;grid-column:2;gap:3px}
+  body .xi-feed .xv-upd-author,body .xi-feed .xv-upd-time {grid-column:2;grid-row:2;font-size:11px}
+  body .xi-feed .xv-upd-author {padding-right:98px}
+  body .xi-feed .xv-upd-time {justify-self:end;max-width:96px}
+}
+@media(max-width:380px){
+  .xi-place {grid-template-columns:16px 38px minmax(0,1fr) max-content;gap:7px}
+  .xi-place img {width:38px;height:56px}
+  .xi-score svg {display:none}
+  .xi-entry strong {font-size:13px}
+}

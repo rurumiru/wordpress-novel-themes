@@ -1,0 +1,59 @@
+/* Account, community and reader */
+#xv-main .xi-account {
+  @apply grid grid-cols-1 items-stretch overflow-hidden;
+  width:calc(100% - var(--gutter)*2);max-width:970px;margin:clamp(22px,4vw,60px) auto;padding:0;
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:0 20px 55px -26px #20145b38;
+}
+.xi-account:before {content:"";background:#211844 url('../images/librarian.webp') center 19%/cover;min-height:clamp(135px,40vw,235px)}
+#xv-main .xi-account>.xv-auth {
+  @apply min-w-0 self-center;
+  margin:0;padding:clamp(22px,3.8vw,54px);width:100%;border:0;box-shadow:none;background:transparent;
+}
+.xi-account .xv-auth-head{text-align:left;margin:0 0 25px}
+.xi-account .xv-auth-title{font:800 clamp(26px,2.4vw,34px)/1.16 var(--sans);letter-spacing:-.04em;margin-bottom:12px}
+.xi-account .xv-auth-lede{font-size:15px;line-height:1.55;color:var(--text-3)}
+.xi-account .xv-auth-tabs{border-radius:14px;padding:4px;background:var(--surface-2);border:0}
+.xi-account .xv-auth-tabs .xv-tab{flex:auto;text-align:center;padding:11px 8px;justify-content:center;line-height:1.3;font-size:13px;border:0;border-radius:10px}
+.xi-account .xv-auth-tabs .xv-tab.on{background:var(--surface);color:var(--accent);box-shadow:0 2px 6px #37236e1f}
+.xi-account .xv-auth-form .xv-label{font-size:14px;letter-spacing:0;font-weight:650;text-transform:none;color:var(--text-2)}
+.xi-account .xv-auth-form .xv-input{min-height:50px;border-radius:12px;background:var(--bg);border:1px solid var(--border-strong);font-size:16px}
+.xi-account .xv-auth-form .xv-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.xi-account .xv-auth-form .xv-filter-item{font-size:14px;line-height:1.4}
+.xi-account .xv-auth-form .xv-btn.primary,.xv-main>.xv-section>.xv-empty .xv-btn.primary{border:0;background:var(--xi-sheen);border-radius:13px;min-height:46px;color:white;font-size:15px;box-shadow:0 6px 15px #4726be21}
+.xi-account .xv-auth-form .xv-btn.primary{width:100%;min-height:50px;margin-top:22px}
+.xi-account .xv-auth-foot a{display:inline-block;font-size:14px;font-weight:650;color:var(--accent);padding-block:5px}
+.xi-account .xv-auth-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.xv-main>.xv-section>.xv-empty{
+  background:radial-gradient(ellipse at 50% 0%,var(--accent-soft),transparent 80%),var(--surface);border:1px solid var(--border);
+  box-shadow:var(--xi-shadow);border-radius:var(--xi-radius);padding:clamp(36px,6vw,80px) 22px;text-align:center;
+}
+.xv-main>.xv-section>.xv-empty .xv-empty-title{font:800 clamp(23px,2.7vw,34px)/1.18 var(--sans);letter-spacing:-.035em;text-wrap:balance;color:var(--text)}
+.xv-main>.xv-section>.xv-empty .xv-empty-text{font-size:16px;text-wrap:balance;max-width:55ch;margin:12px auto 23px;color:var(--text-3)}
+body .xv-section>.xv-stat-strip:has(>.xv-stat-cell:nth-child(4):last-child) {
+  @apply grid grid-cols-2 md:grid-cols-4 gap-3;
+  background:transparent;padding:0;border:0;box-shadow:none;
+}
+body .xv-section>.xv-stat-strip .xv-stat-cell {border-radius:var(--xi-radius);background:var(--surface);border:1px solid var(--border);padding:clamp(16px,2vw,26px);box-shadow:var(--xi-shadow)}
+body .xv-section>.xv-stat-strip .xv-stat-value{font:800 32px/1.1 var(--sans);color:var(--accent)}
+body .xv-section>.xv-stat-strip .xv-stat-label{color:var(--text-muted);font-weight:600;letter-spacing:0;text-transform:none;font-size:14px}
+body .xv-podium .xv-podium-card{border-radius:var(--xi-radius);box-shadow:var(--xi-shadow)}
+body .xv-podium .xv-podium-cover{border-radius:10px}
+body .xv-podium .xv-podium-author,body .xv-podium .xv-podium-metrics{font-size:13px}
+body .xv-podium .xv-podium-excerpt{font-size:14px;line-height:1.48;color:var(--text-3)}
+body .xv-podium .xv-podium-copy>small{font-size:12px}
+body .xv-podium h2 a:hover{color:var(--accent)}
+body .xv-reader-progress[data-xv-progress] span{background:linear-gradient(90deg,#8075ff,#c597ff)}
+@media(min-width:761px){
+  #xv-main .xi-account{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
+  .xi-account:before{min-height:570px;background-position:center top}
+  body .xv-podium .xv-podium-card{background:radial-gradient(ellipse 105% 60% at 92% -12%,var(--accent-soft),transparent),var(--surface)}
+  body .xv-podium .xv-podium-number{font-size:clamp(80px,9vw,138px);top:24px;right:24px;opacity:.22}
+  body .xv-podium .xv-podium-card:first-child .xv-podium-number{opacity:.55}
+  body .xv-podium .xv-podium-cover{width:clamp(88px,9vw,128px)}
+}
+@media(max-width:760px){
+  .xi-account .xv-auth-lede{font-size:14px}
+  .xi-account .xv-auth-head{margin-bottom:20px}
+  body .xi-feed .xv-upd-author{text-align:left}
+  body .xv-podium .xv-podium-number{font-size:39px;top:10px;right:12px;opacity:.3}
+}

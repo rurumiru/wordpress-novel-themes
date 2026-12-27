@@ -18,6 +18,16 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 
+	// Only supply defaults for the empty setup pages and the original setup prompt.
+	$xv_slug = get_post_field( 'post_name', get_the_ID() );
+	$xv_raw = trim( get_the_content() );
+	$xv_prompt = "<h2>Что здесь можно</h2>\n<p>Опишите, что вы публикуете и на каких условиях. Этот текст читают перед тем, как зарегистрироваться.</p>\n<h2>Чего здесь нельзя</h2>\n<p>Короткий и понятный список. Длинные правила не читают.</p>";
+	if ( in_array( $xv_slug, array( 'help', 'contacts', 'rules' ), true ) &&
+		( '' === $xv_raw || ( 'rules' === $xv_slug && str_replace( "\r", '', $xv_raw ) === $xv_prompt ) ) ) {
+		get_template_part( 'template-parts/guide', null, array( 'section' => $xv_slug ) );
+		continue;
+	}
+
 	// Оглавление собираем из самого текста: отдельное поле рассинхронится в
 	// первый же день.
 	$xv_body  = apply_filters( 'the_content', get_the_content() );

@@ -1,12 +1,26 @@
-# XI Novels　 /　 3.1 Beta 6
+# XI Novels　 /　 3.1 Beta 7
 
 [English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
 
 **Дом для ваших историй** — Библиотека на WordPress, где читатели следят за новыми главами, а авторы и переводчики выпускают их прямо на сайте.
 
-[📚 Живое демо](https://wp.xi.community/?lang=ru)　·　[🌐 Сайт проекта](https://rurumiru.github.io/wordpress-novel-themes/ru.html)　·　[Скачать комплект](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-platform-3.1.0-beta.6.zip)　·　[Только тема](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.6)
+[📚 Живое демо](https://wp.xi.community/?lang=ru)　·　[🌐 Сайт проекта](https://rurumiru.github.io/wordpress-novel-themes/ru.html)　·　[Скачать комплект](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-platform-3.1.0-beta.7.zip)　·　[Только тема](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.7)
 
-![XI Novels](docs/media/platform/home-dark.jpg)
+[![XI Novels](docs/media/platform/home-dark.jpg)](https://wp.xi.community/?lang=ru)
+
+**Constellation　·　3.1 Beta 7**　Новый дизайн на Tailwind CSS 4 объединяет главную, ленту глав, рейтинг, вход и иллюстрированный футер. В справке можно искать по вопросам и ответам.
+
+[Помощь](https://wp.xi.community/help/?lang=ru)　·　[Вход](https://wp.xi.community/account/?lang=ru)　·　[Сборка темы](tools/constellation/README.md)
+
+<details><summary>Посмотреть обновление</summary>
+
+![Новый футер](docs/media/platform/footer.jpg)
+
+| Вход | Помощь |
+| --- | --- |
+| ![Вход](docs/media/platform/signin.jpg) | ![Помощь](docs/media/platform/guide-ru.jpg) |
+
+</details>
 
 **WordPress 6.4+　 /　 PHP 8.0+　 /　 mbstring　 /　 GPL-2.0+　 /　 RU · EN · PT-BR**
 
@@ -97,11 +111,11 @@
 3. Загрузите плагины отдельно. На новом сайте активируйте XIN Setup для страниц и постоянных ссылок. Добавьте XI Shelves для полок и XI Editorial для проверок в разделе Инструменты.
 4. Для демо включите PHP GD. Активируйте XI Demo Content и запустите импорт в Инструментах. Откройте каталог, прочитайте главу и проверьте студию под редактором.
 
-- [xin-v2-3.1.0-beta.6.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)
-- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-setup-3.0.1.zip)
-- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-shelves-1.0.0.zip)
-- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-editorial-1.0.0.zip)
-- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-demo-content-3.1.0.zip)
+- [xin-v2-3.1.0-beta.7.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)
+- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-setup-3.0.1.zip)
+- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-shelves-1.0.0.zip)
+- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-editorial-1.0.0.zip)
+- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-demo-content-3.1.0.zip)
 
 ## История
 
@@ -111,7 +125,7 @@
 - **0.9**　Книжная типографика и упрощённая главная
 - **2.0**　XIN-V2 и XIN-Com на общих данных, Setup и Turbo
 - **3.0–3.0.4**　XIN-V2 становится основной темой. Карусель, рейтинги, демо-обложки и профили
-- **3.1 β6**　Фильтры каталога, подробности книги, студия, портфолио, XI Shelves и XI Editorial
+- **3.1 β7**　Фильтры каталога, подробности книги, студия, портфолио, XI Shelves и XI Editorial
 
 ## ЧаВО
 

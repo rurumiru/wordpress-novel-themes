@@ -1,0 +1,46 @@
+body #xv-main :is(.xi-guide,.xi-support){max-width:1120px;padding-block:34px}
+.xi-guide>header,.xi-support>.xv-page-head{
+  @apply relative isolate overflow-hidden;
+  background:linear-gradient(90deg,#181634 5%,#20164fd9 45%,#22124d2b 92%),url('../images/moonrise.webp') center 20%/cover;
+  border-radius:var(--xi-radius);padding:clamp(28px,4vw,55px);color:white;margin-bottom:30px;
+}
+.xi-guide>header>span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e8dcff}
+.xi-guide>header h1,.xi-support>.xv-page-head h1{color:white;font:800 clamp(30px,4vw,50px)/1.08 var(--sans);letter-spacing:-.043em;margin:12px 0 22px;text-wrap:balance}
+.xi-guide>header>a,.xi-support .xv-page-head :is(p,a,span,li,nav){color:#e4defb}
+.xi-support .xv-page-head .xv-page-lede{max-width:48ch}
+.xi-guide-search:not([hidden]){display:flex;align-items:center;gap:10px;padding:0 16px;max-width:510px;border-radius:14px;background:white;color:#473884}
+.xi-guide-search:focus-within{outline:3px solid #ad97ff;outline-offset:3px}
+.xi-guide-search input[type=search]{flex:1;min-width:0;background:none;color:#181736;padding:0;box-shadow:none;border:0;outline:none;height:54px;font:500 16px/1.3 var(--sans)}
+.xi-guide-search input::placeholder{color:#626278}
+.xi-guide-layout{@apply grid items-start gap-6;grid-template-columns:270px minmax(0,1fr)}
+.xi-guide-layout nav{display:grid;gap:6px;position:sticky;top:104px}
+.xi-guide-layout nav a{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px;font-weight:650;font-size:14px;color:var(--text-2)}
+.xi-guide-layout nav a:hover,.xi-guide-layout nav a:focus-visible{background:var(--accent-soft)}
+.xi-guide-layout nav svg,.xi-guide summary svg{color:var(--accent);width:19px;height:19px;flex-shrink:0}
+.xi-guide section,.xi-support .xv-plus-text{scroll-margin-top:110px;border:1px solid var(--border);border-radius:var(--xi-radius);background:var(--surface);box-shadow:var(--xi-shadow);padding:clamp(20px,2.4vw,33px);margin:0 0 18px}
+.xi-guide section:target{border-color:var(--accent)}
+.xi-guide section h2,.xi-support .xv-plus-text h2{color:var(--text);font:800 clamp(21px,2vw,26px)/1.22 var(--sans);letter-spacing:-.03em;margin:0 0 18px}
+.xi-guide details{border-block-start:1px solid var(--border)}
+.xi-guide [hidden]{display:none}
+.xi-guide summary{display:flex;justify-content:space-between;align-items:center;font-size:16px;line-height:1.45;font-weight:650;color:var(--text-2);gap:14px;padding:18px 0;list-style:none;cursor:pointer}
+.xi-guide summary::-webkit-details-marker{display:none}
+.xi-guide [open] summary svg{transform:rotate(45deg)}
+.xi-guide section>a,.xi-guide summary:hover,.xi-guide [open] summary,.xi-support .xv-plus-text a{color:var(--accent)}
+.xi-guide section>a{display:inline-block;margin-top:12px;font-size:14px;font-weight:700}
+.xi-guide section>a:hover,.xi-guide>header>a:hover{text-decoration:underline;text-underline-offset:4px}
+.xi-guide section p,.xi-support .xv-plus-text p{color:var(--text-3);font-size:16px;line-height:1.65;margin:0 0 18px;max-width:70ch}
+.xi-guide-cards{@apply grid gap-4 grid-cols-1 md:grid-cols-3}
+.xi-guide-cards section{@apply flex flex-col items-start}
+.xi-guide-cards section>svg{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--accent-soft);color:var(--accent);margin-bottom:20px}
+.xi-guide-cards section>a{margin-top:auto}
+@media(max-width:767px){
+ .xi-guide-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ .xi-guide-layout nav{position:static;display:flex;flex-wrap:wrap}
+ .xi-guide-layout nav a{font-size:13px;padding:10px}
+ .xi-guide-cards{gap:0}
+ .xi-guide>header,.xi-support>.xv-page-head{padding:24px 18px;background-position:65% top;margin-bottom:18px}
+ .xi-guide-search:not([hidden]){gap:6px;padding:0 10px}
+ .xi-guide-search input[type=search]{height:46px}
+ .xi-guide-search input::placeholder{font-size:13px}
+ .xi-guide section p,.xi-guide summary{font-size:15px}
+}

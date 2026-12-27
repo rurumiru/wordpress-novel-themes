@@ -71,17 +71,44 @@ $xv_history = is_user_logged_in() ? array_slice(xv_history(),0,5) : array();
 <?php if ($xv_fresh) : ?>
 <section class="xv-section xv-section-wide"><div class="xv-section-head"><h2><?php esc_html_e('Новые произведения','xin-v2'); ?></h2><a href="<?php echo esc_url(add_query_arg('sort','new',$xv_archive)); ?>"><?php esc_html_e('Смотреть все','xin-v2'); ?></a></div><div class="xv-card-row xv-home-cards"><?php foreach($xv_fresh as $xv_novel) xv_novel_card($xv_novel->ID); ?></div></section>
 <?php endif; ?>
-<section class="xv-section xv-section-wide xv-pia-ranking platform-rank" data-xv-ranking><div class="xv-section-head"><h2><?php esc_html_e('Рейтинг читателей','xin-v2'); ?></h2><a href="<?php echo esc_url(xv_page_url('template-ranking.php') ?: add_query_arg('sort','popular',$xv_archive)); ?>"><?php esc_html_e('Весь рейтинг','xin-v2'); ?> →</a></div>
-<div class="xv-pia-rank-tabs" role="tablist" aria-label="<?php esc_attr_e('Порядок рейтинга','xin-v2'); ?>"><button type="button" role="tab" aria-selected="true" aria-controls="xv-rank-popular" id="xv-rank-tab-popular" data-xv-rank-tab="popular"><?php esc_html_e('По просмотрам','xin-v2'); ?></button><button type="button" role="tab" aria-selected="false" aria-controls="xv-rank-rating" id="xv-rank-tab-rating" data-xv-rank-tab="rating"><?php esc_html_e('По оценке','xin-v2'); ?></button></div>
-<?php foreach(array('popular'=>$xv_popular,'rating'=>$xv_rated) as $rankKey=>$books) : ?><div class="xv-pia-rank-grid" role="tabpanel" aria-labelledby="xv-rank-tab-<?php echo esc_attr($rankKey); ?>" id="xv-rank-<?php echo esc_attr($rankKey); ?>" data-xv-rank-panel="<?php echo esc_attr($rankKey); ?>"<?php if('rating'===$rankKey)echo ' hidden'; ?>><?php foreach($books as $index=>$book)xv_rank_row($book->ID,$index+1); ?></div><?php endforeach; ?>
-</section>
-<?php if (xv_banners('home',2)) : ?><div class="xv-world-promos"><?php xv_banner_block('home',2); ?></div><?php else : ?>
+<?php $xv_promos = xv_banners( 'home', 2 ); ?>
+<?php if ( $xv_promos ) : ?>
+<div class="xi-features">
+    <?php foreach ( $xv_promos as $xv_i => $xv_promo ) :
+        if ( empty( $xv_promo['image'] ) && isset( $xv_newest[ $xv_i ] ) ) {
+            $xv_promo['image'] = xv_cover_url( $xv_newest[ $xv_i ]->ID, 'xv-cover-lg' );
+        }
+        xv_the_banner( $xv_promo );
+    endforeach; ?>
+</div><?php else : ?>
 <div class="xv-world-promos"><a class="xv-world-promo xv-world-promo-read" href="<?php echo esc_url(add_query_arg('sort','rating',$xv_archive)); ?>"><div><small><?php esc_html_e('ВЫБОР ЧИТАТЕЛЕЙ','xin-v2'); ?></small><h2><?php esc_html_e('Истории, которые остаются с вами','xin-v2'); ?></h2><span><?php esc_html_e('Открыть рейтинг','xin-v2'); ?> →</span></div><?php foreach(array_slice($xv_rated,0,3) as $xv_novel) : ?><img src="<?php echo esc_url(xv_cover_url($xv_novel->ID)); ?>" alt="" loading="lazy"><?php endforeach; ?></a><a class="xv-world-promo xv-world-promo-studio" href="<?php echo esc_url(xv_author_url()?:xv_login_url()); ?>"><div><small><?php esc_html_e('АВТОРАМ И ПЕРЕВОДЧИКАМ','xin-v2'); ?></small><h2><?php esc_html_e('Здесь начинается ваша история','xin-v2'); ?></h2><span><?php esc_html_e('Открыть студию','xin-v2'); ?> →</span></div><?php xv_the_icon('pen'); ?></a></div>
 <?php endif; ?>
-<?php if($xv_updates) : ?><section class="xv-section xv-section-wide"><div class="xv-section-head"><h2><?php esc_html_e('Последние обновления','xin-v2'); ?></h2><a href="<?php echo esc_url(get_post_type_archive_link('chapter')); ?>"><?php esc_html_e('Смотреть все','xin-v2'); ?></a></div><div class="xv-upd-list"><?php foreach($xv_updates as $xv_chapter)xv_update_row($xv_chapter); ?></div></section><?php endif; ?>
-<section class="xv-world-news"><div class="xv-section-head"><h2><?php esc_html_e('Объявления','xin-v2'); ?></h2><a href="<?php echo esc_url(xv_blog_url()?:home_url('/')); ?>"><?php esc_html_e('Все записи','xin-v2'); ?></a></div><div class="xv-world-news-list">
-        <?php foreach ($xv_posts as $xv_post) : ?><a class="xv-world-news-row" href="<?php echo esc_url(get_permalink($xv_post)); ?>"><strong><?php echo esc_html(get_the_title($xv_post)); ?></strong><span><?php xv_the_icon('comment'); ?><?php echo esc_html(get_comments_number($xv_post)); ?> <time><?php echo esc_html(get_the_date('d.m',$xv_post)); ?></time></span></a><?php endforeach; ?>
+<div class="xi-digest">
+<?php if($xv_updates) : ?><section class="xi-latest"><div class="xv-section-head"><h2><?php esc_html_e('Последние обновления','xin-v2'); ?></h2><a href="<?php echo esc_url(get_post_type_archive_link('chapter')); ?>"><?php esc_html_e('Смотреть все','xin-v2'); ?></a></div><div class="xi-feed"><?php foreach($xv_updates as $xv_chapter)xv_update_row($xv_chapter); ?></div></section><?php endif; ?>
+<div class="xi-aside">
+<section class="xi-chart" data-xv-ranking><div class="xv-section-head"><h2><?php esc_html_e('Рейтинг читателей','xin-v2'); ?></h2><a href="<?php echo esc_url(xv_page_url('template-ranking.php') ?: add_query_arg('sort','popular',$xv_archive)); ?>"><?php esc_html_e('Весь рейтинг','xin-v2'); ?> →</a></div>
+<div class="xi-rank-tabs" role="tablist" aria-label="<?php esc_attr_e('Порядок рейтинга','xin-v2'); ?>"><button type="button" role="tab" aria-selected="true" aria-controls="xv-rank-popular" id="xv-rank-tab-popular" data-xv-rank-tab="popular"><?php esc_html_e('По просмотрам','xin-v2'); ?></button><button type="button" role="tab" aria-selected="false" aria-controls="xv-rank-rating" id="xv-rank-tab-rating" data-xv-rank-tab="rating"><?php esc_html_e('По оценке','xin-v2'); ?></button></div>
+<?php foreach(array('popular'=>$xv_popular,'rating'=>$xv_rated) as $rankKey=>$books) : ?><div class="xi-ranking" role="tabpanel" aria-labelledby="xv-rank-tab-<?php echo esc_attr($rankKey); ?>" id="xv-rank-<?php echo esc_attr($rankKey); ?>" data-xv-rank-panel="<?php echo esc_attr($rankKey); ?>"<?php if('rating'===$rankKey)echo ' hidden'; ?>>
+    <?php foreach ( $books as $index => $book ) :
+        $xv_score = xv_rating( $book->ID );
+        $xv_by_views = 'popular' === $rankKey;
+    ?>
+        <a href="<?php echo esc_url( get_permalink( $book ) ); ?>" class="xi-place">
+            <span class="xi-order"><?php echo (int) $index + 1; ?></span>
+            <?php if ( $xv_thumb = xv_cover_url( $book->ID ) ) : ?>
+                <img src="<?php echo esc_url( $xv_thumb ); ?>" loading="lazy" decoding="async" alt="">
+            <?php else : ?><span></span><?php endif; ?>
+            <span class="xi-entry"><strong><?php echo esc_html( get_the_title( $book ) ); ?></strong><small><?php echo esc_html( xv_novel_author( $book->ID ) ); ?></small></span>
+            <span class="xi-score"><?php xv_the_icon( $xv_by_views ? 'eye' : 'star' ); ?><?php echo esc_html( $xv_by_views ? xv_num( xv_get_views( $book->ID ) ) : number_format_i18n( $xv_score['value'], 1 ) ); ?></span>
+        </a>
+    <?php endforeach; ?>
+</div><?php endforeach; ?>
+</section>
+<section class="xi-news"><div class="xv-section-head"><h2><?php esc_html_e('Объявления','xin-v2'); ?></h2><a href="<?php echo esc_url(xv_blog_url()?:home_url('/')); ?>"><?php esc_html_e('Все записи','xin-v2'); ?></a></div><div class="xi-posts">
+        <?php foreach ($xv_posts as $xv_post) : ?><a class="xi-post-link" href="<?php echo esc_url(get_permalink($xv_post)); ?>"><strong><?php echo esc_html(get_the_title($xv_post)); ?></strong><span><?php xv_the_icon('comment'); ?><?php echo esc_html(get_comments_number($xv_post)); ?> <time><?php echo esc_html(get_the_date('d.m',$xv_post)); ?></time></span></a><?php endforeach; ?>
         <?php if (!$xv_posts) : ?><p class="xv-world-news-empty"><?php esc_html_e('Объявлений пока нет.','xin-v2'); ?></p><?php endif; ?>
     </div></section>
+</div>
+</div>
 </div>
 <?php get_footer(); ?>

@@ -1,3 +1,11 @@
+# 3.1.0-beta.7 — Constellation
+
+- Redesign the homepage, chapter feed, rankings, navigation, catalog cards, sign-in and footer with locally compiled Tailwind CSS 4.
+- Add an illustrated studio invitation and direct access to author instructions, contacts, languages, color mode and the top of the page.
+- Add a [searchable help center](https://wp.xi.community/help/?lang=en) in RU, EN and PT-BR. Keep custom information pages intact and provide defaults for empty setup pages.
+- Show nonfinancial ways to support the team when no support link is configured. Respect closed registration on the sign-in page.
+- Refresh the WordPress theme preview, project pages and installation kit. Plugin versions are unchanged. [Build guide](tools/constellation/README.md).
+
 # 3.1.0-beta.6 — Multilingual demo
 
 - [Try the public demo](https://wp.xi.community/) in Russian, English or Brazilian Portuguese.

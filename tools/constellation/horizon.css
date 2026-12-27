@@ -1,0 +1,119 @@
+body .xi-horizon.xv-footer {
+  --night:#10112c;
+  padding:0;margin:58px 0 0;color:#e6e5fc;
+  background:radial-gradient(ellipse at 9% 95%,#6354dc26,transparent 36%),linear-gradient(180deg,var(--night) 44%,#0c0d23);
+  border:0;font:500 14px/1.5 var(--sans);position:relative;
+}
+.xi-horizon .xi-bound {width:calc(100% - var(--gutter)*2);max-width:var(--frame);margin:auto}
+.xi-night {
+  @apply relative isolate overflow-hidden grid items-center;
+  min-height:clamp(320px,24vw,510px);background:#121632;color:#fff;
+}
+.xi-night>img,.xi-night:before,.xi-night:after {
+  @apply absolute inset-0 w-full h-full pointer-events-none;
+  object-fit:cover;object-position:center 18%;z-index:-3;
+}
+.xi-night:before {content:"";z-index:-2;background:linear-gradient(90deg,#090f31e8 0%,#101436a6 28%,transparent 65%),linear-gradient(0deg,var(--night) 0%,transparent 33%)}
+.xi-night .xi-bound {padding-block:60px 75px}
+.xi-night-actions{@apply flex items-center flex-wrap gap-3}
+.xi-horizon .xi-night .xi-how {color:white;background:#ffffff0b;box-shadow:inset 0 0 0 1px #ffffff45;gap:10px;backdrop-filter:blur(14px)}
+.xi-horizon .xi-night .xi-how:hover {background:#ffffff28}
+.xi-night-label {display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.13em;color:#d4cbff;font-weight:750}
+.xi-night-label svg {width:19px;height:19px}
+.xi-night h2 {max-width:18ch;font:800 clamp(32px,3.2vw,52px)/1.13 var(--sans);letter-spacing:-.042em;color:#fff;margin:15px 0 25px;text-wrap:balance}
+.xi-horizon .xi-night a {
+  @apply inline-flex items-center gap-5 rounded-2xl;
+  padding:14px 22px;background:#fff;color:#24194e;font-size:15px;font-weight:750;box-shadow:0 6px 30px #716aff30;
+}
+.xi-night a svg,.xi-top svg{width:18px;height:18px}
+.xi-horizon .xi-night a:hover {background:#e5ddff;color:#160c39}
+@media(prefers-reduced-motion:no-preference){
+ .xi-night:after{
+   content:"";inset:0 auto auto 50%;height:2px;width:115px;border-radius:20px;z-index:-1;
+   background:linear-gradient(90deg,white,transparent);filter:drop-shadow(0 0 5px #fff);animation:xi-star 12s linear infinite;opacity:0;
+ }
+ @keyframes xi-star {0%,75%{transform:translate(0,-5px) rotate(-23deg);opacity:0}78%{opacity:.9}88%,100%{transform:translate(-300px,122px) rotate(-23deg);opacity:0}}
+ .xi-horizon a svg {transition:transform .22s}
+ .xi-night a:hover svg {transform:translateX(4px)}
+ .xi-top:hover svg {transform:translateY(-3px)}
+}
+.xi-directory {
+  @apply grid grid-cols-2 md:grid-cols-4 gap-8;
+  position:relative;padding:52px 0 44px;align-items:start;
+}
+.xi-directory:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a992ff40 32%,#dedaff90 50%,#a992ff40 68%,transparent)}
+.xi-directory:after{content:"";width:13px;height:13px;position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#e2d6ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@media(min-width:960px){.xi-directory{grid-template-columns:1.4fr .95fr 1.15fr .88fr}}
+.xi-horizon .xi-signature .xv-brand {display:inline-flex;gap:10px;align-items:center;color:#fff}
+.xi-signature .xv-brand-symbol {color:#8061f2;--xv-logo-ink:white;width:40px;height:40px}
+.xi-horizon .xi-signature .xv-brand-wordmark,.xi-signature .xv-brand-wordmark span{color:white;font-size:25px}
+.xi-signature p {max-width:32ch;margin:12px 0 0;color:#c2c3e1;line-height:1.65}
+.xi-volume {display:flex;align-items:center;gap:18px;color:#bab9d7;font-size:13px;margin-top:24px}
+.xi-volume span{display:grid;gap:2px}
+.xi-volume span+span{border-left:1px solid #ffffff24;padding-left:18px}
+.xi-volume b{font-size:23px;line-height:1.2;color:white;letter-spacing:-.03em}
+.xi-directory nav {display:block;min-width:0}
+.xi-directory h3 {display:flex;align-items:center;gap:9px;font:750 16px/1.4 var(--sans);letter-spacing:-.015em;color:#fff;margin:0 0 16px}
+.xi-directory h3 svg{color:#ac9aff;width:19px;height:19px;flex-shrink:0}
+.xi-directory nav .xi-to-help{display:inline-flex;align-items:center;gap:6px;color:#d6c9ff;font-weight:650;margin-bottom:11px}
+.xi-directory .xi-to-help svg{width:15px;height:15px;transform:rotate(-40deg)}
+.xi-directory ul {list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.xi-directory li{margin:0;line-height:1.5}
+.xi-directory nav a {display:inline-block;color:#c3c4e1;font-size:14px;overflow-wrap:anywhere}
+.xi-directory nav a:hover{color:white}
+.xi-horizon .xi-light,.xi-horizon .xi-top svg{display:grid;place-items:center;width:40px;height:40px;background:#ffffff09;color:#e3ddff;border:1px solid #ffffff26;border-radius:12px;padding:10px;cursor:pointer}
+.xi-horizon .xi-light:hover,.xi-horizon .xi-top:hover svg{background:#ffffff22}
+.xi-light svg{width:18px;height:18px}
+[data-theme=light] .xi-light svg+svg,[data-theme=dark] .xi-light svg:first-child{display:none}
+.xi-horizon .xi-top{margin-left:10px}
+.xi-directory nav a:hover,.xi-horizon .xi-top:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.xi-colophon {
+ @apply flex flex-wrap items-center gap-5;
+ border-top:1px solid #ffffff21;color:#b1b2ce;padding:22px 0 26px;font-size:13px;
+}
+.xi-colophon>span {margin-right:auto}
+.xi-horizon .xi-colophon .xv-lang {display:flex;padding:4px;background:#ffffff0b;border:1px solid #ffffff1f;border-radius:12px}
+.xi-horizon .xi-colophon .xv-lang-btn {font-weight:750;background:none;color:#bfc0da;padding:6px 10px;font-size:12px}
+.xi-horizon .xi-colophon .xv-lang-btn:is(.is-on,:hover) {background:#ffffff24;color:#fff;border-radius:8px}
+.xi-horizon .xi-top {display:inline-flex;align-items:center;gap:8px;color:#e5e3ff;font-weight:700;min-height:40px}
+@media(max-width:767px){
+  body .xi-horizon.xv-footer {margin-top:36px}
+  .xi-night{min-height:325px;align-items:end}
+  .xi-night .xi-bound{padding-block:120px 25px}
+  .xi-night>img{object-position:83% 0}
+  .xi-night:before{background:linear-gradient(0deg,var(--night),#101231c4 35%,transparent 72%),linear-gradient(90deg,#090d2e8a,transparent 90%)}
+  .xi-night h2{max-width:16ch;margin:10px 0 18px;font-size:clamp(27px,6.8vw,33px)}
+  .xi-night-label{font-size:10px;gap:7px;letter-spacing:.08em}
+  .xi-horizon .xi-night a{font-size:13px;border-radius:12px;padding:12px 14px;gap:8px}
+  .xi-night-actions{gap:8px}
+  .xi-directory{gap:26px 15px;padding:25px 0}
+  .xi-signature{grid-column:span 2;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+  .xi-signature p{order:3;max-width:none;margin:0}
+  .xi-signature .xv-brand-symbol{width:32px;height:32px}
+  .xi-horizon .xi-signature .xv-brand-wordmark,.xi-signature .xv-brand-wordmark span{font-size:21px}
+  .xi-volume{font-size:12px;margin:0 0 0 auto;gap:12px}
+  .xi-volume b{font-size:18px}
+  .xi-volume span+span{padding-left:12px}
+  .xi-directory h3{font-size:14px;margin-bottom:12px;gap:6px}
+  .xi-directory h3 svg{width:16px;height:16px}
+  .xi-directory nav a{font-size:13px}
+  .xi-directory nav:nth-child(4){grid-column:span 2}
+  .xi-directory nav:nth-child(4){display:flex;flex-wrap:wrap;gap:12px}
+  .xi-directory nav:nth-child(4) h3{width:100%;margin:0}
+  .xi-directory nav:nth-child(4) .xi-to-help{margin:0}
+  .xi-directory nav:nth-child(4) ul{display:contents}
+  .xi-colophon{padding:18px 0;gap:10px;justify-content:space-between}
+  .xi-colophon>span {order:3;flex:0 0 100%;font-size:12px}
+  .xi-colophon .xi-top{margin-left:auto}
+}
+@media(max-width:365px){
+  .xi-horizon .xi-night a{padding:11px 10px}
+  .xi-night-actions a svg,.xi-directory h3 svg{display:none}
+  .xi-colophon .xi-top{margin-left:0;font-size:12px}
+  .xi-horizon .xi-colophon .xv-lang-btn{padding:6px 7px}
+}
+@media(min-width:768px) and (max-width:925px){
+  .xi-directory{gap:18px}
+  .xi-directory h3{font-size:14px;gap:5px}
+  .xi-directory nav a{font-size:13px}
+}

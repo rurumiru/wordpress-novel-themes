@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="240" viewBox="0 0 290 240" fill="none">
+<defs><linearGradient id="ink" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b3edff" stop-opacity=".5"/><stop offset="1" stop-color="#542399" stop-opacity=".4"/></linearGradient><path id="star" d="M0-15Q1 0 13 0Q1 1 0 15Q-2 0-13 0Q-1-1 0-15Z" fill="#b3edff"/><filter id="aura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter><g id="drawing" stroke="#b3edff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 19) rotate(-10 112 100)"><path d="M113 72Q68 44 31 60L43 165Q72 153 113 178Q157 153 183 165L195 60Q157 44 113 72Z" fill="url(#ink)"/><path d="M43 40Q75 34 113 61Q151 34 183 40L171 149Q139 146 113 169Q86 146 55 149Z" fill="url(#ink)"/><path d="M113 61v108M63 75l29 10m-26 14 26 9m-23 13 23 8M160 75l-26 10m23 14-23 9m20 13-20 8"/></g></defs>
+<ellipse cx="145" cy="120" rx="150" ry="58" transform="rotate(-36 145 120)" stroke="#b3edff" stroke-opacity=".35" stroke-width="1.5"/>
+<use href="#drawing" filter="url(#aura)"/><use href="#drawing"/>
+<use href="#star" x="48" y="58"/><use href="#star" x="244" y="133"/><use href="#star" x="199" y="29"/><use href="#star" x="101" y="207"/>
+</svg>

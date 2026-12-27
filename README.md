@@ -1,12 +1,26 @@
-# XI Novels　 /　 3.1 Beta 6
+# XI Novels　 /　 3.1 Beta 7
 
 [English](README.md)　·　[Русский](README.ru.md)　·　[Português (Brasil)](README.pt-BR.md)
 
 **A home for serial fiction** — A WordPress library where readers follow new chapters and teams publish from the same site.
 
-[📚 Live demo](https://wp.xi.community/?lang=en)　·　[🌐 Project site](https://rurumiru.github.io/wordpress-novel-themes/index.html)　·　[Download kit](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-platform-3.1.0-beta.6.zip)　·　[Theme only](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.6)
+[📚 Live demo](https://wp.xi.community/?lang=en)　·　[🌐 Project site](https://rurumiru.github.io/wordpress-novel-themes/index.html)　·　[Download kit](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-platform-3.1.0-beta.7.zip)　·　[Theme only](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)　·　[Release ↗](https://github.com/rurumiru/wordpress-novel-themes/releases/tag/v3.1.0-beta.7)
 
-![XI Novels](docs/media/platform/home-dark.jpg)
+[![XI Novels](docs/media/platform/home-en.jpg)](https://wp.xi.community/?lang=en)
+
+**Constellation　·　3.1 Beta 7**　Tailwind CSS 4 powers a new homepage, chapter feed, rankings, sign-in and illustrated footer. Search the help center by question or answer.
+
+[Help center](https://wp.xi.community/help/?lang=en)　·　[Sign in](https://wp.xi.community/account/?lang=en)　·　[Theme development](tools/constellation/README.md)
+
+<details><summary>Explore the redesign</summary>
+
+![Illustrated footer](docs/media/platform/footer.jpg)
+
+| Sign in | Help center |
+| --- | --- |
+| ![Sign in](docs/media/platform/signin.jpg) | ![Help center](docs/media/platform/guide-en.jpg) |
+
+</details>
 
 **WordPress 6.4+　 /　 PHP 8.0+　 /　 mbstring　 /　 GPL-2.0+　 /　 RU · EN · PT-BR**
 
@@ -97,11 +111,11 @@ Create a project, upload a cover and write a short blurb for discovery. Edit the
 3. Upload plugins separately. On a fresh site activate XIN Setup for pages and permalinks. Add XI Shelves for reading lists and XI Editorial for checks under Tools.
 4. Optional demo with PHP GD enabled. Activate XI Demo Content and run the importer under Tools. Open the catalog, read a chapter and check the studio with an editor account.
 
-- [xin-v2-3.1.0-beta.6.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-v2-3.1.0-beta.6.zip)
-- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xin-setup-3.0.1.zip)
-- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-shelves-1.0.0.zip)
-- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-editorial-1.0.0.zip)
-- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.6/xi-demo-content-3.1.0.zip)
+- [xin-v2-3.1.0-beta.7.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-v2-3.1.0-beta.7.zip)
+- [xin-setup-3.0.1.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xin-setup-3.0.1.zip)
+- [xi-shelves-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-shelves-1.0.0.zip)
+- [xi-editorial-1.0.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-editorial-1.0.0.zip)
+- [xi-demo-content-3.1.0.zip](https://github.com/rurumiru/wordpress-novel-themes/releases/download/v3.1.0-beta.7/xi-demo-content-3.1.0.zip)
 
 ## Our journey
 
@@ -111,7 +125,7 @@ Create a project, upload a cover and write a short blurb for discovery. Edit the
 - **0.9**　Paper-inspired typography and a simpler home page
 - **2.0**　XIN-V2 joins XIN-Com with shared data, Setup and Turbo
 - **3.0–3.0.4**　XIN-V2 becomes the main theme. Carousel, rankings, demo covers and member profiles
-- **3.1 β6**　Advanced catalog, book details, studio, portfolios, XI Shelves and XI Editorial
+- **3.1 β7**　Advanced catalog, book details, studio, portfolios, XI Shelves and XI Editorial
 
 ## FAQ
 

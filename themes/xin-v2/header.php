@@ -11,7 +11,7 @@ $xv_studio=xv_author_url();
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('xv-theme')||'dark'}catch(e){}</script>
 <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<body id="xi-top" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="xv-skip" href="#xv-main"><?php esc_html_e('К содержанию','xin-v2'); ?></a>
 <?php if (!(is_singular('chapter') && xv_opt('reader_toolbar',true))) : ?>

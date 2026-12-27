@@ -19,7 +19,7 @@ get_header();
 	</header>
 
 	<?php if ( have_posts() ) : ?>
-		<div class="xv-upd-list">
+		<div class="xi-feed">
 			<?php
 			while ( have_posts() ) :
 				the_post();

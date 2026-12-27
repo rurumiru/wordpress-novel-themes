@@ -21,7 +21,7 @@ $xv_note = xv_opt( 'plus_note', '' );
 $xv_soon = xv_locked_chapters( 8 );
 ?>
 
-<div class="xv-section xv-section-wide">
+<div class="xv-section xv-section-wide xi-support">
 	<header class="xv-page-head">
 		<?php xv_breadcrumbs( array( array( 'label' => __( 'Главная', 'xin-v2' ), 'url' => home_url( '/' ) ), array( 'label' => get_the_title() ) ) ); ?>
 		<h1 class="xv-page-title"><?php the_title(); ?></h1>
@@ -34,7 +34,7 @@ $xv_soon = xv_locked_chapters( 8 );
 
 	<?php if ( trim( get_the_content() ) ) : ?>
 		<div class="xv-prose xv-plus-text"><?php the_content(); ?></div>
-	<?php else : ?>
+	<?php elseif ( $xv_url ) : ?>
 		<div class="xv-prose xv-plus-text">
 			<h2><?php esc_html_e( 'Что даёт поддержка', 'xin-v2' ); ?></h2>
 			<ul>
@@ -42,6 +42,12 @@ $xv_soon = xv_locked_chapters( 8 );
 				<li><?php esc_html_e( 'Ровный график: команда переводит, а не ищет, на что жить.', 'xin-v2' ); ?></li>
 				<li><?php esc_html_e( 'Ничего не отбирается: всё, что было бесплатным, таким и остаётся.', 'xin-v2' ); ?></li>
 			</ul>
+		</div>
+	<?php else : ?>
+		<div class="xv-prose xv-plus-text">
+			<h2><?php echo esc_html( xv_creator_label( 'Как помочь команде', 'How to help the team', 'Como ajudar a equipe' ) ); ?></h2>
+			<p><?php echo esc_html( xv_creator_label( 'Оставьте отзыв под главой или поделитесь ссылкой на любимую книгу. Если заметили опечатку, укажите в комментарии номер главы и несколько слов из нужного абзаца.', 'Leave a comment on a chapter or share your favorite book. For a typo, include the chapter number and a few words from the paragraph.', 'Comente um capítulo ou compartilhe seu livro favorito. Para indicar um erro de digitação, cite o número do capítulo e algumas palavras do parágrafo.' ) ); ?></p>
+			<a href="<?php echo esc_url( get_post_type_archive_link( 'chapter' ) ); ?>"><?php esc_html_e( 'Обновления', 'xin-v2' ); ?> →</a>
 		</div>
 	<?php endif; ?>
 
@@ -60,7 +66,7 @@ $xv_soon = xv_locked_chapters( 8 );
 			) );
 			?>
 
-			<div class="xv-updates">
+			<div class="xv-updates xi-feed">
 				<?php foreach ( $xv_soon as $xv_chapter ) : ?>
 					<?php xv_update_row( $xv_chapter ); ?>
 				<?php endforeach; ?>
